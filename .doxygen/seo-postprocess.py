@@ -10,8 +10,8 @@ Doxygen output is hard for search engines to handle correctly:
 * there is no <meta name="description">;
 * the page heading is a <div>, so no page has an <h1>.
 
-This script rewrites the generated HTML in place and writes a sitemap.xml and
-robots.txt that point at the canonical (latest/) URLs.
+This script rewrites the generated HTML in place and writes a sitemap.xml
+that points at the canonical (latest/) URLs.
 
 Usage:
     python3 .doxygen/seo-postprocess.py \\
