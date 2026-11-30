@@ -70,6 +70,9 @@ doxygen .doxygen/Doxyfile
     --html-dir docs/html `
     --base-url https://ref.lootlocker.com/unreal `
     --project "LootLocker Unreal SDK"
+if ($LASTEXITCODE -ne 0) {
+    throw "seo-postprocess failed with exit code $LASTEXITCODE"
+}
 
 $env:LL_SDK_VERSION = $null
 Pop-Location
