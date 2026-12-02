@@ -96,6 +96,7 @@ enum class ELootLockerNotificationContentRewardKind : uint8
     asset = 2,
     progression_reset = 3,
     progression_points = 4,
+    item_template = 5,
 };
 /// @}
 
@@ -828,6 +829,69 @@ struct FLootLockerNotificationRewardAssetDetails
 };
 
 /**
+ * Holds the display details of an item template referenced in a notification reward.
+*/
+USTRUCT(BlueprintType)
+struct FLootLockerNotificationRewardItemTemplateDetails
+{
+    GENERATED_BODY()
+    /**
+      The name of the Item Template.
+     */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    FString Name = "";
+    /**
+      The type of the item (instanced or stackable).
+     */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    FString Item_type = "";
+    /**
+      True if the item can be consumed by the player.
+     */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    bool Consumable = false;
+    /**
+      The ULID of the Item Template.
+     */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    FString Id = "";
+};
+
+/**
+ * Represents an item template reward in a notification.
+*/
+USTRUCT(BlueprintType)
+struct FLootLockerNotificationRewardItemTemplate
+{
+    GENERATED_BODY()
+    /**
+      The date the Item Template reward was created.
+     */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    FString Created_at = "";
+    /**
+      The details on the Item Template.
+     */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    FLootLockerNotificationRewardItemTemplateDetails Details;
+    /**
+      The ID of the Item Template.
+     */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    FString Item_template_id = "";
+    /**
+      The number of items granted from this template.
+     */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    int Count = 0;
+    /**
+      The ID of the reward.
+     */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    FString Reward_id = "";
+};
+
+/**
  * Represents an asset reward in a notification, linking the reward to an asset and its optional variation or rental option.
 */
 USTRUCT(BlueprintType)
@@ -915,6 +979,11 @@ struct FLootLockerNotificationGroupRewardAssociations
      */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
     FLootLockerNotificationRewardProgression Progression_points;
+    /**
+      The Item Template reward, will be null if the reward is of another type.
+     */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    FLootLockerNotificationRewardItemTemplate Item_template;
 };
 
 /**
@@ -992,6 +1061,11 @@ struct FLootLockerNotificationContentRewardBody
      */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
     FLootLockerNotificationRewardProgression Progression_points;
+    /**
+      The Item Template reward, will be null if the reward is of another type.
+     */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    FLootLockerNotificationRewardItemTemplate Item_template;
 };
 
 /**
