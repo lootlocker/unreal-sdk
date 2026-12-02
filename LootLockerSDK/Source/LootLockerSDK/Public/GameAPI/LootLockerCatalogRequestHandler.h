@@ -25,6 +25,7 @@ enum class ELootLockerCatalogEntryEntityKind : uint8
     Progression_Points = 2,
     Progression_Reset = 3,
     Group = 4,
+    Item_Template = 5,
 };
 /// @}
 
@@ -576,6 +577,40 @@ struct FLootLockerCurrencyDetails
 
 };
 
+/**
+ * Holds details about an item template catalog entity, including its name, item type, consumability, and ULID.
+ */
+USTRUCT(BlueprintType, Category = "LootLocker")
+struct FLootLockerItemTemplateDetails
+{
+    GENERATED_BODY()
+    /**
+     * The name of this item template
+     */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    FString Name = "";
+    /**
+     * The type of the item (instanced or stackable)
+     */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    FString Item_type = "";
+    /**
+     * True if the item can be consumed by the player
+     */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    bool Consumable = false;
+    /**
+     * The unique identifying ulid of this item template
+     */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    FString Id = "";
+    /**
+     * The Catalog listing ID for this item template detail
+     */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    FString Catalog_listing_id = "";
+};
+
 USTRUCT(BlueprintType, Category = "LootLocker")
 struct FLootLockerCatalogGroupMetadata
 {
@@ -693,6 +728,8 @@ struct FInternalLootLockerListCatalogPricesResponse : public FLootLockerResponse
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
     TArray<FLootLockerGroupDetails> Group_Details;
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    TArray<FLootLockerItemTemplateDetails> Item_Template_Details;
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
     FLootLockerKeyBasedPagination Pagination;
 };
 
@@ -717,6 +754,8 @@ struct FInternalLootLockerListCatalogPricesV2Response : public FLootLockerRespon
     TArray<FLootLockerCurrencyDetails> Currency_Details;
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
     TArray<FLootLockerGroupDetails> Group_Details;
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    TArray<FLootLockerItemTemplateDetails> Item_Template_Details;
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
     FLootLockerExtendedIndexBasedPagination Pagination;
 };
@@ -745,6 +784,11 @@ struct FLootLockerInlinedGroupDetails : public FLootLockerGroupDetails
      */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
     TArray<FLootLockerCurrencyDetails> CurrencyDetails;
+    /**
+     * Item template details inlined for this catalog entry, will be Empty if the entity_kind is not item_template
+     */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    TArray<FLootLockerItemTemplateDetails> ItemTemplateDetails;
 };
 
 /**
@@ -785,8 +829,13 @@ struct FLootLockerInlinedCatalogEntry : public FLootLockerCatalogEntry
     */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
     FLootLockerInlinedGroupDetails GroupDetails;
+    /**
+    * Item template details inlined for this catalog entry, will be Empty if the entity_kind is not item_template
+    */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    FLootLockerItemTemplateDetails ItemTemplateDetails;
 
-    FLootLockerInlinedCatalogEntry(): AssetDetails(), OptionalAssetDetailVariants(), ProgressionPointDetails(), ProgressionResetDetails(), CurrencyDetails(), GroupDetails() {}
+    FLootLockerInlinedCatalogEntry(): AssetDetails(), OptionalAssetDetailVariants(), ProgressionPointDetails(), ProgressionResetDetails(), CurrencyDetails(), GroupDetails(), ItemTemplateDetails() {}
 
     FLootLockerInlinedCatalogEntry(const FLootLockerCatalogEntry& Entry, const FLootLockerListCatalogPricesResponse& CatalogListing);
 
@@ -849,6 +898,12 @@ struct FLootLockerListCatalogPricesResponse : public FLootLockerResponse
     */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
     TMap<FLootLockerItemDetailsKey, FLootLockerGroupDetails> Group_Details;
+
+    /**
+    * Lookup map for details about entities of entity type item_template
+    */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    TMap<FLootLockerItemDetailsKey, FLootLockerItemTemplateDetails> Item_Template_Details;
     
     /**
      * Pagination data to use for subsequent requests
@@ -923,6 +978,12 @@ struct FLootLockerListCatalogPricesV2Response : public FLootLockerResponse
     */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
     TMap<FLootLockerItemDetailsKey, FLootLockerGroupDetails> Group_Details;
+
+    /**
+    * Lookup map for details about entities of entity type item_template
+    */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    TMap<FLootLockerItemDetailsKey, FLootLockerItemTemplateDetails> Item_Template_Details;
     
     /**
      * Pagination data to use for subsequent requests
@@ -1044,6 +1105,12 @@ struct FLootLockerInlinedGroupAssociation
     */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
     FLootLockerProgressionResetDetails Progression_reset_detail;
+
+    /**
+    * Item template details inlined, populated when kind is item_template
+    */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    FLootLockerItemTemplateDetails Item_template_detail;
 };
 
 /**
@@ -1121,6 +1188,12 @@ struct FLootLockerListCatalogItemsByIdEntry : public FLootLockerCatalogEntry
     */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
     FLootLockerInlinedGroupDetailsWithAssociations Group_detail;
+
+    /**
+    * Item template details inlined, non-null when entity_kind is item_template
+    */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    FLootLockerItemTemplateDetails Item_template_detail;
 
     /**
     * Metadata entries. Populated when includes.metadata is set.

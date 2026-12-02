@@ -67,6 +67,14 @@ FLootLockerInlinedCatalogEntry::FLootLockerInlinedCatalogEntry(const FLootLocker
 		}
 	}
 		break;
+	case ELootLockerCatalogEntryEntityKind::Item_Template:
+	{
+		if (CatalogListing.Item_Template_Details.Contains(DetailsKey))
+		{
+			this->ItemTemplateDetails = CatalogListing.Item_Template_Details.FindRef(DetailsKey);
+		}
+	}
+		break;
 	case ELootLockerCatalogEntryEntityKind::Group: 
 	{
 
@@ -139,6 +147,14 @@ FLootLockerInlinedCatalogEntry::FLootLockerInlinedCatalogEntry(const FLootLocker
 				if (CatalogListing.Progression_Reset_Details.Contains(GroupDetailsKey))
 				{
 					InlinedGroupDetails.ProgressionResetDetails.Add(CatalogListing.Progression_Reset_Details.FindRef(GroupDetailsKey));
+				}
+			}
+			break;
+			case ELootLockerCatalogEntryEntityKind::Item_Template:
+			{
+				if (CatalogListing.Item_Template_Details.Contains(GroupDetailsKey))
+				{
+					InlinedGroupDetails.ItemTemplateDetails.Add(CatalogListing.Item_Template_Details.FindRef(GroupDetailsKey));
 				}
 			}
 			break;
@@ -220,6 +236,14 @@ FLootLockerInlinedCatalogEntry::FLootLockerInlinedCatalogEntry(const FLootLocker
 		}
 	}
 		break;
+	case ELootLockerCatalogEntryEntityKind::Item_Template:
+	{
+		if (CatalogListing.Item_Template_Details.Contains(DetailsKey))
+		{
+			this->ItemTemplateDetails = CatalogListing.Item_Template_Details.FindRef(DetailsKey);
+		}
+	}
+		break;
 	case ELootLockerCatalogEntryEntityKind::Group: 
 	{
 
@@ -296,6 +320,14 @@ FLootLockerInlinedCatalogEntry::FLootLockerInlinedCatalogEntry(const FLootLocker
 				}
 			}
 			break;
+			case ELootLockerCatalogEntryEntityKind::Item_Template:
+			{
+				if (CatalogListing.Item_Template_Details.Contains(GroupDetailsKey))
+				{
+					InlinedGroupDetails.ItemTemplateDetails.Add(CatalogListing.Item_Template_Details.FindRef(GroupDetailsKey));
+				}
+			}
+			break;
 			case ELootLockerCatalogEntryEntityKind::Group:
 			default:
 				break;
@@ -353,6 +385,11 @@ void FLootLockerListCatalogPricesResponse::AppendCatalogItems(FLootLockerListCat
 
 	for (const auto& Detail : AdditionalCatalogPrices.Group_Details) {
 		Group_Details.Add(Detail.Key, Detail.Value);
+	}
+
+	for (const auto& Detail : AdditionalCatalogPrices.Item_Template_Details)
+	{
+		Item_Template_Details.Add(Detail.Key, Detail.Value);
 	}
 }
 
@@ -423,6 +460,14 @@ FLootLockerListCatalogPricesResponse::FLootLockerListCatalogPricesResponse(const
 			Detail.Id
 			}, Detail);
 	}
+
+	for (const auto& Detail : ArrayResponse.Item_Template_Details)
+	{
+		Item_Template_Details.Add(FLootLockerItemDetailsKey{
+			Detail.Catalog_listing_id,
+			Detail.Id
+			}, Detail);
+	}
 }
 
 void FLootLockerListCatalogPricesV2Response::AppendCatalogItems(FLootLockerListCatalogPricesV2Response AdditionalCatalogPrices)
@@ -469,6 +514,11 @@ void FLootLockerListCatalogPricesV2Response::AppendCatalogItems(FLootLockerListC
 
 	for (const auto& Detail : AdditionalCatalogPrices.Group_Details) {
 		Group_Details.Add(Detail.Key, Detail.Value);
+	}
+
+	for (const auto& Detail : AdditionalCatalogPrices.Item_Template_Details)
+	{
+		Item_Template_Details.Add(Detail.Key, Detail.Value);
 	}
 }
 
@@ -535,6 +585,14 @@ FLootLockerListCatalogPricesV2Response::FLootLockerListCatalogPricesV2Response(c
 	for (const auto& Detail : ArrayResponse.Group_Details) 
 	{
 		Group_Details.Add(FLootLockerItemDetailsKey{
+			Detail.Catalog_listing_id,
+			Detail.Id
+			}, Detail);
+	}
+
+	for (const auto& Detail : ArrayResponse.Item_Template_Details)
+	{
+		Item_Template_Details.Add(FLootLockerItemDetailsKey{
 			Detail.Catalog_listing_id,
 			Detail.Id
 			}, Detail);
