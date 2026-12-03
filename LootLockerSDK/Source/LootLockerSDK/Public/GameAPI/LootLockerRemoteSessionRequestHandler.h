@@ -177,6 +177,22 @@ struct FLootLockerRemoteSessionLeaseData
 //==================================================
 
 /**
+ * The login a remote-session lease names.
+ *
+ * None leaves the lease naming no login: any login may complete it and the redirect stays on /connect.
+ */
+UENUM(BlueprintType)
+enum class ELootLockerRemoteSessionLoginKind : uint8
+{
+    /** Omit the login entirely. Any login may complete the lease. */
+    None = 0 UMETA(DisplayName = "None"),
+    /** The publisher login. Takes no scope id. */
+    Publisher = 1 UMETA(DisplayName = "Publisher"),
+    /** One franchise login of the publisher. Requires a scope id. */
+    Franchise = 2 UMETA(DisplayName = "Franchise"),
+};
+
+/**
  * Request body for remote session lease (now required fields)
  */
 USTRUCT(BlueprintType, Category = "LootLocker")
@@ -203,6 +219,19 @@ struct FLootLockerLeaseRemoteSessionRequest
      */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
     TArray<FString> Providers;
+    /**
+     * The login the player is meant to use. It decides which login may complete the lease and which page the
+     * redirect URL points at. None leaves the lease naming no login: any login may complete it and the
+     * redirect stays on /connect.
+     */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    ELootLockerRemoteSessionLoginKind Login_kind = ELootLockerRemoteSessionLoginKind::None;
+    /**
+     * The franchise the login belongs to. Required with Login_kind = Franchise and refused with
+     * Login_kind = Publisher. Omitted when zero.
+     */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    int64 Login_scope_id = 0;
 };
 
 /**
@@ -376,6 +405,7 @@ struct FLootLockerRemoteSessionProcess
     FString LeaseCode = "";
     FString LeaseNonce = "";
     ELootLockerRemoteSessionLeaseStatus LastUpdatedStatus = ELootLockerRemoteSessionLeaseStatus::Failed;
+    ELootLockerRemoteSessionLoginKind LoginKind = ELootLockerRemoteSessionLoginKind::None;
     FDateTime LeasingProcessTimeoutTime;
     float PollingIntervalSeconds = 1.0f;
     FDateTime LastUpdatedAt;
@@ -417,7 +447,9 @@ protected:
         ELootLockerRemoteSessionLeaseIntent Intent,
         const FString& ForPlayerWithUlid,
         const LLAPI<FLootLockerLeaseRemoteSessionResponse>::FResponseInspectorCallback& OnCompleteCallback,
-        ELootLockerAccountProvider Provider = ELootLockerAccountProvider::Guest);
+        ELootLockerAccountProvider Provider = ELootLockerAccountProvider::Guest,
+        const ELootLockerRemoteSessionLoginKind LoginKind = ELootLockerRemoteSessionLoginKind::None,
+        const int64 LoginScopeId = 0);
     static FString StartRemoteSession(const FString& LeaseCode, const FString& LeaseNonce, const LLAPI<FLootLockerStartRemoteSessionResponse>::FResponseInspectorCallback& OnCompleteCallback);
     static void SetTimer(FTimerHandle TimerHandle, const FTimerDelegate& BaseDelegate, float TimeToNextPoll);
     static void ClearTimer(FTimerHandle TimerHandle);
