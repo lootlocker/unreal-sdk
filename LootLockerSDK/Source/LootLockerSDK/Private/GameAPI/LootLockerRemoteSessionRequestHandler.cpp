@@ -18,6 +18,25 @@
 
 TMap<FString, FLootLockerRemoteSessionProcess> ULootLockerRemoteSessionRequestHandler::RemoteSessionProcesses = TMap<FString, FLootLockerRemoteSessionProcess>();
 
+namespace
+{
+    // The wire values of ELootLockerRemoteSessionLoginKind. Kept explicit so the enum's member names
+    // never leak into a request body: FJsonObjectConverter would otherwise serialize "Publisher" where
+    // the API expects "publisher".
+    FString LoginKindToWire(const ELootLockerRemoteSessionLoginKind Kind)
+    {
+        switch (Kind)
+        {
+        case ELootLockerRemoteSessionLoginKind::Publisher:
+            return TEXT("publisher");
+        case ELootLockerRemoteSessionLoginKind::Franchise:
+            return TEXT("franchise");
+        default:
+            return FString();
+        }
+    }
+}
+
 static FString GetProviderUrlParam(ELootLockerAccountProvider Provider)
 {
 	if (Provider == ELootLockerAccountProvider::Guest)
@@ -248,7 +267,7 @@ FString ULootLockerRemoteSessionRequestHandler::ContinualPollingAction(const FSt
 			{
 				if (!RemoteSessionResponse.player_ulid.IsEmpty())
 				{
-					FLootLockerPlayerData NewPlayerData = FLootLockerPlayerData::Create(RemoteSessionResponse.session_token, RemoteSessionResponse.Refresh_token, RemoteSessionResponse.player_identifier, RemoteSessionResponse.player_ulid, RemoteSessionResponse.public_uid, RemoteSessionResponse.player_name, "", "", ULootLockerPlatforms::GetPlatformRepresentationForPlatform(_innerProcess.LoginKind == ELootLockerRemoteSessionLoginKind::None ? ELootLockerPlatform::Remote : ELootLockerPlatform::PublisherAccount), FDateTime::Now().ToString(), RemoteSessionResponse.player_created_at);
+					FLootLockerPlayerData NewPlayerData = FLootLockerPlayerData::Create(RemoteSessionResponse.session_token, RemoteSessionResponse.Refresh_token, RemoteSessionResponse.player_identifier, RemoteSessionResponse.player_ulid, RemoteSessionResponse.public_uid, RemoteSessionResponse.player_name, "", "", ULootLockerPlatforms::GetPlatformRepresentationForPlatform(ELootLockerPlatform::Remote), FDateTime::Now().ToString(), RemoteSessionResponse.player_created_at);
 					ULootLockerStateData::SavePlayerData(NewPlayerData);					
 				}
 				OnComplete.ExecuteIfBound(RemoteSessionResponse);
@@ -318,7 +337,7 @@ FString ULootLockerRemoteSessionRequestHandler::LeaseRemoteSession(
 	{
 		RequestBody.Providers.Add(ProviderStr);
 	}
-	RequestBody.Login_kind = LoginKind;
+	RequestBody.Login_kind = LoginKindToWire(LoginKind);
 	RequestBody.Login_scope_id = LoginScopeId;
 	return LLAPI<FLootLockerLeaseRemoteSessionResponse>::CallAPI(RequestBody, Endpoint, {}, {}, UserData, OnCompleteCallback);
 }
