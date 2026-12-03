@@ -368,7 +368,9 @@ FString ULootLockerSDKManager::StartRemoteSession(
     const FLootLockerStartRemoteSessionResponseDelegate& OnComplete,
     float PollingIntervalSeconds,
     float TimeOutAfterMinutes,
-    ELootLockerAccountProvider Provider)
+    ELootLockerAccountProvider Provider,
+    const ELootLockerRemoteSessionLoginKind LoginKind,
+    const int64 LoginScopeId)
 {
     return ULootLockerRemoteSessionRequestHandler::StartRemoteSession(
         ELootLockerRemoteSessionLeaseIntent::login,
@@ -378,7 +380,9 @@ FString ULootLockerSDKManager::StartRemoteSession(
         PollingIntervalSeconds,
         TimeOutAfterMinutes,
         "",
-        Provider);
+        Provider,
+        LoginKind,
+        LoginScopeId);
 }
 
 FString ULootLockerSDKManager::StartRemoteSessionForLinking(
@@ -1936,6 +1940,215 @@ FString ULootLockerSDKManager::GetLastActivePlatform(const FString& ForPlayerWit
 FString ULootLockerSDKManager::GetGameInfo(const FGameInfoResponseDelegate& OnComplete)
 {
     return ULootLockerMiscellaneousRequestHandler::GetGameInfo(OnComplete);
+}
+
+FString ULootLockerSDKManager::PublisherAccountSignUp(const FString& Email, const FString& Password, const FLootLockerPublisherAccountScope& Scope, const FLootLockerPublisherAccountSignUpResponseDelegate& OnCompletedRequest)
+{
+    FLootLockerPublisherAccountSignUpRequest Request;
+    Request.Game_api_key = GetDefault<ULootLockerConfig>()->LootLockerGameKey;
+    Request.Development_mode = ULootLockerPublisherAccountRequestHandler::IsDevelopmentMode();
+    Request.Email = Email;
+    Request.Password = Password;
+    Request.Scope = Scope;
+    return ULootLockerPublisherAccountRequestHandler::PublisherAccountSignUp(Request, OnCompletedRequest);
+}
+
+FString ULootLockerSDKManager::PublisherAccountSignUp(const FString& Email, const FString& Password, const FLootLockerPublisherAccountSignUpResponseDelegate& OnCompletedRequest)
+{
+    return PublisherAccountSignUp(Email, Password, FLootLockerPublisherAccountScope::Publisher(), OnCompletedRequest);
+}
+
+FString ULootLockerSDKManager::PublisherAccountLogin(const FString& Email, const FString& Password, const FLootLockerPublisherAccountScope& Scope, const FLootLockerPublisherAccountSessionResponseDelegate& OnCompletedRequest)
+{
+    ULootLockerPublisherAccountRequestHandler::ResolveGameId([Email, Password, Scope, OnCompletedRequest](const int64 GameId, const bool bSuccess)
+    {
+        if (!bSuccess)
+        {
+            FLootLockerPublisherAccountSessionResponse Response;
+            Response.success = false;
+            Response.ErrorData.Message = TEXT("Could not resolve the game id for the configured API key.");
+            OnCompletedRequest.ExecuteIfBound(Response);
+            return;
+        }
+
+        FLootLockerPublisherAccountLoginRequest Request;
+        Request.Game_id = GameId;
+        Request.Email = Email;
+        Request.Password = Password;
+        Request.Scope = Scope;
+        ULootLockerPublisherAccountRequestHandler::PublisherAccountLogin(Request, OnCompletedRequest);
+    });
+
+    return FString();
+}
+
+FString ULootLockerSDKManager::PublisherAccountLogin(const FString& Email, const FString& Password, const FLootLockerPublisherAccountSessionResponseDelegate& OnCompletedRequest)
+{
+    return PublisherAccountLogin(Email, Password, FLootLockerPublisherAccountScope::Publisher(), OnCompletedRequest);
+}
+
+FString ULootLockerSDKManager::PublisherAccountLoginAndStartSession(const FString& Email, const FString& Password, const FLootLockerPublisherAccountScope& Scope, const FLootLockerPublisherAccountSessionResponseDelegate& OnLoginCompletedRequest, const FLootLockerPublisherAccountExchangeSessionResponseDelegate& OnSessionCompletedRequest)
+{
+    return PublisherAccountLogin(Email, Password, Scope, FLootLockerPublisherAccountSessionResponseDelegate::CreateLambda(
+        [OnLoginCompletedRequest, OnSessionCompletedRequest](const FLootLockerPublisherAccountSessionResponse& LoginResponse)
+        {
+            OnLoginCompletedRequest.ExecuteIfBound(LoginResponse);
+            if (!LoginResponse.success)
+            {
+                return;
+            }
+
+            PublisherAccountExchangeSession(LoginResponse.Token, GetDefault<ULootLockerConfig>()->GameVersion, LoginResponse, OnSessionCompletedRequest);
+        }));
+}
+
+FString ULootLockerSDKManager::PublisherAccountExchangeSession(const FString& PublisherToken, const FString& GameVersion, const FLootLockerPublisherAccountExchangeSessionResponseDelegate& OnCompletedRequest)
+{
+    return PublisherAccountExchangeSession(PublisherToken, GameVersion, FLootLockerPublisherAccountSessionResponse(), OnCompletedRequest);
+}
+
+FString ULootLockerSDKManager::PublisherAccountExchangeSession(const FString& PublisherToken, const FString& GameVersion, const FLootLockerPublisherAccountSessionResponse& LoginResponse, const FLootLockerPublisherAccountExchangeSessionResponseDelegate& OnCompletedRequest)
+{
+    return ULootLockerPublisherAccountRequestHandler::PublisherAccountExchangeSession(PublisherToken, GameVersion, FLootLockerPublisherAccountExchangeSessionResponseDelegate::CreateLambda(
+        [PublisherToken, LoginResponse, OnCompletedRequest](const FLootLockerPublisherAccountExchangeSessionResponse& Response)
+        {
+            if (Response.success)
+            {
+                FLootLockerPlayerData PlayerData = FLootLockerPlayerData::Create(
+                    Response.Token,
+                    "",
+                    "",
+                    Response.Player_ulid,
+                    "",
+                    "",
+                    "",
+                    "",
+                    ULootLockerPlatforms::GetPlatformRepresentationForPlatform(ELootLockerPlatform::PublisherAccount));
+                PlayerData.PublisherAccountToken = PublisherToken;
+                PlayerData.PublisherAccountPublisherId = LoginResponse.Publisher_id;
+                PlayerData.PublisherAccountScopeKind = ULootLockerPublisherAccountRequestHandler::ScopeKindToWireValue(LoginResponse.Scope_kind);
+                PlayerData.PublisherAccountScopeId = LoginResponse.Scope_id;
+                StartSessionManual(PlayerData);
+            }
+
+            OnCompletedRequest.ExecuteIfBound(Response);
+        }));
+}
+
+FString ULootLockerSDKManager::PublisherAccountExchangeSession(const FString& PublisherToken, const FLootLockerPublisherAccountExchangeSessionResponseDelegate& OnCompletedRequest)
+{
+    return PublisherAccountExchangeSession(PublisherToken, GetDefault<ULootLockerConfig>()->GameVersion, OnCompletedRequest);
+}
+
+FString ULootLockerSDKManager::PublisherAccountRequestVerification(const FString& Email, const FLootLockerPublisherAccountScope& Scope, const FLootLockerDefaultDelegate& OnCompletedRequest)
+{
+    ULootLockerPublisherAccountRequestHandler::ResolveGameId([Email, Scope, OnCompletedRequest](const int64 GameId, const bool bSuccess)
+    {
+        if (!bSuccess)
+        {
+            FLootLockerResponse Response;
+            Response.success = false;
+            Response.ErrorData.Message = TEXT("Could not resolve the game id for the configured API key.");
+            OnCompletedRequest.ExecuteIfBound(Response);
+            return;
+        }
+
+        FLootLockerPublisherAccountRequestVerificationRequest Request;
+        Request.Game_id = GameId;
+        Request.Email = Email;
+        Request.Scope = Scope;
+        ULootLockerPublisherAccountRequestHandler::PublisherAccountRequestVerification(Request, OnCompletedRequest);
+    });
+
+    return FString();
+}
+
+FString ULootLockerSDKManager::PublisherAccountRequestVerification(const FString& Email, const FLootLockerDefaultDelegate& OnCompletedRequest)
+{
+    return PublisherAccountRequestVerification(Email, FLootLockerPublisherAccountScope::Publisher(), OnCompletedRequest);
+}
+
+FString ULootLockerSDKManager::PublisherAccountConfirmVerification(const FString& Token, const FLootLockerDefaultDelegate& OnCompletedRequest)
+{
+    return ULootLockerPublisherAccountRequestHandler::PublisherAccountConfirmVerification(Token, OnCompletedRequest);
+}
+
+FString ULootLockerSDKManager::PublisherAccountRequestPasswordReset(const FString& Email, const FLootLockerPublisherAccountScope& Scope, const FLootLockerDefaultDelegate& OnCompletedRequest)
+{
+    ULootLockerPublisherAccountRequestHandler::ResolveGameId([Email, Scope, OnCompletedRequest](const int64 GameId, const bool bSuccess)
+    {
+        if (!bSuccess)
+        {
+            FLootLockerResponse Response;
+            Response.success = false;
+            Response.ErrorData.Message = TEXT("Could not resolve the game id for the configured API key.");
+            OnCompletedRequest.ExecuteIfBound(Response);
+            return;
+        }
+
+        FLootLockerPublisherAccountRequestPasswordResetRequest Request;
+        Request.Game_id = GameId;
+        Request.Email = Email;
+        Request.Scope = Scope;
+        ULootLockerPublisherAccountRequestHandler::PublisherAccountRequestPasswordReset(Request, OnCompletedRequest);
+    });
+
+    return FString();
+}
+
+FString ULootLockerSDKManager::PublisherAccountRequestPasswordReset(const FString& Email, const FLootLockerDefaultDelegate& OnCompletedRequest)
+{
+    return PublisherAccountRequestPasswordReset(Email, FLootLockerPublisherAccountScope::Publisher(), OnCompletedRequest);
+}
+
+FString ULootLockerSDKManager::PublisherAccountConfirmPasswordReset(const FString& Token, const FString& Password, const FLootLockerDefaultDelegate& OnCompletedRequest)
+{
+    return ULootLockerPublisherAccountRequestHandler::PublisherAccountConfirmPasswordReset(Token, Password, OnCompletedRequest);
+}
+
+FString ULootLockerSDKManager::PublisherAccountRequestMagicLink(const FString& Email, const FLootLockerPublisherAccountScope& Scope, const FLootLockerDefaultDelegate& OnCompletedRequest)
+{
+    FLootLockerPublisherAccountRequestMagicLinkRequest Request;
+    Request.Game_api_key = GetDefault<ULootLockerConfig>()->LootLockerGameKey;
+    Request.Development_mode = ULootLockerPublisherAccountRequestHandler::IsDevelopmentMode();
+    Request.Email = Email;
+    Request.Scope = Scope;
+    return ULootLockerPublisherAccountRequestHandler::PublisherAccountRequestMagicLink(Request, OnCompletedRequest);
+}
+
+FString ULootLockerSDKManager::PublisherAccountRequestMagicLink(const FString& Email, const FLootLockerDefaultDelegate& OnCompletedRequest)
+{
+    return PublisherAccountRequestMagicLink(Email, FLootLockerPublisherAccountScope::Publisher(), OnCompletedRequest);
+}
+
+FString ULootLockerSDKManager::PublisherAccountConfirmMagicLink(const FString& Token, const FLootLockerPublisherAccountSessionResponseDelegate& OnCompletedRequest)
+{
+    return ULootLockerPublisherAccountRequestHandler::PublisherAccountConfirmMagicLink(Token, OnCompletedRequest);
+}
+
+FString ULootLockerSDKManager::PublisherAccountRevokeSession(const FString& PublisherToken, const FLootLockerDefaultDelegate& OnCompletedRequest)
+{
+    return ULootLockerPublisherAccountRequestHandler::PublisherAccountRevokeSession(PublisherToken, OnCompletedRequest);
+}
+
+FString ULootLockerSDKManager::PublisherAccountListSessions(const FString& PublisherToken, const FLootLockerPublisherAccountListSessionsResponseDelegate& OnCompletedRequest)
+{
+    return ULootLockerPublisherAccountRequestHandler::PublisherAccountListSessions(PublisherToken, OnCompletedRequest);
+}
+
+FString ULootLockerSDKManager::PublisherAccountDeleteAccount(const FString& PublisherToken, const FLootLockerDefaultDelegate& OnCompletedRequest)
+{
+    return ULootLockerPublisherAccountRequestHandler::PublisherAccountDeleteAccount(PublisherToken, OnCompletedRequest);
+}
+
+FString ULootLockerSDKManager::PublisherAccountCompleteLease(const FString& LeaseCode, const FString& PublisherToken, const FString& Nonce, const FLootLockerPublisherAccountCompleteLeaseResponseDelegate& OnCompletedRequest)
+{
+    return ULootLockerPublisherAccountRequestHandler::PublisherAccountCompleteLease(LeaseCode, PublisherToken, Nonce, OnCompletedRequest);
+}
+
+FString ULootLockerSDKManager::PublisherAccountCompleteLease(const FString& LeaseCode, const FString& PublisherToken, const FLootLockerPublisherAccountCompleteLeaseResponseDelegate& OnCompletedRequest)
+{
+    return PublisherAccountCompleteLease(LeaseCode, PublisherToken, "", OnCompletedRequest);
 }
 
 FString ULootLockerSDKManager::CheckConnectionStatus(const FLootLockerConnectionStateDelegate& OnCompletedRequest, const FString& ForPlayerWithUlid /* = "" */)
