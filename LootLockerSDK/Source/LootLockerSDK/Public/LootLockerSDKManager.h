@@ -749,8 +749,6 @@ public:
      @param PollingIntervalSeconds Optional: Status polling interval seconds
      @param TimeOutAfterMinutes Optional: Max duration minutes before timeout
      @param Provider Optional: Preloads the connection flow with which account provider to use for linking, so the user does not have to select it manually. Leave as Guest to let the user choose.
-     @param LoginKind Optional: The login the player is meant to use, publisher or franchise. It decides which login may complete the lease and which page the redirect URL points at. Leave empty and the lease names no login.
-     @param LoginScopeId Optional: The franchise scope id. Required with LoginKind = franchise, refused with LoginKind = publisher.
      @return Remote session process id
      @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
      */
@@ -760,9 +758,7 @@ public:
         const FLootLockerStartRemoteSessionResponseDelegate& OnComplete,
         float PollingIntervalSeconds = 1.0f,
         float TimeOutAfterMinutes = 5.0f,
-        ELootLockerAccountProvider Provider = ELootLockerAccountProvider::Guest,
-        const ELootLockerRemoteSessionLoginKind LoginKind = ELootLockerRemoteSessionLoginKind::None,
-        const int64 LoginScopeId = 0);
+        ELootLockerAccountProvider Provider = ELootLockerAccountProvider::Guest);
 
     /**
      Start a remote session lease process for linking into a specific player.
