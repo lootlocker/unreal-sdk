@@ -267,6 +267,7 @@ namespace LootLockerUtilities
             TEXT("password"),
             TEXT("token"),
             TEXT("email"),
+            TEXT("game_api_key"),
         };
 
         bool bRedacted = false;
