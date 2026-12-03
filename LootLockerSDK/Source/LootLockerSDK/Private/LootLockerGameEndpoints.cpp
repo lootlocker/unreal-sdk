@@ -350,6 +350,22 @@ FLootLockerEndPoints ULootLockerGameEndpoints::UnlinkIdentityProviderEndpoint = 
 FLootLockerEndPoints ULootLockerGameEndpoints::PreviewIdentityMergeEndpoint = InitEndpoint("identity/v1/merge/preview", ELootLockerHTTPMethod::LL_POST, ELootLockerApiType::LL_BASE);
 FLootLockerEndPoints ULootLockerGameEndpoints::MergeIdentitiesEndpoint = InitEndpoint("identity/v1/merge", ELootLockerHTTPMethod::LL_POST, ELootLockerApiType::LL_BASE);
 
+// Publisher Account
+// The publisher-account surface is served from the domain root, not from /game, so these use LL_BASE.
+FLootLockerEndPoints ULootLockerGameEndpoints::PublisherAccountSignUpEndpoint = InitEndpoint("publisher-account/v1/signup", ELootLockerHTTPMethod::LL_POST, ELootLockerApiType::LL_BASE);
+FLootLockerEndPoints ULootLockerGameEndpoints::PublisherAccountLoginEndpoint = InitEndpoint("publisher-account/v1/login", ELootLockerHTTPMethod::LL_POST, ELootLockerApiType::LL_BASE);
+FLootLockerEndPoints ULootLockerGameEndpoints::PublisherAccountRequestVerificationEndpoint = InitEndpoint("publisher-account/v1/verify/request", ELootLockerHTTPMethod::LL_POST, ELootLockerApiType::LL_BASE);
+FLootLockerEndPoints ULootLockerGameEndpoints::PublisherAccountConfirmVerificationEndpoint = InitEndpoint("publisher-account/v1/verify/confirm", ELootLockerHTTPMethod::LL_POST, ELootLockerApiType::LL_BASE);
+FLootLockerEndPoints ULootLockerGameEndpoints::PublisherAccountRequestPasswordResetEndpoint = InitEndpoint("publisher-account/v1/password/reset/request", ELootLockerHTTPMethod::LL_POST, ELootLockerApiType::LL_BASE);
+FLootLockerEndPoints ULootLockerGameEndpoints::PublisherAccountConfirmPasswordResetEndpoint = InitEndpoint("publisher-account/v1/password/reset/confirm", ELootLockerHTTPMethod::LL_POST, ELootLockerApiType::LL_BASE);
+FLootLockerEndPoints ULootLockerGameEndpoints::PublisherAccountRequestMagicLinkEndpoint = InitEndpoint("publisher-account/v1/magic-link/request", ELootLockerHTTPMethod::LL_POST, ELootLockerApiType::LL_BASE);
+FLootLockerEndPoints ULootLockerGameEndpoints::PublisherAccountConfirmMagicLinkEndpoint = InitEndpoint("publisher-account/v1/magic-link/confirm", ELootLockerHTTPMethod::LL_POST, ELootLockerApiType::LL_BASE);
+FLootLockerEndPoints ULootLockerGameEndpoints::PublisherAccountExchangeSessionEndpoint = InitEndpoint("publisher-account/v1/session/exchange", ELootLockerHTTPMethod::LL_POST, ELootLockerApiType::LL_BASE);
+FLootLockerEndPoints ULootLockerGameEndpoints::PublisherAccountRevokeSessionEndpoint = InitEndpoint("publisher-account/v1/session/revoke", ELootLockerHTTPMethod::LL_POST, ELootLockerApiType::LL_BASE);
+FLootLockerEndPoints ULootLockerGameEndpoints::PublisherAccountListSessionsEndpoint = InitEndpoint("publisher-account/v1/session/list", ELootLockerHTTPMethod::LL_POST, ELootLockerApiType::LL_BASE);
+FLootLockerEndPoints ULootLockerGameEndpoints::PublisherAccountDeleteAccountEndpoint = InitEndpoint("publisher-account/v1/account/delete", ELootLockerHTTPMethod::LL_POST, ELootLockerApiType::LL_BASE);
+FLootLockerEndPoints ULootLockerGameEndpoints::PublisherAccountCompleteLeaseEndpoint = InitEndpoint("publisher-account/v1/session/lease", ELootLockerHTTPMethod::LL_POST, ELootLockerApiType::LL_BASE);
+
 // Playtests
 FLootLockerEndPoints ULootLockerGameEndpoints::GetPlaytestOnboardingStatusEndpoint = InitEndpoint("playtests/{0}/status", ELootLockerHTTPMethod::LL_GET);
 FLootLockerEndPoints ULootLockerGameEndpoints::CompletePlaytestOnboardingEndpoint = InitEndpoint("playtests/{0}/complete", ELootLockerHTTPMethod::LL_POST);

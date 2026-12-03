@@ -433,6 +433,21 @@ public:
     static FLootLockerEndPoints PreviewIdentityMergeEndpoint;
     static FLootLockerEndPoints MergeIdentitiesEndpoint;
 
+    // Publisher Account
+    static FLootLockerEndPoints PublisherAccountSignUpEndpoint;
+    static FLootLockerEndPoints PublisherAccountLoginEndpoint;
+    static FLootLockerEndPoints PublisherAccountRequestVerificationEndpoint;
+    static FLootLockerEndPoints PublisherAccountConfirmVerificationEndpoint;
+    static FLootLockerEndPoints PublisherAccountRequestPasswordResetEndpoint;
+    static FLootLockerEndPoints PublisherAccountConfirmPasswordResetEndpoint;
+    static FLootLockerEndPoints PublisherAccountRequestMagicLinkEndpoint;
+    static FLootLockerEndPoints PublisherAccountConfirmMagicLinkEndpoint;
+    static FLootLockerEndPoints PublisherAccountExchangeSessionEndpoint;
+    static FLootLockerEndPoints PublisherAccountRevokeSessionEndpoint;
+    static FLootLockerEndPoints PublisherAccountListSessionsEndpoint;
+    static FLootLockerEndPoints PublisherAccountDeleteAccountEndpoint;
+    static FLootLockerEndPoints PublisherAccountCompleteLeaseEndpoint;
+
     // Playtests
     static FLootLockerEndPoints GetPlaytestOnboardingStatusEndpoint;
     static FLootLockerEndPoints CompletePlaytestOnboardingEndpoint;
