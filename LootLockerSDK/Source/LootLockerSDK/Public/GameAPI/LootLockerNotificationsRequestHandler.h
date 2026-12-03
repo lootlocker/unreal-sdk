@@ -7,6 +7,7 @@
 #include "Dom/JsonObject.h"
 #include "LootLockerResponse.h"
 #include "LootLockerPlayerData.h"
+#include "GameAPI/LootLockerItemRequestHandler.h"
 #include "LootLockerNotificationsRequestHandler.generated.h"
 
 //==================================================
@@ -625,12 +626,12 @@ struct FLootLockerNotificationRewardCurrency
       The date the Currency reward was created.
      */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
-    FString Created_at = "";
+    FDateTime Created_at = FDateTime(0);
     /**
       The date the Currency reward was last updated.
      */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
-    FString Updated_at = "";
+    FDateTime Updated_at = FDateTime(0);
     /**
       The amount of Currency to be rewarded.
      */
@@ -693,12 +694,12 @@ struct FLootLockerNotificationRewardProgression
       The date the Progression Points reward was created.
      */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
-    FString Created_at = "";
+    FDateTime Created_at = FDateTime(0);
     /**
       The date the Progression Points was last updated.
      */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
-    FString Updated_at = "";
+    FDateTime Updated_at = FDateTime(0);
     /**
       The details of the Progression.
      */
@@ -756,12 +757,12 @@ struct FLootLockerNotificationRewardProgressionReset
       The date the Progression Reset reward was created.
      */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
-    FString Created_at = "";
+    FDateTime Created_at = FDateTime(0);
     /**
       The date the Progression Reset reward was last updated.
      */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
-    FString Updated_at = "";
+    FDateTime Updated_at = FDateTime(0);
     /**
       The details of the Progression reward.
      */
@@ -844,7 +845,7 @@ struct FLootLockerNotificationRewardItemTemplateDetails
       The type of the item (instanced or stackable).
      */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
-    FString Item_type = "";
+        ELootLockerItemType Item_type = ELootLockerItemType::None;
     /**
       True if the item can be consumed by the player.
      */
@@ -868,7 +869,7 @@ struct FLootLockerNotificationRewardItemTemplate
       The date the Item Template reward was created.
      */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
-    FString Created_at = "";
+    FDateTime Created_at = FDateTime(0);
     /**
       The details on the Item Template.
      */
@@ -902,12 +903,12 @@ struct FLootLockerNotificationRewardAsset
       The date the Asset reward was created.
      */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
-    FString Created_at = "";
+    FDateTime Created_at = FDateTime(0);
     /**
       The date the Asset reward was last updated.
      */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
-    FString Updated_at = "";
+    FDateTime Updated_at = FDateTime(0);
     /**
       The details on the Asset.
      */
@@ -997,7 +998,7 @@ struct FLootLockerNotificationRewardGroup
       The date the Group reward was created.
      */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
-    FString Created_at = "";
+    FDateTime Created_at = FDateTime(0);
 
     /**
       The name of the Group.
@@ -1166,7 +1167,7 @@ struct FLootLockerNotification
       The time that this notification was created
      */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
-    FString Created_at = "";
+    FDateTime Created_at = FDateTime(0);
     /**
       At what time that this notification expires, after this time, the notification is no longer returned
      */
