@@ -205,9 +205,9 @@ FLootLockerNotification GenerateLootLockerNotification(const FString& notificati
         /*Currency*/
         FLootLockerNotificationRewardCurrency {
             /*Created_at*/
-            FDateTime::Now().ToString(),
+            FDateTime::Now(),
             /*Updated_at*/
-            FDateTime::Now().ToString(),
+            FDateTime::Now(),
             /*Amount*/
             "100",
             /*Details*/
@@ -239,11 +239,11 @@ FLootLockerNotification GenerateLootLockerNotification(const FString& notificati
     return FLootLockerNotification
     {
         /*Created_at*/
-        FDateTime::Now().ToString(),
+        FDateTime::Now(),
         /*Expiration_date*/
-        FDateTime::Now().ToString(),
+        FDateTime::Now(),
         /*Read_at*/
-        FDateTime::Now().ToString(),
+        FDateTime::Now(),
         /*Notification_type*/
         LootLockerNotificationsStaticStrings::NotificationTypes::PullRewardAcquired,
         /*Priority*/
