@@ -223,9 +223,12 @@ struct FLootLockerLeaseRemoteSessionRequest
      * The login the player is meant to use. It decides which login may complete the lease and which page the
      * redirect URL points at. None leaves the lease naming no login: any login may complete it and the
      * redirect stays on /connect.
+     *
+     * Carried as the API's wire string rather than the enum: FJsonObjectConverter serializes a native enum
+     * by its C++ identifier, which would send "Publisher" where the API expects "publisher".
      */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
-    ELootLockerRemoteSessionLoginKind Login_kind = ELootLockerRemoteSessionLoginKind::None;
+    FString Login_kind = "";
     /**
      * The franchise the login belongs to. Required with Login_kind = Franchise and refused with
      * Login_kind = Publisher. Omitted when zero.
