@@ -816,6 +816,7 @@ bool FLootLockerHTTPExecutionQueue::ShouldRefreshSession(
         ELootLockerPlatform::Discord,
         ELootLockerPlatform::GooglePlayGames,
         ELootLockerPlatform::Remote,
+        ELootLockerPlatform::PublisherAccount,
     };
     if (RefreshTokenPlatforms.Contains(Platform) && !PlayerData.RefreshToken.IsEmpty())
     {
