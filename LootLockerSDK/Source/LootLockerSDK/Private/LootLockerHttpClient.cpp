@@ -584,6 +584,20 @@ void ULootLockerHttpClient::RefreshSessionForPlatform(const FLootLockerPlayerDat
             );
             break;
         }
+        case ELootLockerPlatform::PublisherAccount:
+        {
+            // A publisher account session is refreshed by exchanging the publisher session
+            // token for a new game session, not by a refresh token: the exchange is what
+            // mints the game session in the first place. The game version comes from config,
+            // the same way the remote refresh reads it.
+            ULootLockerSDKManager::PublisherAccountExchangeSession(
+                PlayerData.PublisherAccountToken,
+                FLootLockerPublisherAccountExchangeSessionResponseDelegate::CreateLambda([OnRefreshCompleted](const FLootLockerPublisherAccountExchangeSessionResponse& Response) {
+                    OnRefreshCompleted(Response.success);
+                })
+            );
+            break;
+        }
         default:
         {
             FLootLockerLogger::LogWarning(FString::Printf(TEXT("Token refresh not supported for platform: %s"), 
