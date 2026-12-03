@@ -7,6 +7,7 @@
 #include "LootLockerPlayerData.h"
 #include "LootLockerResponse.h"
 #include "GameAPI/LootLockerMetadataRequestHandler.h"
+#include "GameAPI/LootLockerItemRequestHandler.h"
 #include "LootLockerCatalogRequestHandler.generated.h"
 
 //==================================================
@@ -593,7 +594,7 @@ struct FLootLockerItemTemplateDetails
      * The type of the item (instanced or stackable)
      */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
-    FString Item_type = "";
+        ELootLockerItemType Item_type = ELootLockerItemType::None;
     /**
      * True if the item can be consumed by the player
      */
