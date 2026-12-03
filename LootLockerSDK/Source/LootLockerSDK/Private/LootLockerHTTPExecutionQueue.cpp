@@ -833,6 +833,10 @@ bool FLootLockerHTTPExecutionQueue::ShouldRefreshSession(
     {
         return true;
     }
+    if (Platform == ELootLockerPlatform::PublisherAccount && !PlayerData.PublisherAccountToken.IsEmpty())
+    {
+        return true;
+    }
 
     return false;
 }
