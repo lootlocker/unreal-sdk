@@ -368,9 +368,7 @@ FString ULootLockerSDKManager::StartRemoteSession(
     const FLootLockerStartRemoteSessionResponseDelegate& OnComplete,
     float PollingIntervalSeconds,
     float TimeOutAfterMinutes,
-    ELootLockerAccountProvider Provider,
-    const ELootLockerRemoteSessionLoginKind LoginKind,
-    const int64 LoginScopeId)
+    ELootLockerAccountProvider Provider)
 {
     return ULootLockerRemoteSessionRequestHandler::StartRemoteSession(
         ELootLockerRemoteSessionLeaseIntent::login,
@@ -380,9 +378,7 @@ FString ULootLockerSDKManager::StartRemoteSession(
         PollingIntervalSeconds,
         TimeOutAfterMinutes,
         "",
-        Provider,
-        LoginKind,
-        LoginScopeId);
+        Provider);
 }
 
 FString ULootLockerSDKManager::StartRemoteSessionForLinking(
