@@ -105,6 +105,24 @@ namespace LootLockerUtilities
         return RequestUrl.Contains(TEXT("files"));
     }
 
+    /**
+     * Whether a request to this endpoint carries a credential in its body or its answer.
+     *
+     * The publisher-account doors take an email and a password, and answer with a publisher session
+     * token. Both are bearer credentials, so the request and response bodies must never reach a log
+     * line or the in-editor log UI.
+     */
+    static bool CarriesCredential(const FString& RequestUrl)
+    {
+        return RequestUrl.Contains(TEXT("publisher-account/"));
+    }
+
+    /**
+     * Replaces the values of the credential-bearing fields in a JSON body, keeping the shape so a
+     * log still shows which fields were sent.
+     */
+    FString RedactCredentialFieldsForLogging(const FString& JsonBody);
+
     static bool IsEmptyJsonString(const FString& JsonString)
     {
         return JsonString.Equals(FString("{}")) ||

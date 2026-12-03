@@ -2549,6 +2549,139 @@ FString ULootLockerManager::GetGameInfo(const FGameInfoResponseDelegateBP& OnCom
     }));
 }
 
+FString ULootLockerManager::PublisherAccountSignUp(const FString& Email, const FString& Password, const FLootLockerPublisherAccountScope& Scope, const FLootLockerPublisherAccountSignUpResponseDelegateBP& OnCompletedRequestBP)
+{
+    return ULootLockerSDKManager::PublisherAccountSignUp(Email, Password, Scope, FLootLockerPublisherAccountSignUpResponseDelegate::CreateLambda([OnCompletedRequestBP](FLootLockerPublisherAccountSignUpResponse Response)
+    {
+        OnCompletedRequestBP.ExecuteIfBound(Response);
+    }));
+}
+
+FString ULootLockerManager::PublisherAccountSignUpWithPublisherLogin(const FString& Email, const FString& Password, const FLootLockerPublisherAccountSignUpResponseDelegateBP& OnCompletedRequestBP)
+{
+    return ULootLockerSDKManager::PublisherAccountSignUp(Email, Password, FLootLockerPublisherAccountSignUpResponseDelegate::CreateLambda([OnCompletedRequestBP](FLootLockerPublisherAccountSignUpResponse Response)
+    {
+        OnCompletedRequestBP.ExecuteIfBound(Response);
+    }));
+}
+
+FString ULootLockerManager::PublisherAccountLogin(const FString& Email, const FString& Password, const FLootLockerPublisherAccountScope& Scope, const FLootLockerPublisherAccountSessionResponseDelegateBP& OnCompletedRequestBP)
+{
+    return ULootLockerSDKManager::PublisherAccountLogin(Email, Password, Scope, FLootLockerPublisherAccountSessionResponseDelegate::CreateLambda([OnCompletedRequestBP](FLootLockerPublisherAccountSessionResponse Response)
+    {
+        OnCompletedRequestBP.ExecuteIfBound(Response);
+    }));
+}
+
+FString ULootLockerManager::PublisherAccountLoginWithPublisherLogin(const FString& Email, const FString& Password, const FLootLockerPublisherAccountSessionResponseDelegateBP& OnCompletedRequestBP)
+{
+    return ULootLockerSDKManager::PublisherAccountLogin(Email, Password, FLootLockerPublisherAccountSessionResponseDelegate::CreateLambda([OnCompletedRequestBP](FLootLockerPublisherAccountSessionResponse Response)
+    {
+        OnCompletedRequestBP.ExecuteIfBound(Response);
+    }));
+}
+
+FString ULootLockerManager::PublisherAccountExchangeSession(const FString& PublisherToken, const FString& GameVersion, const FLootLockerPublisherAccountExchangeSessionResponseDelegateBP& OnCompletedRequestBP)
+{
+    return ULootLockerSDKManager::PublisherAccountExchangeSession(PublisherToken, GameVersion, FLootLockerPublisherAccountExchangeSessionResponseDelegate::CreateLambda([OnCompletedRequestBP](FLootLockerPublisherAccountExchangeSessionResponse Response)
+    {
+        OnCompletedRequestBP.ExecuteIfBound(Response);
+    }));
+}
+
+FString ULootLockerManager::PublisherAccountLoginAndStartSession(const FString& Email, const FString& Password, const FLootLockerPublisherAccountScope& Scope, const FLootLockerPublisherAccountSessionResponseDelegateBP& OnLoginCompletedRequestBP, const FLootLockerPublisherAccountExchangeSessionResponseDelegateBP& OnSessionCompletedRequestBP)
+{
+    return ULootLockerSDKManager::PublisherAccountLoginAndStartSession(Email, Password, Scope,
+        FLootLockerPublisherAccountSessionResponseDelegate::CreateLambda([OnLoginCompletedRequestBP](FLootLockerPublisherAccountSessionResponse Response)
+        {
+            OnLoginCompletedRequestBP.ExecuteIfBound(Response);
+        }),
+        FLootLockerPublisherAccountExchangeSessionResponseDelegate::CreateLambda([OnSessionCompletedRequestBP](FLootLockerPublisherAccountExchangeSessionResponse Response)
+        {
+            OnSessionCompletedRequestBP.ExecuteIfBound(Response);
+        }));
+}
+
+FString ULootLockerManager::PublisherAccountRequestVerification(const FString& Email, const FLootLockerPublisherAccountScope& Scope, const FLootLockerDefaultResponseBP& OnCompletedRequestBP)
+{
+    return ULootLockerSDKManager::PublisherAccountRequestVerification(Email, Scope, FLootLockerDefaultDelegate::CreateLambda([OnCompletedRequestBP](FLootLockerResponse Response)
+    {
+        OnCompletedRequestBP.ExecuteIfBound(Response);
+    }));
+}
+
+FString ULootLockerManager::PublisherAccountConfirmVerification(const FString& Token, const FLootLockerDefaultResponseBP& OnCompletedRequestBP)
+{
+    return ULootLockerSDKManager::PublisherAccountConfirmVerification(Token, FLootLockerDefaultDelegate::CreateLambda([OnCompletedRequestBP](FLootLockerResponse Response)
+    {
+        OnCompletedRequestBP.ExecuteIfBound(Response);
+    }));
+}
+
+FString ULootLockerManager::PublisherAccountRequestPasswordReset(const FString& Email, const FLootLockerPublisherAccountScope& Scope, const FLootLockerDefaultResponseBP& OnCompletedRequestBP)
+{
+    return ULootLockerSDKManager::PublisherAccountRequestPasswordReset(Email, Scope, FLootLockerDefaultDelegate::CreateLambda([OnCompletedRequestBP](FLootLockerResponse Response)
+    {
+        OnCompletedRequestBP.ExecuteIfBound(Response);
+    }));
+}
+
+FString ULootLockerManager::PublisherAccountConfirmPasswordReset(const FString& Token, const FString& Password, const FLootLockerDefaultResponseBP& OnCompletedRequestBP)
+{
+    return ULootLockerSDKManager::PublisherAccountConfirmPasswordReset(Token, Password, FLootLockerDefaultDelegate::CreateLambda([OnCompletedRequestBP](FLootLockerResponse Response)
+    {
+        OnCompletedRequestBP.ExecuteIfBound(Response);
+    }));
+}
+
+FString ULootLockerManager::PublisherAccountRequestMagicLink(const FString& Email, const FLootLockerPublisherAccountScope& Scope, const FLootLockerDefaultResponseBP& OnCompletedRequestBP)
+{
+    return ULootLockerSDKManager::PublisherAccountRequestMagicLink(Email, Scope, FLootLockerDefaultDelegate::CreateLambda([OnCompletedRequestBP](FLootLockerResponse Response)
+    {
+        OnCompletedRequestBP.ExecuteIfBound(Response);
+    }));
+}
+
+FString ULootLockerManager::PublisherAccountConfirmMagicLink(const FString& Token, const FLootLockerPublisherAccountSessionResponseDelegateBP& OnCompletedRequestBP)
+{
+    return ULootLockerSDKManager::PublisherAccountConfirmMagicLink(Token, FLootLockerPublisherAccountSessionResponseDelegate::CreateLambda([OnCompletedRequestBP](FLootLockerPublisherAccountSessionResponse Response)
+    {
+        OnCompletedRequestBP.ExecuteIfBound(Response);
+    }));
+}
+
+FString ULootLockerManager::PublisherAccountRevokeSession(const FString& PublisherToken, const FLootLockerDefaultResponseBP& OnCompletedRequestBP)
+{
+    return ULootLockerSDKManager::PublisherAccountRevokeSession(PublisherToken, FLootLockerDefaultDelegate::CreateLambda([OnCompletedRequestBP](FLootLockerResponse Response)
+    {
+        OnCompletedRequestBP.ExecuteIfBound(Response);
+    }));
+}
+
+FString ULootLockerManager::PublisherAccountListSessions(const FString& PublisherToken, const FLootLockerPublisherAccountListSessionsResponseDelegateBP& OnCompletedRequestBP)
+{
+    return ULootLockerSDKManager::PublisherAccountListSessions(PublisherToken, FLootLockerPublisherAccountListSessionsResponseDelegate::CreateLambda([OnCompletedRequestBP](FLootLockerPublisherAccountListSessionsResponse Response)
+    {
+        OnCompletedRequestBP.ExecuteIfBound(Response);
+    }));
+}
+
+FString ULootLockerManager::PublisherAccountDeleteAccount(const FString& PublisherToken, const FLootLockerDefaultResponseBP& OnCompletedRequestBP)
+{
+    return ULootLockerSDKManager::PublisherAccountDeleteAccount(PublisherToken, FLootLockerDefaultDelegate::CreateLambda([OnCompletedRequestBP](FLootLockerResponse Response)
+    {
+        OnCompletedRequestBP.ExecuteIfBound(Response);
+    }));
+}
+
+FString ULootLockerManager::PublisherAccountCompleteLease(const FString& LeaseCode, const FString& PublisherToken, const FString& Nonce, const FLootLockerPublisherAccountCompleteLeaseResponseDelegateBP& OnCompletedRequestBP)
+{
+    return ULootLockerSDKManager::PublisherAccountCompleteLease(LeaseCode, PublisherToken, Nonce, FLootLockerPublisherAccountCompleteLeaseResponseDelegate::CreateLambda([OnCompletedRequestBP](FLootLockerPublisherAccountCompleteLeaseResponse Response)
+    {
+        OnCompletedRequestBP.ExecuteIfBound(Response);
+    }));
+}
+
 FString ULootLockerManager::CheckConnectionStatus(const FString& ForPlayerWithUlid, const FLootLockerConnectionStateResponseBP& OnCompletedRequestBP)
 {
     return ULootLockerSDKManager::CheckConnectionStatus(FLootLockerConnectionStateDelegate::CreateLambda([OnCompletedRequestBP](FLootLockerConnectionStateResponse Response)
