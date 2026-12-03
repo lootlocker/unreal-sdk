@@ -57,6 +57,11 @@ FString ULootLockerRemoteSessionRequestHandler::StartRemoteSession(
 	const FString& ForPlayerWithUlid,
 	ELootLockerAccountProvider Provider)
 {
+	// The login is a configuration time decision, so it is read here rather than
+	// asked for at every call site. An unset scope names no login.
+	const FLootLockerPublisherAccountScope Scope = GetDefault<ULootLockerConfig>()->PublisherAccountScope;
+	const ELootLockerRemoteSessionLoginKind LoginKind = Scope.Kind == ELootLockerPublisherAccountScopeKind::Franchise ? ELootLockerRemoteSessionLoginKind::Franchise : (Scope.Kind == ELootLockerPublisherAccountScopeKind::Publisher ? ELootLockerRemoteSessionLoginKind::Publisher : ELootLockerRemoteSessionLoginKind::None);
+	const int64 LoginScopeId = Scope.Kind == ELootLockerPublisherAccountScopeKind::Franchise ? Scope.Scope_id : 0;
 	// Cancel any previously ongoing processes
 	for (auto& RemoteSessionProcess : RemoteSessionProcesses)
 	{
@@ -66,6 +71,7 @@ FString ULootLockerRemoteSessionRequestHandler::StartRemoteSession(
 	FString ProcessID = FGuid::NewGuid().ToString();
 	const FLootLockerRemoteSessionProcess NewRemoteSessionProcess(PollingIntervalSeconds, TimeOutAfterMinutes);
 	RemoteSessionProcesses.Add(ProcessID, NewRemoteSessionProcess);
+	RemoteSessionProcesses[ProcessID].LoginKind = LoginKind;
 
 	ULootLockerMiscellaneousRequestHandler::GetGameInfo(FGameInfoResponseDelegate::CreateLambda([
 			Intent, 
@@ -74,7 +80,9 @@ FString ULootLockerRemoteSessionRequestHandler::StartRemoteSession(
 			RemoteSessionLeaseStatusUpdate,
 			OnComplete,
 			ProcessID,
-			Provider](const FLootLockerGameInfoResponse& GameInfoResponse) 
+			Provider,
+			LoginKind,
+			LoginScopeId](const FLootLockerGameInfoResponse& GameInfoResponse) 
 	{
 		if(!GameInfoResponse.success) {
 				FLootLockerRemoteSessionProcess* _processPtr = RemoteSessionProcesses.Find(ProcessID);
@@ -104,7 +112,9 @@ FString ULootLockerRemoteSessionRequestHandler::StartRemoteSession(
 				[RemoteSessionLeaseInformation,
 					RemoteSessionLeaseStatusUpdate,
 					OnComplete,
-					ProcessID](const FLootLockerLeaseRemoteSessionResponse& LeaseResponse)
+					ProcessID,
+					LoginKind,
+					LoginScopeId](const FLootLockerLeaseRemoteSessionResponse& LeaseResponse)
 				{
 					FLootLockerRemoteSessionProcess* _processPtr = RemoteSessionProcesses.Find(ProcessID);
 					if (nullptr == _processPtr)
@@ -125,7 +135,9 @@ FString ULootLockerRemoteSessionRequestHandler::StartRemoteSession(
 					_process.LastUpdatedStatus = LeaseResponse.Status;
 					ContinualPollingAction(ProcessID, RemoteSessionLeaseStatusUpdate, OnComplete);
 				}),
-			Provider);
+			Provider,
+			LoginKind,
+			LoginScopeId);
 			
 		}));
 	return ProcessID;
@@ -139,11 +151,22 @@ FString ULootLockerRemoteSessionRequestHandler::RefreshRemoteSession(const FStri
 	AuthRequest.game_version = config->GameVersion;
 	AuthRequest.refresh_token = RefreshToken;
 
-	return LLAPI<FLootLockerRefreshRemoteSessionResponse>::CallAPI(AuthRequest, ULootLockerGameEndpoints::RefreshRemoteSessionEndpoint, { }, EmptyQueryParams, FLootLockerPlayerData(), OnComplete, LLAPI<FLootLockerRefreshRemoteSessionResponse>::FResponseInspectorCallback::CreateLambda([](const FLootLockerRefreshRemoteSessionResponse& Response)
+	// A refresh keeps the platform the session was started with, so a publisher
+	// account session is not silently rewritten as a remote session on refresh.
+	ELootLockerPlatform PlatformForRefresh = ELootLockerPlatform::Remote;
+	{
+		const TSharedPtr<FLootLockerPlayerData> ExistingPlayerData = ULootLockerStateData::GetStateForPlayerOrDefaultFromCache();
+		if (ExistingPlayerData.IsValid() && ExistingPlayerData->CurrentPlatform.Platform != ELootLockerPlatform::None)
+		{
+			PlatformForRefresh = ExistingPlayerData->CurrentPlatform.Platform;
+		}
+	}
+
+	return LLAPI<FLootLockerRefreshRemoteSessionResponse>::CallAPI(AuthRequest, ULootLockerGameEndpoints::RefreshRemoteSessionEndpoint, { }, EmptyQueryParams, FLootLockerPlayerData(), OnComplete, LLAPI<FLootLockerRefreshRemoteSessionResponse>::FResponseInspectorCallback::CreateLambda([PlatformForRefresh](const FLootLockerRefreshRemoteSessionResponse& Response)
 		{
 			if (Response.success)
 			{
-				FLootLockerPlayerData NewPlayerData = FLootLockerPlayerData::Create(Response.session_token, Response.Refresh_token, Response.player_identifier, Response.player_ulid, Response.public_uid, Response.player_name, "", "", ULootLockerPlatforms::GetPlatformRepresentationForPlatform(ELootLockerPlatform::Guest), FDateTime::Now().ToString(), Response.player_created_at);
+				FLootLockerPlayerData NewPlayerData = FLootLockerPlayerData::Create(Response.session_token, Response.Refresh_token, Response.player_identifier, Response.player_ulid, Response.public_uid, Response.player_name, "", "", ULootLockerPlatforms::GetPlatformRepresentationForPlatform(PlatformForRefresh), FDateTime::Now().ToString(), Response.player_created_at);
 				ULootLockerStateData::SavePlayerData(NewPlayerData);
 			}
 		}));
@@ -225,7 +248,7 @@ FString ULootLockerRemoteSessionRequestHandler::ContinualPollingAction(const FSt
 			{
 				if (!RemoteSessionResponse.player_ulid.IsEmpty())
 				{
-					FLootLockerPlayerData NewPlayerData = FLootLockerPlayerData::Create(RemoteSessionResponse.session_token, RemoteSessionResponse.Refresh_token, RemoteSessionResponse.player_identifier, RemoteSessionResponse.player_ulid, RemoteSessionResponse.public_uid, RemoteSessionResponse.player_name, "", "", ULootLockerPlatforms::GetPlatformRepresentationForPlatform(ELootLockerPlatform::Remote), FDateTime::Now().ToString(), RemoteSessionResponse.player_created_at);
+					FLootLockerPlayerData NewPlayerData = FLootLockerPlayerData::Create(RemoteSessionResponse.session_token, RemoteSessionResponse.Refresh_token, RemoteSessionResponse.player_identifier, RemoteSessionResponse.player_ulid, RemoteSessionResponse.public_uid, RemoteSessionResponse.player_name, "", "", ULootLockerPlatforms::GetPlatformRepresentationForPlatform(_innerProcess.LoginKind == ELootLockerRemoteSessionLoginKind::None ? ELootLockerPlatform::Remote : ELootLockerPlatform::PublisherAccount), FDateTime::Now().ToString(), RemoteSessionResponse.player_created_at);
 					ULootLockerStateData::SavePlayerData(NewPlayerData);					
 				}
 				OnComplete.ExecuteIfBound(RemoteSessionResponse);
@@ -266,7 +289,9 @@ FString ULootLockerRemoteSessionRequestHandler::LeaseRemoteSession(
     ELootLockerRemoteSessionLeaseIntent Intent,
     const FString& ForPlayerWithUlid,
     const LLAPI<FLootLockerLeaseRemoteSessionResponse>::FResponseInspectorCallback& OnCompleteCallback,
-    ELootLockerAccountProvider Provider)
+    ELootLockerAccountProvider Provider,
+    const ELootLockerRemoteSessionLoginKind LoginKind,
+    const int64 LoginScopeId)
 {
 	FLootLockerEndPoints Endpoint = ULootLockerGameEndpoints::LeaseRemoteSessionEndpoint;
 	FLootLockerPlayerData UserData = FLootLockerPlayerData();
@@ -293,6 +318,8 @@ FString ULootLockerRemoteSessionRequestHandler::LeaseRemoteSession(
 	{
 		RequestBody.Providers.Add(ProviderStr);
 	}
+	RequestBody.Login_kind = LoginKind;
+	RequestBody.Login_scope_id = LoginScopeId;
 	return LLAPI<FLootLockerLeaseRemoteSessionResponse>::CallAPI(RequestBody, Endpoint, {}, {}, UserData, OnCompleteCallback);
 }
 

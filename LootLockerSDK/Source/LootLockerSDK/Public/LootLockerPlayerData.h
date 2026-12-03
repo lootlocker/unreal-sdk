@@ -50,6 +50,29 @@ public:
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "LootLocker")
 	FString WhiteLabelToken = "";
 	/**
+	If this player is authorized using a publisher account, then this stores the publisher session token.
+	It is the credential for exchanging into another game of the publisher, and for revoking the session.
+	*/
+	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "LootLocker")
+	FString PublisherAccountToken = "";
+	/**
+	If this player is authorized using a publisher account, then this stores the organisation id the session acts for
+	*/
+	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "LootLocker")
+	int64 PublisherAccountPublisherId = 0;
+	/**
+	If this player is authorized using a publisher account, then this stores the login the session was minted through
+	(publisher or franchise)
+	*/
+	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "LootLocker")
+	FString PublisherAccountScopeKind = "";
+	/**
+	If this player is authorized using a publisher account, then this stores the organisation id for a publisher session
+	or the account scope id for a franchise session
+	*/
+	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "LootLocker")
+	int64 PublisherAccountScopeId = 0;
+	/**
 	The platform/authentication method used to authorize this player
 	*/
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "LootLocker")

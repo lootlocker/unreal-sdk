@@ -24,6 +24,7 @@ TMap<ELootLockerPlatform, FLootLockerPlatformRepresentation> ULootLockerPlatform
 		, {ELootLockerPlatform::Server, FLootLockerPlatformRepresentation(ELootLockerPlatform::Server, "server", "server")}
 		, {ELootLockerPlatform::GooglePlayGames, FLootLockerPlatformRepresentation(ELootLockerPlatform::GooglePlayGames, "google_play_games", "google_play_games")}
 		, {ELootLockerPlatform::Discord, FLootLockerPlatformRepresentation(ELootLockerPlatform::Discord, "discord", "discord")}
+		, {ELootLockerPlatform::PublisherAccount, FLootLockerPlatformRepresentation(ELootLockerPlatform::PublisherAccount, "publisher_account", "publisher_account")}
 };
 
 FString FLootLockerPlatformRepresentation::GetFriendlyPlatformString() const
