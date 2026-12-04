@@ -30,17 +30,17 @@ UENUM(BlueprintType)
 enum class ELootLockerPublisherAccountScopeKind : uint8
 {
     /** Name no login. Any login may complete a lease that names none. */
-    NotSet = 0 UMETA(DisplayName = "Not Set"),
+    not_set = 0 UMETA(DisplayName = "Not Set"),
     /** The publisher's own login. Takes no scope id. */
-    Publisher = 1 UMETA(DisplayName = "Publisher"),
+    publisher = 1 UMETA(DisplayName = "Publisher"),
     /** One franchise login of the publisher. Requires a scope id. */
-    Franchise = 2 UMETA(DisplayName = "Franchise"),
+    franchise = 2 UMETA(DisplayName = "Franchise"),
 };
 
 /**
  * The optional pair that names the login a publisher-account request is made through.
  *
- * Leave Kind as NotSet for the publisher login.
+ * Leave Kind as not_set for the publisher login.
  */
 USTRUCT(BlueprintType, Category = "LootLocker")
 struct FLootLockerPublisherAccountScope
@@ -49,9 +49,9 @@ struct FLootLockerPublisherAccountScope
 
     /** Which login the request is for. */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
-    ELootLockerPublisherAccountScopeKind Kind = ELootLockerPublisherAccountScopeKind::NotSet;
+    ELootLockerPublisherAccountScopeKind Kind = ELootLockerPublisherAccountScopeKind::not_set;
 
-    /** The account scope id of a franchise login. Required with Franchise, rejected otherwise. */
+    /** The account scope id of a franchise login. Required with franchise, rejected otherwise. */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
     int64 Scope_id = 0;
 };
@@ -86,7 +86,11 @@ struct FLootLockerPublisherAccountSignUpRequest
 
     /** The login to sign up through. Leave unset for the publisher login. */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
-    FLootLockerPublisherAccountScope Scope;
+    ELootLockerPublisherAccountScopeKind Scope_kind = ELootLockerPublisherAccountScopeKind::not_set;
+
+    /** The account scope id of a franchise login. Required with franchise, rejected otherwise. */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    int64 Scope_id = 0;
 };
 
 /**
@@ -111,7 +115,11 @@ struct FLootLockerPublisherAccountLoginRequest
 
     /** The login to sign in through. Leave unset for the publisher login. */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
-    FLootLockerPublisherAccountScope Scope;
+    ELootLockerPublisherAccountScopeKind Scope_kind = ELootLockerPublisherAccountScopeKind::not_set;
+
+    /** The account scope id of a franchise login. Required with franchise, rejected otherwise. */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    int64 Scope_id = 0;
 };
 
 /**
@@ -132,7 +140,11 @@ struct FLootLockerPublisherAccountRequestVerificationRequest
 
     /** The login the account belongs to. Leave unset for the publisher login. */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
-    FLootLockerPublisherAccountScope Scope;
+    ELootLockerPublisherAccountScopeKind Scope_kind = ELootLockerPublisherAccountScopeKind::not_set;
+
+    /** The account scope id of a franchise login. Required with franchise, rejected otherwise. */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    int64 Scope_id = 0;
 };
 
 /**
@@ -166,7 +178,11 @@ struct FLootLockerPublisherAccountRequestPasswordResetRequest
 
     /** The login the account belongs to. Leave unset for the publisher login. */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
-    FLootLockerPublisherAccountScope Scope;
+    ELootLockerPublisherAccountScopeKind Scope_kind = ELootLockerPublisherAccountScopeKind::not_set;
+
+    /** The account scope id of a franchise login. Required with franchise, rejected otherwise. */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    int64 Scope_id = 0;
 };
 
 /**
@@ -208,7 +224,11 @@ struct FLootLockerPublisherAccountRequestMagicLinkRequest
 
     /** The login to sign in through. Leave unset for the publisher login. */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
-    FLootLockerPublisherAccountScope Scope;
+    ELootLockerPublisherAccountScopeKind Scope_kind = ELootLockerPublisherAccountScopeKind::not_set;
+
+    /** The account scope id of a franchise login. Required with franchise, rejected otherwise. */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    int64 Scope_id = 0;
 };
 
 /**
@@ -339,7 +359,7 @@ struct FLootLockerPublisherAccountSessionResponse : public FLootLockerResponse
 
     /** The login the session acts for: publisher or franchise. */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
-    ELootLockerPublisherAccountScopeKind Scope_kind = ELootLockerPublisherAccountScopeKind::NotSet;
+    ELootLockerPublisherAccountScopeKind Scope_kind = ELootLockerPublisherAccountScopeKind::not_set;
 
     /** The organisation id for a publisher session, the account scope id for a franchise session. */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
@@ -418,7 +438,7 @@ struct FLootLockerPublisherAccountSession
 
     /** The scope kind stamped on the session at login. */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
-    ELootLockerPublisherAccountScopeKind Scope_kind = ELootLockerPublisherAccountScopeKind::NotSet;
+    ELootLockerPublisherAccountScopeKind Scope_kind = ELootLockerPublisherAccountScopeKind::not_set;
 
     /** The publisher id for a publisher scope, the franchise scope id otherwise. */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
