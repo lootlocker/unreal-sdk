@@ -6,10 +6,21 @@
 #include "CoreMinimal.h"
 #include "LootLockerResponse.h"
 #include "LootLockerPlayerData.h"
+#include "LootLockerPlatformManager.h"
 #include "LootLockerLeaderboardRequestHandler.generated.h"
 
 /// @addtogroup Leaderboard
 /// @{
+UENUM(BlueprintType, Category = "LootLocker")
+/** The kind of entity a player metadata reward applies to. */
+enum class ELootLockerEntityType : uint8
+{
+    Unknown = 0,
+    Player = 1,
+    Character = 2,
+    Item = 3,
+};
+
 UENUM(BlueprintType, Category = "LootLocker")
 /** Entity kinds that can be given as leaderboard rewards. */
 enum class ELootLockerLeaderboardRewardEntityKind : uint8
@@ -324,7 +335,7 @@ struct FLootLockerLeaderboardPlatformKeyRewardDetails
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
     FString campaign_name = "";
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
-    FString platform = "";
+    ELootLockerPlatform platform = ELootLockerPlatform::None;
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
     FString id = "";
 };
@@ -350,7 +361,7 @@ struct FLootLockerLeaderboardPlayerMetadataRewardDetails
 {
     GENERATED_BODY()
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
-    FString entity_type = "";
+    ELootLockerEntityType entity_type = ELootLockerEntityType::Unknown;
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
     FString key_name = "";
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
@@ -370,7 +381,7 @@ struct FLootLockerLeaderboardPlayerMetadataReward
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
     FString reward_id = "";
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
-    FString entity_type = "";
+    ELootLockerEntityType entity_type = ELootLockerEntityType::Unknown;
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
     FString key_name = "";
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
