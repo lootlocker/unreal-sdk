@@ -241,9 +241,9 @@ FLootLockerNotification GenerateLootLockerNotification(const FString& notificati
         /*Created_at*/
         FDateTime::Now(),
         /*Expiration_date*/
-        FDateTime::Now(),
+        FDateTime::Now().ToString(),
         /*Read_at*/
-        FDateTime::Now(),
+        FDateTime::Now().ToString(),
         /*Notification_type*/
         LootLockerNotificationsStaticStrings::NotificationTypes::PullRewardAcquired,
         /*Priority*/
