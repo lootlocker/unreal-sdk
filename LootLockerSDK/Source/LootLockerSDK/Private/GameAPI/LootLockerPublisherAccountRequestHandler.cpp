@@ -9,80 +9,27 @@
 
 namespace
 {
-    // The publisher-account routes sit at the domain root rather than under /game, and several optional
-    // fields must be omitted rather than sent as their zero value. The bodies are therefore serialized
-    // through UStructToJsonObject and the optional fields removed afterwards.
-
-    // The enumerator name is the wire value. GetNameStringByValue is used rather than
-    // ULootLockerEnumUtils::GetEnum because that helper is backed by GetDisplayNameTextByValue, which reads
-    // the UMETA display name ("Not Set") rather than the enumerator name ("not_set").
-    FString ScopeKindToWire(const ELootLockerPublisherAccountScopeKind Kind)
-    {
-        const UEnum* Enum = StaticEnum<ELootLockerPublisherAccountScopeKind>();
-        if (Enum == nullptr)
-        {
-            return FString();
-        }
-
-        FString Name = Enum->GetNameStringByValue(static_cast<int64>(Kind));
-
-        // Strip the "ELootLockerPublisherAccountScopeKind::" prefix that GetNameStringByValue includes.
-        int32 SeparatorIndex = INDEX_NONE;
-        if (Name.FindLastChar(TEXT(':'), SeparatorIndex))
-        {
-            Name = Name.RightChop(SeparatorIndex + 1);
-        }
-
-        // An unset scope names no login, so it is omitted rather than sent as a name.
-        return Name == TEXT("NotSet") ? FString() : Name.ToLower();
-    }
+    // The publisher-account routes sit at the domain root rather than under /game, and the optional fields
+    // must be omitted rather than sent as their zero value: the server reads an absent scope_kind as the
+    // publisher login but refuses "not_set", and refuses a game_version it cannot parse. The bodies are
+    // therefore serialized by the SDK's own converter and the unset fields removed afterwards.
 
     // The scope pair is additive: an unset scope sends neither field, which is the publisher login.
-    void AddScope(const TSharedRef<FJsonObject>& JsonObject, const FLootLockerPublisherAccountScope& Scope)
+    template<typename RequestType>
+    FString ScopedRequestToJsonString(const RequestType& Request)
     {
-        const FString ScopeKind = ScopeKindToWire(Scope.Kind);
-        if (!ScopeKind.IsEmpty())
+        const TSharedRef<FJsonObject> JsonObject = LootLockerUtilities::UStructToJsonObject(Request);
+
+        if (Request.Scope_kind == ELootLockerPublisherAccountScopeKind::not_set)
         {
-            JsonObject->SetStringField(TEXT("scope_kind"), ScopeKind);
+            JsonObject->RemoveField(TEXT("scope_kind"));
         }
 
-        if (Scope.Scope_id != 0)
+        if (Request.Scope_id == 0)
         {
-            JsonObject->SetNumberField(TEXT("scope_id"), static_cast<double>(Scope.Scope_id));
+            JsonObject->RemoveField(TEXT("scope_id"));
         }
-    }
 
-    FString SignUpRequestToJsonString(const FLootLockerPublisherAccountSignUpRequest& Request)
-    {
-        const TSharedRef<FJsonObject> JsonObject = LootLockerUtilities::UStructToJsonObject(Request);
-        AddScope(JsonObject, Request.Scope);
-        return LootLockerUtilities::FStringFromJsonObject(JsonObject);
-    }
-    FString LoginRequestToJsonString(const FLootLockerPublisherAccountLoginRequest& Request)
-    {
-        const TSharedRef<FJsonObject> JsonObject = LootLockerUtilities::UStructToJsonObject(Request);
-        AddScope(JsonObject, Request.Scope);
-        return LootLockerUtilities::FStringFromJsonObject(JsonObject);
-    }
-
-    FString RequestVerificationRequestToJsonString(const FLootLockerPublisherAccountRequestVerificationRequest& Request)
-    {
-        const TSharedRef<FJsonObject> JsonObject = LootLockerUtilities::UStructToJsonObject(Request);
-        AddScope(JsonObject, Request.Scope);
-        return LootLockerUtilities::FStringFromJsonObject(JsonObject);
-    }
-
-    FString RequestPasswordResetRequestToJsonString(const FLootLockerPublisherAccountRequestPasswordResetRequest& Request)
-    {
-        const TSharedRef<FJsonObject> JsonObject = LootLockerUtilities::UStructToJsonObject(Request);
-        AddScope(JsonObject, Request.Scope);
-        return LootLockerUtilities::FStringFromJsonObject(JsonObject);
-    }
-
-    FString RequestMagicLinkRequestToJsonString(const FLootLockerPublisherAccountRequestMagicLinkRequest& Request)
-    {
-        const TSharedRef<FJsonObject> JsonObject = LootLockerUtilities::UStructToJsonObject(Request);
-        AddScope(JsonObject, Request.Scope);
         return LootLockerUtilities::FStringFromJsonObject(JsonObject);
     }
 
@@ -97,13 +44,6 @@ namespace
             JsonObject->RemoveField(TEXT("game_version"));
         }
 
-        return LootLockerUtilities::FStringFromJsonObject(JsonObject);
-    }
-
-    FString TokenOnlyRequestToJsonString(const FString& Token)
-    {
-        const TSharedRef<FJsonObject> JsonObject = MakeShared<FJsonObject>();
-        JsonObject->SetStringField(TEXT("token"), Token);
         return LootLockerUtilities::FStringFromJsonObject(JsonObject);
     }
 
@@ -172,9 +112,8 @@ bool ULootLockerPublisherAccountRequestHandler::IsDevelopmentMode()
 
 FString ULootLockerPublisherAccountRequestHandler::PublisherAccountSignUp(const FLootLockerPublisherAccountSignUpRequest& Request, const FLootLockerPublisherAccountSignUpResponseDelegate& OnCompletedRequest)
 {
-    FString ContentString = SignUpRequestToJsonString(Request);
-    return LLAPI<FLootLockerPublisherAccountSignUpResponse>::CallAPIUsingRawJSON(
-        ContentString,
+    return LLAPI<FLootLockerPublisherAccountSignUpResponse>::CallAPI(
+        Request,
         ULootLockerGameEndpoints::PublisherAccountSignUpEndpoint,
         {},
         EmptyQueryParams,
@@ -184,9 +123,8 @@ FString ULootLockerPublisherAccountRequestHandler::PublisherAccountSignUp(const 
 
 FString ULootLockerPublisherAccountRequestHandler::PublisherAccountLogin(const FLootLockerPublisherAccountLoginRequest& Request, const FLootLockerPublisherAccountSessionResponseDelegate& OnCompletedRequest)
 {
-    FString ContentString = LoginRequestToJsonString(Request);
-    return LLAPI<FLootLockerPublisherAccountSessionResponse>::CallAPIUsingRawJSON(
-        ContentString,
+    return LLAPI<FLootLockerPublisherAccountSessionResponse>::CallAPI(
+        Request,
         ULootLockerGameEndpoints::PublisherAccountLoginEndpoint,
         {},
         EmptyQueryParams,
@@ -196,9 +134,8 @@ FString ULootLockerPublisherAccountRequestHandler::PublisherAccountLogin(const F
 
 FString ULootLockerPublisherAccountRequestHandler::PublisherAccountRequestVerification(const FLootLockerPublisherAccountRequestVerificationRequest& Request, const FLootLockerDefaultDelegate& OnCompletedRequest)
 {
-    FString ContentString = RequestVerificationRequestToJsonString(Request);
-    return LLAPI<FLootLockerResponse>::CallAPIUsingRawJSON(
-        ContentString,
+    return LLAPI<FLootLockerResponse>::CallAPI(
+        Request,
         ULootLockerGameEndpoints::PublisherAccountRequestVerificationEndpoint,
         {},
         EmptyQueryParams,
@@ -208,11 +145,10 @@ FString ULootLockerPublisherAccountRequestHandler::PublisherAccountRequestVerifi
 
 FString ULootLockerPublisherAccountRequestHandler::PublisherAccountConfirmVerification(const FString& Token, const FLootLockerDefaultDelegate& OnCompletedRequest)
 {
-    const TSharedRef<FJsonObject> JsonObject = MakeShared<FJsonObject>();
-    JsonObject->SetStringField(TEXT("token"), Token);
-    FString ContentString = LootLockerUtilities::JsonObjectToString(JsonObject);
-    return LLAPI<FLootLockerResponse>::CallAPIUsingRawJSON(
-        ContentString,
+    FLootLockerPublisherAccountConfirmVerificationRequest Request;
+    Request.Token = Token;
+    return LLAPI<FLootLockerResponse>::CallAPI(
+        Request,
         ULootLockerGameEndpoints::PublisherAccountConfirmVerificationEndpoint,
         {},
         EmptyQueryParams,
@@ -222,9 +158,8 @@ FString ULootLockerPublisherAccountRequestHandler::PublisherAccountConfirmVerifi
 
 FString ULootLockerPublisherAccountRequestHandler::PublisherAccountRequestPasswordReset(const FLootLockerPublisherAccountRequestPasswordResetRequest& Request, const FLootLockerDefaultDelegate& OnCompletedRequest)
 {
-    FString ContentString = RequestPasswordResetRequestToJsonString(Request);
-    return LLAPI<FLootLockerResponse>::CallAPIUsingRawJSON(
-        ContentString,
+    return LLAPI<FLootLockerResponse>::CallAPI(
+        Request,
         ULootLockerGameEndpoints::PublisherAccountRequestPasswordResetEndpoint,
         {},
         EmptyQueryParams,
@@ -234,12 +169,11 @@ FString ULootLockerPublisherAccountRequestHandler::PublisherAccountRequestPasswo
 
 FString ULootLockerPublisherAccountRequestHandler::PublisherAccountConfirmPasswordReset(const FString& Token, const FString& Password, const FLootLockerDefaultDelegate& OnCompletedRequest)
 {
-    const TSharedRef<FJsonObject> JsonObject = MakeShared<FJsonObject>();
-    JsonObject->SetStringField(TEXT("token"), Token);
-    JsonObject->SetStringField(TEXT("password"), Password);
-    FString ContentString = LootLockerUtilities::JsonObjectToString(JsonObject);
-    return LLAPI<FLootLockerResponse>::CallAPIUsingRawJSON(
-        ContentString,
+    FLootLockerPublisherAccountConfirmPasswordResetRequest Request;
+    Request.Token = Token;
+    Request.Password = Password;
+    return LLAPI<FLootLockerResponse>::CallAPI(
+        Request,
         ULootLockerGameEndpoints::PublisherAccountConfirmPasswordResetEndpoint,
         {},
         EmptyQueryParams,
@@ -249,9 +183,8 @@ FString ULootLockerPublisherAccountRequestHandler::PublisherAccountConfirmPasswo
 
 FString ULootLockerPublisherAccountRequestHandler::PublisherAccountRequestMagicLink(const FLootLockerPublisherAccountRequestMagicLinkRequest& Request, const FLootLockerDefaultDelegate& OnCompletedRequest)
 {
-    FString ContentString = RequestMagicLinkRequestToJsonString(Request);
-    return LLAPI<FLootLockerResponse>::CallAPIUsingRawJSON(
-        ContentString,
+    return LLAPI<FLootLockerResponse>::CallAPI(
+        Request,
         ULootLockerGameEndpoints::PublisherAccountRequestMagicLinkEndpoint,
         {},
         EmptyQueryParams,
@@ -261,9 +194,10 @@ FString ULootLockerPublisherAccountRequestHandler::PublisherAccountRequestMagicL
 
 FString ULootLockerPublisherAccountRequestHandler::PublisherAccountConfirmMagicLink(const FString& Token, const FLootLockerPublisherAccountSessionResponseDelegate& OnCompletedRequest)
 {
-    FString ContentString = TokenOnlyRequestToJsonString(Token);
-    return LLAPI<FLootLockerPublisherAccountSessionResponse>::CallAPIUsingRawJSON(
-        ContentString,
+    FLootLockerPublisherAccountRevokeSessionRequest Request;
+    Request.Token = Token;
+    return LLAPI<FLootLockerPublisherAccountSessionResponse>::CallAPI(
+        Request,
         ULootLockerGameEndpoints::PublisherAccountConfirmMagicLinkEndpoint,
         {},
         EmptyQueryParams,
@@ -289,9 +223,8 @@ FString ULootLockerPublisherAccountRequestHandler::PublisherAccountExchangeSessi
         Request.Token = PublisherToken;
         Request.Game_version = GameVersion;
 
-        FString ContentString = ExchangeSessionRequestToJsonString(Request);
-        LLAPI<FLootLockerPublisherAccountExchangeSessionResponse>::CallAPIUsingRawJSON(
-            ContentString,
+        LLAPI<FLootLockerPublisherAccountExchangeSessionResponse>::CallAPI(
+            Request,
             ULootLockerGameEndpoints::PublisherAccountExchangeSessionEndpoint,
             {},
             EmptyQueryParams,
@@ -304,9 +237,10 @@ FString ULootLockerPublisherAccountRequestHandler::PublisherAccountExchangeSessi
 
 FString ULootLockerPublisherAccountRequestHandler::PublisherAccountRevokeSession(const FString& PublisherToken, const FLootLockerDefaultDelegate& OnCompletedRequest)
 {
-    FString ContentString = TokenOnlyRequestToJsonString(PublisherToken);
-    return LLAPI<FLootLockerResponse>::CallAPIUsingRawJSON(
-        ContentString,
+    FLootLockerPublisherAccountRevokeSessionRequest Request;
+    Request.Token = PublisherToken;
+    return LLAPI<FLootLockerResponse>::CallAPI(
+        Request,
         ULootLockerGameEndpoints::PublisherAccountRevokeSessionEndpoint,
         {},
         EmptyQueryParams,
@@ -316,9 +250,10 @@ FString ULootLockerPublisherAccountRequestHandler::PublisherAccountRevokeSession
 
 FString ULootLockerPublisherAccountRequestHandler::PublisherAccountListSessions(const FString& PublisherToken, const FLootLockerPublisherAccountListSessionsResponseDelegate& OnCompletedRequest)
 {
-    FString ContentString = TokenOnlyRequestToJsonString(PublisherToken);
-    return LLAPI<FLootLockerPublisherAccountListSessionsResponse>::CallAPIUsingRawJSON(
-        ContentString,
+    FLootLockerPublisherAccountRevokeSessionRequest Request;
+    Request.Token = PublisherToken;
+    return LLAPI<FLootLockerPublisherAccountListSessionsResponse>::CallAPI(
+        Request,
         ULootLockerGameEndpoints::PublisherAccountListSessionsEndpoint,
         {},
         EmptyQueryParams,
@@ -328,9 +263,10 @@ FString ULootLockerPublisherAccountRequestHandler::PublisherAccountListSessions(
 
 FString ULootLockerPublisherAccountRequestHandler::PublisherAccountDeleteAccount(const FString& PublisherToken, const FLootLockerDefaultDelegate& OnCompletedRequest)
 {
-    FString ContentString = TokenOnlyRequestToJsonString(PublisherToken);
-    return LLAPI<FLootLockerResponse>::CallAPIUsingRawJSON(
-        ContentString,
+    FLootLockerPublisherAccountRevokeSessionRequest Request;
+    Request.Token = PublisherToken;
+    return LLAPI<FLootLockerResponse>::CallAPI(
+        Request,
         ULootLockerGameEndpoints::PublisherAccountDeleteAccountEndpoint,
         {},
         EmptyQueryParams,
@@ -345,9 +281,8 @@ FString ULootLockerPublisherAccountRequestHandler::PublisherAccountCompleteLease
     Request.Token = PublisherToken;
     Request.Nonce = Nonce;
 
-    FString ContentString = CompleteLeaseRequestToJsonString(Request);
-    return LLAPI<FLootLockerPublisherAccountCompleteLeaseResponse>::CallAPIUsingRawJSON(
-        ContentString,
+    return LLAPI<FLootLockerPublisherAccountCompleteLeaseResponse>::CallAPI(
+        Request,
         ULootLockerGameEndpoints::PublisherAccountCompleteLeaseEndpoint,
         {},
         EmptyQueryParams,

@@ -18,25 +18,6 @@
 
 TMap<FString, FLootLockerRemoteSessionProcess> ULootLockerRemoteSessionRequestHandler::RemoteSessionProcesses = TMap<FString, FLootLockerRemoteSessionProcess>();
 
-namespace
-{
-    // The wire values of ELootLockerPublisherAccountScopeKind. Kept explicit so the enum's member names
-    // never leak into a request body: FJsonObjectConverter would otherwise serialize "Publisher" where
-    // the API expects "publisher".
-    FString ScopeKindToWire(const ELootLockerPublisherAccountScopeKind Kind)
-    {
-        switch (Kind)
-        {
-        case ELootLockerPublisherAccountScopeKind::Publisher:
-            return TEXT("publisher");
-        case ELootLockerPublisherAccountScopeKind::Franchise:
-            return TEXT("franchise");
-        default:
-            return FString();
-        }
-    }
-}
-
 static FString GetProviderUrlParam(ELootLockerAccountProvider Provider)
 {
 	if (Provider == ELootLockerAccountProvider::Guest)
@@ -80,7 +61,7 @@ FString ULootLockerRemoteSessionRequestHandler::StartRemoteSession(
 	// asked for at every call site. An unset scope names no login.
 	const FLootLockerPublisherAccountScope Scope = GetDefault<ULootLockerConfig>()->PublisherAccountScope;
 	const ELootLockerPublisherAccountScopeKind LoginKind = Scope.Kind;
-	const int64 LoginScopeId = Scope.Kind == ELootLockerPublisherAccountScopeKind::Franchise ? Scope.Scope_id : 0;
+	const int64 LoginScopeId = Scope.Kind == ELootLockerPublisherAccountScopeKind::franchise ? Scope.Scope_id : 0;
 	// Cancel any previously ongoing processes
 	for (auto& RemoteSessionProcess : RemoteSessionProcesses)
 	{
@@ -337,7 +318,7 @@ FString ULootLockerRemoteSessionRequestHandler::LeaseRemoteSession(
 	{
 		RequestBody.Providers.Add(ProviderStr);
 	}
-	RequestBody.Login_kind = ScopeKindToWire(LoginKind);
+	RequestBody.Login_kind = LoginKind;
 	RequestBody.Login_scope_id = LoginScopeId;
 	return LLAPI<FLootLockerLeaseRemoteSessionResponse>::CallAPI(RequestBody, Endpoint, {}, {}, UserData, OnCompleteCallback);
 }

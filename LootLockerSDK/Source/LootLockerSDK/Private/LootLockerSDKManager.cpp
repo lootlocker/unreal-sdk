@@ -1945,7 +1945,8 @@ FString ULootLockerSDKManager::PublisherAccountSignUp(const FString& Email, cons
     Request.Development_mode = ULootLockerPublisherAccountRequestHandler::IsDevelopmentMode();
     Request.Email = Email;
     Request.Password = Password;
-    Request.Scope = Scope;
+    Request.Scope_kind = Scope.Kind;
+    Request.Scope_id = Scope.Scope_id;
     return ULootLockerPublisherAccountRequestHandler::PublisherAccountSignUp(Request, OnCompletedRequest);
 }
 
@@ -1971,7 +1972,8 @@ FString ULootLockerSDKManager::PublisherAccountLogin(const FString& Email, const
         Request.Game_id = GameId;
         Request.Email = Email;
         Request.Password = Password;
-        Request.Scope = Scope;
+        Request.Scope_kind = Scope.Kind;
+        Request.Scope_id = Scope.Scope_id;
         ULootLockerPublisherAccountRequestHandler::PublisherAccountLogin(Request, OnCompletedRequest);
     });
 
@@ -2049,7 +2051,8 @@ FString ULootLockerSDKManager::PublisherAccountRequestVerification(const FString
         FLootLockerPublisherAccountRequestVerificationRequest Request;
         Request.Game_id = GameId;
         Request.Email = Email;
-        Request.Scope = Scope;
+        Request.Scope_kind = Scope.Kind;
+        Request.Scope_id = Scope.Scope_id;
         ULootLockerPublisherAccountRequestHandler::PublisherAccountRequestVerification(Request, OnCompletedRequest);
     });
 
@@ -2082,7 +2085,8 @@ FString ULootLockerSDKManager::PublisherAccountRequestPasswordReset(const FStrin
         FLootLockerPublisherAccountRequestPasswordResetRequest Request;
         Request.Game_id = GameId;
         Request.Email = Email;
-        Request.Scope = Scope;
+        Request.Scope_kind = Scope.Kind;
+        Request.Scope_id = Scope.Scope_id;
         ULootLockerPublisherAccountRequestHandler::PublisherAccountRequestPasswordReset(Request, OnCompletedRequest);
     });
 
@@ -2105,7 +2109,8 @@ FString ULootLockerSDKManager::PublisherAccountRequestMagicLink(const FString& E
     Request.Game_api_key = GetDefault<ULootLockerConfig>()->LootLockerGameKey;
     Request.Development_mode = ULootLockerPublisherAccountRequestHandler::IsDevelopmentMode();
     Request.Email = Email;
-    Request.Scope = Scope;
+    Request.Scope_kind = Scope.Kind;
+    Request.Scope_id = Scope.Scope_id;
     return ULootLockerPublisherAccountRequestHandler::PublisherAccountRequestMagicLink(Request, OnCompletedRequest);
 }
 
