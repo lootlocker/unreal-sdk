@@ -59,9 +59,9 @@ namespace
         return LootLockerUtilities::FStringFromJsonObject(JsonObject);
     }
 
-    // The legacy game id of the configured game, resolved once per API key.
+    // The legacy game id of the configured game. The API key is a constant in the config, so the id is
+    // resolved once and reused rather than re-read on every call.
     int64 CachedGameId = 0;
-    FString CachedGameIdApiKey;
 }
 
 void ULootLockerPublisherAccountRequestHandler::ResolveGameId(const TFunction<void(int64 GameId, bool bSuccess)>& OnResolved)
@@ -75,7 +75,7 @@ void ULootLockerPublisherAccountRequestHandler::ResolveGameId(const TFunction<vo
         return;
     }
 
-    if (CachedGameId != 0 && CachedGameIdApiKey == ApiKey)
+    if (CachedGameId != 0)
     {
         OnResolved(CachedGameId, true);
         return;
@@ -84,7 +84,7 @@ void ULootLockerPublisherAccountRequestHandler::ResolveGameId(const TFunction<vo
     // Goes through LootLockerSDKManager so the initialization check is the SDK's own rather than a
     // second one here.
     ULootLockerSDKManager::GetGameInfo(FGameInfoResponseDelegate::CreateLambda(
-        [ApiKey, OnResolved](const FLootLockerGameInfoResponse& Response)
+        [OnResolved](const FLootLockerGameInfoResponse& Response)
         {
             if (!Response.success || Response.Info.Game_id == 0)
             {
@@ -93,15 +93,8 @@ void ULootLockerPublisherAccountRequestHandler::ResolveGameId(const TFunction<vo
             }
 
             CachedGameId = Response.Info.Game_id;
-            CachedGameIdApiKey = ApiKey;
             OnResolved(CachedGameId, true);
         }));
-}
-
-void ULootLockerPublisherAccountRequestHandler::ClearGameIdCache()
-{
-    CachedGameId = 0;
-    CachedGameIdApiKey.Empty();
 }
 
 bool ULootLockerPublisherAccountRequestHandler::IsDevelopmentMode()
