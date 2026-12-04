@@ -91,13 +91,13 @@ struct FLootLockerPublisherAccountSignUpRequest
 {
     GENERATED_BODY()
 
-    /** The game API key. The publisher is resolved from the game it names. */
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    /** The game API key, taken from the configured game. The publisher is resolved from it. */
+    UPROPERTY(BlueprintReadOnly, Category = "LootLocker")
     FString Game_api_key = "";
 
-    /** Whether the key names the development game rather than the live one. */
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
-    bool Development_mode = false;
+    /** The prod environment is effectively dead, so this is always the development game. */
+    UPROPERTY(BlueprintReadOnly, Category = "LootLocker")
+    bool Development_mode = true;
 
     /** The account email address. Trimmed and lowercased by the server. */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
@@ -217,13 +217,13 @@ struct FLootLockerPublisherAccountRequestMagicLinkRequest
 {
     GENERATED_BODY()
 
-    /** The game API key. The publisher is resolved from the game it names. */
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    /** The game API key, taken from the configured game. The publisher is resolved from it. */
+    UPROPERTY(BlueprintReadOnly, Category = "LootLocker")
     FString Game_api_key = "";
 
-    /** Whether the key names the development game rather than the live one. */
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
-    bool Development_mode = false;
+    /** The prod environment is effectively dead, so this is always the development game. */
+    UPROPERTY(BlueprintReadOnly, Category = "LootLocker")
+    bool Development_mode = true;
 
     /** The account email address. */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
