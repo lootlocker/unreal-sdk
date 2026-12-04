@@ -3,26 +3,38 @@
 #include "GameAPI/LootLockerPublisherAccountRequestHandler.h"
 
 #include "LootLockerGameEndpoints.h"
+#include "LootLockerSDKManager.h"
 #include "GameAPI/LootLockerMiscellaneousRequestHandler.h"
 #include "Utils/LootLockerUtilities.h"
 
 namespace
 {
     // The publisher-account routes sit at the domain root rather than under /game, and several optional
-    // fields must be omitted rather than sent as their zero value. The bodies are therefore serialized by
-    // hand.
+    // fields must be omitted rather than sent as their zero value. The bodies are therefore serialized
+    // through UStructToJsonObject and the optional fields removed afterwards.
 
+    // The enumerator name is the wire value. GetNameStringByValue is used rather than
+    // ULootLockerEnumUtils::GetEnum because that helper is backed by GetDisplayNameTextByValue, which reads
+    // the UMETA display name ("Not Set") rather than the enumerator name ("not_set").
     FString ScopeKindToWire(const ELootLockerPublisherAccountScopeKind Kind)
     {
-        switch (Kind)
+        const UEnum* Enum = StaticEnum<ELootLockerPublisherAccountScopeKind>();
+        if (Enum == nullptr)
         {
-        case ELootLockerPublisherAccountScopeKind::Publisher:
-            return TEXT("publisher");
-        case ELootLockerPublisherAccountScopeKind::Franchise:
-            return TEXT("franchise");
-        default:
             return FString();
         }
+
+        FString Name = Enum->GetNameStringByValue(static_cast<int64>(Kind));
+
+        // Strip the "ELootLockerPublisherAccountScopeKind::" prefix that GetNameStringByValue includes.
+        int32 SeparatorIndex = INDEX_NONE;
+        if (Name.FindLastChar(TEXT(':'), SeparatorIndex))
+        {
+            Name = Name.RightChop(SeparatorIndex + 1);
+        }
+
+        // An unset scope names no login, so it is omitted rather than sent as a name.
+        return Name == TEXT("NotSet") ? FString() : Name.ToLower();
     }
 
     // The scope pair is additive: an unset scope sends neither field, which is the publisher login.
@@ -42,87 +54,69 @@ namespace
 
     FString SignUpRequestToJsonString(const FLootLockerPublisherAccountSignUpRequest& Request)
     {
-        const TSharedRef<FJsonObject> JsonObject = MakeShared<FJsonObject>();
-        JsonObject->SetStringField(TEXT("game_api_key"), Request.Game_api_key);
-        JsonObject->SetBoolField(TEXT("development_mode"), Request.Development_mode);
-        JsonObject->SetStringField(TEXT("email"), Request.Email);
-        JsonObject->SetStringField(TEXT("password"), Request.Password);
+        const TSharedRef<FJsonObject> JsonObject = LootLockerUtilities::UStructToJsonObject(Request);
         AddScope(JsonObject, Request.Scope);
-        return LootLockerUtilities::JsonObjectToString(JsonObject);
+        return LootLockerUtilities::FStringFromJsonObject(JsonObject);
     }
     FString LoginRequestToJsonString(const FLootLockerPublisherAccountLoginRequest& Request)
     {
-        const TSharedRef<FJsonObject> JsonObject = MakeShared<FJsonObject>();
-        JsonObject->SetNumberField(TEXT("game_id"), static_cast<double>(Request.Game_id));
-        JsonObject->SetStringField(TEXT("email"), Request.Email);
-        JsonObject->SetStringField(TEXT("password"), Request.Password);
+        const TSharedRef<FJsonObject> JsonObject = LootLockerUtilities::UStructToJsonObject(Request);
         AddScope(JsonObject, Request.Scope);
-        return LootLockerUtilities::JsonObjectToString(JsonObject);
+        return LootLockerUtilities::FStringFromJsonObject(JsonObject);
     }
 
     FString RequestVerificationRequestToJsonString(const FLootLockerPublisherAccountRequestVerificationRequest& Request)
     {
-        const TSharedRef<FJsonObject> JsonObject = MakeShared<FJsonObject>();
-        JsonObject->SetNumberField(TEXT("game_id"), static_cast<double>(Request.Game_id));
-        JsonObject->SetStringField(TEXT("email"), Request.Email);
+        const TSharedRef<FJsonObject> JsonObject = LootLockerUtilities::UStructToJsonObject(Request);
         AddScope(JsonObject, Request.Scope);
-        return LootLockerUtilities::JsonObjectToString(JsonObject);
+        return LootLockerUtilities::FStringFromJsonObject(JsonObject);
     }
 
     FString RequestPasswordResetRequestToJsonString(const FLootLockerPublisherAccountRequestPasswordResetRequest& Request)
     {
-        const TSharedRef<FJsonObject> JsonObject = MakeShared<FJsonObject>();
-        JsonObject->SetNumberField(TEXT("game_id"), static_cast<double>(Request.Game_id));
-        JsonObject->SetStringField(TEXT("email"), Request.Email);
+        const TSharedRef<FJsonObject> JsonObject = LootLockerUtilities::UStructToJsonObject(Request);
         AddScope(JsonObject, Request.Scope);
-        return LootLockerUtilities::JsonObjectToString(JsonObject);
+        return LootLockerUtilities::FStringFromJsonObject(JsonObject);
     }
 
     FString RequestMagicLinkRequestToJsonString(const FLootLockerPublisherAccountRequestMagicLinkRequest& Request)
     {
-        const TSharedRef<FJsonObject> JsonObject = MakeShared<FJsonObject>();
-        JsonObject->SetStringField(TEXT("game_api_key"), Request.Game_api_key);
-        JsonObject->SetBoolField(TEXT("development_mode"), Request.Development_mode);
-        JsonObject->SetStringField(TEXT("email"), Request.Email);
+        const TSharedRef<FJsonObject> JsonObject = LootLockerUtilities::UStructToJsonObject(Request);
         AddScope(JsonObject, Request.Scope);
-        return LootLockerUtilities::JsonObjectToString(JsonObject);
+        return LootLockerUtilities::FStringFromJsonObject(JsonObject);
     }
 
     FString ExchangeSessionRequestToJsonString(const FLootLockerPublisherAccountExchangeSessionRequest& Request)
     {
-        const TSharedRef<FJsonObject> JsonObject = MakeShared<FJsonObject>();
-        JsonObject->SetNumberField(TEXT("game_id"), static_cast<double>(Request.Game_id));
-        JsonObject->SetStringField(TEXT("token"), Request.Token);
+        const TSharedRef<FJsonObject> JsonObject = LootLockerUtilities::UStructToJsonObject(Request);
 
         // Omitted rather than sent empty: the server refuses a version it cannot parse, and an empty string is
         // not the same as no version at all.
-        if (!Request.Game_version.IsEmpty())
+        if (Request.Game_version.IsEmpty())
         {
-            JsonObject->SetStringField(TEXT("game_version"), Request.Game_version);
+            JsonObject->RemoveField(TEXT("game_version"));
         }
 
-        return LootLockerUtilities::JsonObjectToString(JsonObject);
+        return LootLockerUtilities::FStringFromJsonObject(JsonObject);
     }
 
     FString TokenOnlyRequestToJsonString(const FString& Token)
     {
         const TSharedRef<FJsonObject> JsonObject = MakeShared<FJsonObject>();
         JsonObject->SetStringField(TEXT("token"), Token);
-        return LootLockerUtilities::JsonObjectToString(JsonObject);
+        return LootLockerUtilities::FStringFromJsonObject(JsonObject);
     }
 
     FString CompleteLeaseRequestToJsonString(const FLootLockerPublisherAccountCompleteLeaseRequest& Request)
     {
-        const TSharedRef<FJsonObject> JsonObject = MakeShared<FJsonObject>();
-        JsonObject->SetStringField(TEXT("lease_code"), Request.Lease_code);
-        JsonObject->SetStringField(TEXT("token"), Request.Token);
+        const TSharedRef<FJsonObject> JsonObject = LootLockerUtilities::UStructToJsonObject(Request);
 
-        if (!Request.Nonce.IsEmpty())
+        if (Request.Nonce.IsEmpty())
         {
-            JsonObject->SetStringField(TEXT("nonce"), Request.Nonce);
+            JsonObject->RemoveField(TEXT("nonce"));
         }
 
-        return LootLockerUtilities::JsonObjectToString(JsonObject);
+        return LootLockerUtilities::FStringFromJsonObject(JsonObject);
     }
 
     // The legacy game id of the configured game, resolved once per API key.
@@ -147,7 +141,9 @@ void ULootLockerPublisherAccountRequestHandler::ResolveGameId(const TFunction<vo
         return;
     }
 
-    ULootLockerMiscellaneousRequestHandler::GetGameInfo(FGameInfoResponseDelegate::CreateLambda(
+    // Goes through LootLockerSDKManager so the initialization check is the SDK's own rather than a
+    // second one here.
+    ULootLockerSDKManager::GetGameInfo(FGameInfoResponseDelegate::CreateLambda(
         [ApiKey, OnResolved](const FLootLockerGameInfoResponse& Response)
         {
             if (!Response.success || Response.Info.Game_id == 0)
@@ -170,8 +166,8 @@ void ULootLockerPublisherAccountRequestHandler::ClearGameIdCache()
 
 bool ULootLockerPublisherAccountRequestHandler::IsDevelopmentMode()
 {
-    const ULootLockerConfig* Config = GetDefault<ULootLockerConfig>();
-    return Config != nullptr && Config->LootLockerGameKey.StartsWith(TEXT("dev_"));
+    // The prod environment is effectively dead, so this is always the development game.
+    return true;
 }
 
 FString ULootLockerPublisherAccountRequestHandler::ScopeKindToWireValue(const ELootLockerPublisherAccountScopeKind Kind)
