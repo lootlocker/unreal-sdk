@@ -1951,7 +1951,7 @@ FString ULootLockerSDKManager::PublisherAccountSignUp(const FString& Email, cons
 
 FString ULootLockerSDKManager::PublisherAccountSignUp(const FString& Email, const FString& Password, const FLootLockerPublisherAccountSignUpResponseDelegate& OnCompletedRequest)
 {
-    return PublisherAccountSignUp(Email, Password, FLootLockerPublisherAccountScope::Publisher(), OnCompletedRequest);
+    return PublisherAccountSignUp(Email, Password, FLootLockerPublisherAccountScope(), OnCompletedRequest);
 }
 
 FString ULootLockerSDKManager::PublisherAccountLogin(const FString& Email, const FString& Password, const FLootLockerPublisherAccountScope& Scope, const FLootLockerPublisherAccountSessionResponseDelegate& OnCompletedRequest)
@@ -1980,7 +1980,7 @@ FString ULootLockerSDKManager::PublisherAccountLogin(const FString& Email, const
 
 FString ULootLockerSDKManager::PublisherAccountLogin(const FString& Email, const FString& Password, const FLootLockerPublisherAccountSessionResponseDelegate& OnCompletedRequest)
 {
-    return PublisherAccountLogin(Email, Password, FLootLockerPublisherAccountScope::Publisher(), OnCompletedRequest);
+    return PublisherAccountLogin(Email, Password, FLootLockerPublisherAccountScope(), OnCompletedRequest);
 }
 
 FString ULootLockerSDKManager::PublisherAccountLoginAndStartSession(const FString& Email, const FString& Password, const FLootLockerPublisherAccountScope& Scope, const FLootLockerPublisherAccountSessionResponseDelegate& OnLoginCompletedRequest, const FLootLockerPublisherAccountExchangeSessionResponseDelegate& OnSessionCompletedRequest)
@@ -2021,9 +2021,6 @@ FString ULootLockerSDKManager::PublisherAccountExchangeSession(const FString& Pu
                     "",
                     ULootLockerPlatforms::GetPlatformRepresentationForPlatform(ELootLockerPlatform::PublisherAccount));
                 PlayerData.PublisherAccountToken = PublisherToken;
-                PlayerData.PublisherAccountPublisherId = LoginResponse.Publisher_id;
-                PlayerData.PublisherAccountScopeKind = ULootLockerPublisherAccountRequestHandler::ScopeKindToWireValue(LoginResponse.Scope_kind);
-                PlayerData.PublisherAccountScopeId = LoginResponse.Scope_id;
                 StartSessionManual(PlayerData);
             }
 
@@ -2061,7 +2058,7 @@ FString ULootLockerSDKManager::PublisherAccountRequestVerification(const FString
 
 FString ULootLockerSDKManager::PublisherAccountRequestVerification(const FString& Email, const FLootLockerDefaultDelegate& OnCompletedRequest)
 {
-    return PublisherAccountRequestVerification(Email, FLootLockerPublisherAccountScope::Publisher(), OnCompletedRequest);
+    return PublisherAccountRequestVerification(Email, FLootLockerPublisherAccountScope(), OnCompletedRequest);
 }
 
 FString ULootLockerSDKManager::PublisherAccountConfirmVerification(const FString& Token, const FLootLockerDefaultDelegate& OnCompletedRequest)
@@ -2094,7 +2091,7 @@ FString ULootLockerSDKManager::PublisherAccountRequestPasswordReset(const FStrin
 
 FString ULootLockerSDKManager::PublisherAccountRequestPasswordReset(const FString& Email, const FLootLockerDefaultDelegate& OnCompletedRequest)
 {
-    return PublisherAccountRequestPasswordReset(Email, FLootLockerPublisherAccountScope::Publisher(), OnCompletedRequest);
+    return PublisherAccountRequestPasswordReset(Email, FLootLockerPublisherAccountScope(), OnCompletedRequest);
 }
 
 FString ULootLockerSDKManager::PublisherAccountConfirmPasswordReset(const FString& Token, const FString& Password, const FLootLockerDefaultDelegate& OnCompletedRequest)
@@ -2114,7 +2111,7 @@ FString ULootLockerSDKManager::PublisherAccountRequestMagicLink(const FString& E
 
 FString ULootLockerSDKManager::PublisherAccountRequestMagicLink(const FString& Email, const FLootLockerDefaultDelegate& OnCompletedRequest)
 {
-    return PublisherAccountRequestMagicLink(Email, FLootLockerPublisherAccountScope::Publisher(), OnCompletedRequest);
+    return PublisherAccountRequestMagicLink(Email, FLootLockerPublisherAccountScope(), OnCompletedRequest);
 }
 
 FString ULootLockerSDKManager::PublisherAccountConfirmMagicLink(const FString& Token, const FLootLockerPublisherAccountSessionResponseDelegate& OnCompletedRequest)
