@@ -54,12 +54,6 @@ public:
 	UPROPERTY(VisibleAnywhere, Category = "LootLocker")
 	FString PublisherAccountToken = "";
 	UPROPERTY(VisibleAnywhere, Category = "LootLocker")
-	int64 PublisherAccountPublisherId = 0;
-	UPROPERTY(VisibleAnywhere, Category = "LootLocker")
-	FString PublisherAccountScopeKind = "";
-	UPROPERTY(VisibleAnywhere, Category = "LootLocker")
-	int64 PublisherAccountScopeId = 0;
-	UPROPERTY(VisibleAnywhere, Category = "LootLocker")
 	FLootLockerPlatformRepresentation CurrentPlatform;
 	UPROPERTY(VisibleAnywhere, Category = "LootLocker")
 	FString LastSignIn = "";
@@ -70,9 +64,6 @@ public:
 	{
 		ULootLockerPlayerDataSaveGame* newObj = Create(PlayerData.Token, PlayerData.RefreshToken, PlayerData.PlayerIdentifier, PlayerData.PlayerUlid, PlayerData.PlayerPublicUid, PlayerData.PlayerName, PlayerData.WhiteLabelEmail, PlayerData.WhiteLabelToken, PlayerData.CurrentPlatform, PlayerData.LastSignIn, PlayerData.PlayerCreatedAt);
 		newObj->PublisherAccountToken = PlayerData.PublisherAccountToken;
-		newObj->PublisherAccountPublisherId = PlayerData.PublisherAccountPublisherId;
-		newObj->PublisherAccountScopeKind = PlayerData.PublisherAccountScopeKind;
-		newObj->PublisherAccountScopeId = PlayerData.PublisherAccountScopeId;
 		return newObj;
 	}
 

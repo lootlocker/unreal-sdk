@@ -54,29 +54,6 @@ struct FLootLockerPublisherAccountScope
     /** The account scope id of a franchise login. Required with Franchise, rejected otherwise. */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
     int64 Scope_id = 0;
-
-    /** An unset scope, which names no login: any login may complete the lease. */
-    static FLootLockerPublisherAccountScope NotSet()
-    {
-        return FLootLockerPublisherAccountScope();
-    }
-
-    /** The publisher's own login. Takes no scope id. */
-    static FLootLockerPublisherAccountScope Publisher()
-    {
-        FLootLockerPublisherAccountScope Scope;
-        Scope.Kind = ELootLockerPublisherAccountScopeKind::Publisher;
-        return Scope;
-    }
-
-    /** A franchise login of the given account scope. */
-    static FLootLockerPublisherAccountScope Franchise(const int64 ScopeId)
-    {
-        FLootLockerPublisherAccountScope Scope;
-        Scope.Kind = ELootLockerPublisherAccountScopeKind::Franchise;
-        Scope.Scope_id = ScopeId;
-        return Scope;
-    }
 };
 
 //==================================================
@@ -529,9 +506,6 @@ public:
 
     /** Whether the configured API key names the development game. */
     static bool IsDevelopmentMode();
-
-    /** The wire value of a scope kind, or an empty string when the scope is not set. */
-    static FString ScopeKindToWireValue(ELootLockerPublisherAccountScopeKind Kind);
 
     static FString PublisherAccountSignUp(const FLootLockerPublisherAccountSignUpRequest& Request, const FLootLockerPublisherAccountSignUpResponseDelegate& OnCompletedRequest);
     static FString PublisherAccountLogin(const FLootLockerPublisherAccountLoginRequest& Request, const FLootLockerPublisherAccountSessionResponseDelegate& OnCompletedRequest);
