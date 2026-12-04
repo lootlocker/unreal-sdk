@@ -521,9 +521,6 @@ public:
      */
     static void ResolveGameId(const TFunction<void(int64 GameId, bool bSuccess)>& OnResolved);
 
-    /** Clear the cached game id. Called when the configured API key changes. */
-    static void ClearGameIdCache();
-
     /** Whether the configured API key names the development game. */
     static bool IsDevelopmentMode();
 
