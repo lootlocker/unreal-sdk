@@ -161,16 +161,16 @@ struct LOOTLOCKERSDK_API FLootLockerSurveyAnswer
     ELootLockerMetadataTypes Type = ELootLockerMetadataTypes::String;
 
     /** Build a String answer, for short_text, long_text, date and select questions. */
-    static LOOTLOCKERSDK_API FLootLockerSurveyAnswer FromText(const FString& MetadataKey, const FString& Value);
+    static FLootLockerSurveyAnswer FromText(const FString& MetadataKey, const FString& Value);
 
     /** Build a Number answer, for number questions. */
-    static LOOTLOCKERSDK_API FLootLockerSurveyAnswer FromNumber(const FString& MetadataKey, double Value);
+    static FLootLockerSurveyAnswer FromNumber(const FString& MetadataKey, double Value);
 
     /** Build a Bool answer, for checkbox questions. */
-    static LOOTLOCKERSDK_API FLootLockerSurveyAnswer FromBool(const FString& MetadataKey, bool Value);
+    static FLootLockerSurveyAnswer FromBool(const FString& MetadataKey, bool Value);
 
     /** Build a Json answer, for multiselect questions. */
-    static LOOTLOCKERSDK_API FLootLockerSurveyAnswer FromMultiSelect(const FString& MetadataKey, const TArray<FString>& SelectedValues);
+    static FLootLockerSurveyAnswer FromMultiSelect(const FString& MetadataKey, const TArray<FString>& SelectedValues);
 };
 /// @}
 
