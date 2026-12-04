@@ -50,7 +50,6 @@ namespace
         AddScope(JsonObject, Request.Scope);
         return LootLockerUtilities::JsonObjectToString(JsonObject);
     }
-
     FString LoginRequestToJsonString(const FLootLockerPublisherAccountLoginRequest& Request)
     {
         const TSharedRef<FJsonObject> JsonObject = MakeShared<FJsonObject>();
