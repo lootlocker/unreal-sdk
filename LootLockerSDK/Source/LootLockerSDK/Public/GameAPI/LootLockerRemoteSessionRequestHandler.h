@@ -205,17 +205,14 @@ struct FLootLockerLeaseRemoteSessionRequest
     TArray<FString> Providers;
     /**
      * The login the player is meant to use. It decides which login may complete the lease and which page the
-     * redirect URL points at. None leaves the lease naming no login: any login may complete it and the
+     * redirect URL points at. not_set leaves the lease naming no login: any login may complete it and the
      * redirect stays on /connect.
-     *
-     * Carried as the API's wire string rather than the enum: FJsonObjectConverter serializes a native enum
-     * by its C++ identifier, which would send "Publisher" where the API expects "publisher".
      */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
-    FString Login_kind = "";
+    ELootLockerPublisherAccountScopeKind Login_kind = ELootLockerPublisherAccountScopeKind::not_set;
     /**
-     * The franchise the login belongs to. Required with Login_kind = Franchise and refused with
-     * Login_kind = Publisher. Omitted when zero.
+     * The franchise the login belongs to. Required with Login_kind = franchise and refused with
+     * Login_kind = publisher. Omitted when zero.
      */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
     int64 Login_scope_id = 0;
@@ -392,7 +389,7 @@ struct FLootLockerRemoteSessionProcess
     FString LeaseCode = "";
     FString LeaseNonce = "";
     ELootLockerRemoteSessionLeaseStatus LastUpdatedStatus = ELootLockerRemoteSessionLeaseStatus::Failed;
-    ELootLockerPublisherAccountScopeKind LoginKind = ELootLockerPublisherAccountScopeKind::NotSet;
+    ELootLockerPublisherAccountScopeKind LoginKind = ELootLockerPublisherAccountScopeKind::not_set;
     FDateTime LeasingProcessTimeoutTime;
     float PollingIntervalSeconds = 1.0f;
     FDateTime LastUpdatedAt;
@@ -435,7 +432,7 @@ protected:
         const FString& ForPlayerWithUlid,
         const LLAPI<FLootLockerLeaseRemoteSessionResponse>::FResponseInspectorCallback& OnCompleteCallback,
         ELootLockerAccountProvider Provider = ELootLockerAccountProvider::Guest,
-        const ELootLockerPublisherAccountScopeKind LoginKind = ELootLockerPublisherAccountScopeKind::NotSet,
+        const ELootLockerPublisherAccountScopeKind LoginKind = ELootLockerPublisherAccountScopeKind::not_set,
         const int64 LoginScopeId = 0);
     static FString StartRemoteSession(const FString& LeaseCode, const FString& LeaseNonce, const LLAPI<FLootLockerStartRemoteSessionResponse>::FResponseInspectorCallback& OnCompleteCallback);
     static void SetTimer(FTimerHandle TimerHandle, const FTimerDelegate& BaseDelegate, float TimeToNextPoll);
