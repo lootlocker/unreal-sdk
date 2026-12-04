@@ -13,15 +13,23 @@
 //==================================================
 
 /**
- * The login a publisher-account request is made through.
+ * The login a publisher-account request is made through, and the login a remote-session lease names.
  *
- * Publisher is the publisher's own login and covers every game of the publisher. Franchise is the login of
- * one account scope and requires a scope id.
+ * A publisher account spans every game of a publisher. The player signs up or signs in once, receives a
+ * publisher session, and exchanges it for a normal game session in whichever of the publisher's games they
+ * are playing. A publisher can also run named franchise logins beneath its own, each covering a subset of
+ * its games.
+ *
+ * NotSet names no login. That is the behaviour every game had before publisher accounts existed: a lease
+ * that names no login may be completed by any login and its redirect stays on /connect.
+ *
+ * The member names are the wire values, so the enum serializes as-is and an unset value is omitted by the
+ * ShouldSerialize helpers rather than sent as a name.
  */
 UENUM(BlueprintType)
 enum class ELootLockerPublisherAccountScopeKind : uint8
 {
-    /** Omit the scope entirely. The server treats this as the publisher login. */
+    /** Name no login. Any login may complete a lease that names none. */
     NotSet = 0 UMETA(DisplayName = "Not Set"),
     /** The publisher's own login. Takes no scope id. */
     Publisher = 1 UMETA(DisplayName = "Publisher"),
