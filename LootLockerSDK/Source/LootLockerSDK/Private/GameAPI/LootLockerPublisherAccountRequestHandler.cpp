@@ -170,11 +170,6 @@ bool ULootLockerPublisherAccountRequestHandler::IsDevelopmentMode()
     return true;
 }
 
-FString ULootLockerPublisherAccountRequestHandler::ScopeKindToWireValue(const ELootLockerPublisherAccountScopeKind Kind)
-{
-    return ScopeKindToWire(Kind);
-}
-
 FString ULootLockerPublisherAccountRequestHandler::PublisherAccountSignUp(const FLootLockerPublisherAccountSignUpRequest& Request, const FLootLockerPublisherAccountSignUpResponseDelegate& OnCompletedRequest)
 {
     FString ContentString = SignUpRequestToJsonString(Request);
