@@ -109,12 +109,16 @@ namespace LootLockerUtilities
      * Whether a request to this endpoint carries a credential in its body or its answer.
      *
      * The publisher-account doors take an email and a password, and answer with a publisher session
-     * token. Both are bearer credentials, so the request and response bodies must never reach a log
-     * line or the in-editor log UI.
+     * token. The existing auth doors take the same kind of body and answer with a session token. All
+     * of them are bearer credentials, so the request and response bodies must never reach a log line
+     * or the in-editor log UI.
      */
     static bool CarriesCredential(const FString& RequestUrl)
     {
-        return RequestUrl.Contains(TEXT("publisher-account/"));
+        return RequestUrl.Contains(TEXT("publisher-account/"))
+            || RequestUrl.Contains(TEXT("white-label-login/"))
+            || RequestUrl.Contains(TEXT("v2/session"))
+            || RequestUrl.Contains(TEXT("session/"));
     }
 
     /**
