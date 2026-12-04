@@ -114,6 +114,7 @@ TSharedPtr<FLootLockerPlayerData> ULootLockerStateData::LoadPlayerData(const FSt
 			SetDefaultPlayerUlid(TargetPlayerUlid);
 		}
 		FLootLockerPlayerData PlayerData = FLootLockerPlayerData::Create(LoadedState->Token, LoadedState->RefreshToken, LoadedState->PlayerIdentifier, LoadedState->PlayerUlid, LoadedState->PlayerPublicUid, LoadedState->PlayerName, LoadedState->WhiteLabelEmail, LoadedState->WhiteLabelToken, LoadedState->CurrentPlatform, LoadedState->LastSignIn, LoadedState->PlayerCreatedAt);
+		PlayerData.PublisherAccountToken = LoadedState->PublisherAccountToken;
 		
 		FLootLockerLogger::LogVerbose(FString::Printf(TEXT("Loaded LootLocker state from disk for player with ulid %s"), *TargetPlayerUlid));
 		if (makeActive)

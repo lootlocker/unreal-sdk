@@ -50,6 +50,14 @@ public:
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "LootLocker")
 	FString WhiteLabelToken = "";
 	/**
+	If this player is authorized using a publisher account, then this stores the publisher session token.
+	It is the credential for exchanging into another game of the publisher, and for revoking the session.
+	The publisher, scope kind and scope id are not stored: they are configured on the request side, so
+	they can never differ from what is in the config.
+	*/
+	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "LootLocker")
+	FString PublisherAccountToken = "";
+	/**
 	The platform/authentication method used to authorize this player
 	*/
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "LootLocker")

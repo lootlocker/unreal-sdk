@@ -37,6 +37,7 @@
 #include "GameAPI/LootLockerPlayerRequestHandler.h"
 #include "GameAPI/LootLockerPlaytestsRequestHandler.h"
 #include "GameAPI/LootLockerProgressionsRequestHandler.h"
+#include "GameAPI/LootLockerPublisherAccountRequestHandler.h"
 #include "GameAPI/LootLockerPurchasesRequestHandler.h"
 #include "GameAPI/LootLockerRemoteSessionRequestHandler.h"
 #include "GameAPI/LootLockerSurveysRequestHandler.h"
@@ -4379,6 +4380,262 @@ public:
      @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
      */
     static FString GetGameInfo(const FGameInfoResponseDelegate& OnComplete);
+
+    //==================================================
+    /// @addtogroup PublisherAccount
+    /// @{
+
+    /**
+     Register a publisher account for the publisher that owns the configured game.
+
+     The answer is the same whether or not the address was already registered, so this cannot be used to find
+     out whether an account exists. Only a new account receives a verification email, and an unverified
+     account cannot log in.
+
+     @param Email The account email address
+     @param Password The account password. 8 to 72 bytes
+     @param Scope Optional: The login to sign up through. Leave unset for the publisher login
+     @param OnCompletedRequest Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+     */
+    static FString PublisherAccountSignUp(const FString& Email, const FString& Password, const FLootLockerPublisherAccountScope& Scope, const FLootLockerPublisherAccountSignUpResponseDelegate& OnCompletedRequest);
+
+    /**
+     Register a publisher account through the publisher login.
+
+     @param Email The account email address
+     @param Password The account password. 8 to 72 bytes
+     @param OnCompletedRequest Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+     */
+    static FString PublisherAccountSignUp(const FString& Email, const FString& Password, const FLootLockerPublisherAccountSignUpResponseDelegate& OnCompletedRequest);
+
+    /**
+     Log in to a publisher account and receive a publisher session.
+
+     The publisher session is not a game session. Use PublisherAccountExchangeSession to turn it into one, or
+     PublisherAccountLoginAndStartSession to do both at once.
+
+     An account whose email is not verified is refused with a 401 and the error code user_not_verified.
+
+     @param Email The account email address
+     @param Password The account password
+     @param Scope Optional: The login to sign in through. Leave unset for the publisher login
+     @param OnCompletedRequest Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+     */
+    static FString PublisherAccountLogin(const FString& Email, const FString& Password, const FLootLockerPublisherAccountScope& Scope, const FLootLockerPublisherAccountSessionResponseDelegate& OnCompletedRequest);
+
+    /**
+     Log in to a publisher account through the publisher login and receive a publisher session.
+
+     @param Email The account email address
+     @param Password The account password
+     @param OnCompletedRequest Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+     */
+    static FString PublisherAccountLogin(const FString& Email, const FString& Password, const FLootLockerPublisherAccountSessionResponseDelegate& OnCompletedRequest);
+
+    /**
+     Log in to a publisher account and start a game session in the configured game.
+
+     @param Email The account email address
+     @param Password The account password
+     @param Scope Optional: The login to sign in through. Leave unset for the publisher login
+     @param OnLoginCompletedRequest Delegate for handling the publisher session response
+     @param OnSessionCompletedRequest Delegate for handling the game session response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+     */
+    static FString PublisherAccountLoginAndStartSession(const FString& Email, const FString& Password, const FLootLockerPublisherAccountScope& Scope, const FLootLockerPublisherAccountSessionResponseDelegate& OnLoginCompletedRequest, const FLootLockerPublisherAccountExchangeSessionResponseDelegate& OnSessionCompletedRequest);
+
+    /**
+     Exchange a publisher session for a game session in the configured game.
+
+     On success the player is signed in to the SDK: the game session token, the player ULID and the legacy
+     player id are stored, and the publisher session token is kept on the player so the session can be
+     exchanged into another game or revoked later.
+
+     @param PublisherToken The publisher session token from login
+     @param GameVersion Optional: The game version to record on the player session. Must be numeric dot-separated
+     @param OnCompletedRequest Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+     */
+    static FString PublisherAccountExchangeSession(const FString& PublisherToken, const FString& GameVersion, const FLootLockerPublisherAccountExchangeSessionResponseDelegate& OnCompletedRequest);
+
+    /**
+     Exchange a publisher session for a game session, carrying the login metadata onto the player record.
+
+     @param PublisherToken The publisher session token from login
+     @param GameVersion Optional: The game version to record on the player session. Must be numeric dot-separated
+     @param LoginResponse The publisher session the exchange came from, so its publisher and scope are kept on the player
+     @param OnCompletedRequest Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+     */
+    static FString PublisherAccountExchangeSession(const FString& PublisherToken, const FString& GameVersion, const FLootLockerPublisherAccountSessionResponse& LoginResponse, const FLootLockerPublisherAccountExchangeSessionResponseDelegate& OnCompletedRequest);
+
+    /**
+     Exchange a publisher session for a game session in the configured game, recording the configured game
+     version on the player session.
+
+     @param PublisherToken The publisher session token from login
+     @param OnCompletedRequest Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+     */
+    static FString PublisherAccountExchangeSession(const FString& PublisherToken, const FLootLockerPublisherAccountExchangeSessionResponseDelegate& OnCompletedRequest);
+
+    /**
+     Mail a verification link to a publisher account.
+
+     The answer is the same for a known address, an unknown address and an already verified account, so this
+     cannot be used to find out whether an account exists.
+
+     @param Email The account email address
+     @param Scope Optional: The login the account belongs to. Leave unset for the publisher login
+     @param OnCompletedRequest Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+     */
+    static FString PublisherAccountRequestVerification(const FString& Email, const FLootLockerPublisherAccountScope& Scope, const FLootLockerDefaultDelegate& OnCompletedRequest);
+
+    /**
+     Mail a verification link to a publisher account through the publisher login.
+
+     @param Email The account email address
+     @param OnCompletedRequest Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+     */
+    static FString PublisherAccountRequestVerification(const FString& Email, const FLootLockerDefaultDelegate& OnCompletedRequest);
+
+    /**
+     Spend the token from a verification link.
+
+     @param Token The single-use token from the emailed link
+     @param OnCompletedRequest Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+     */
+    static FString PublisherAccountConfirmVerification(const FString& Token, const FLootLockerDefaultDelegate& OnCompletedRequest);
+
+    /**
+     Mail a password reset link to a publisher account.
+
+     The answer is the same whether or not the address is registered.
+
+     @param Email The account email address
+     @param Scope Optional: The login the account belongs to. Leave unset for the publisher login
+     @param OnCompletedRequest Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+     */
+    static FString PublisherAccountRequestPasswordReset(const FString& Email, const FLootLockerPublisherAccountScope& Scope, const FLootLockerDefaultDelegate& OnCompletedRequest);
+
+    /**
+     Mail a password reset link to a publisher account through the publisher login.
+
+     @param Email The account email address
+     @param OnCompletedRequest Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+     */
+    static FString PublisherAccountRequestPasswordReset(const FString& Email, const FLootLockerDefaultDelegate& OnCompletedRequest);
+
+    /**
+     Spend the token from a password reset link and replace the password.
+
+     Every session of the account's identity is revoked.
+
+     @param Token The single-use token from the emailed link
+     @param Password The new password. 8 to 72 bytes
+     @param OnCompletedRequest Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+     */
+    static FString PublisherAccountConfirmPasswordReset(const FString& Token, const FString& Password, const FLootLockerDefaultDelegate& OnCompletedRequest);
+
+    /**
+     Mail a sign-in link, creating the account when the mailbox has none.
+
+     The answer is the same for a delivered link, a reserved address and an address that cannot be used, so
+     this cannot be used to find out whether an account exists.
+
+     @param Email The account email address
+     @param Scope Optional: The login to sign in through. Leave unset for the publisher login
+     @param OnCompletedRequest Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+     */
+    static FString PublisherAccountRequestMagicLink(const FString& Email, const FLootLockerPublisherAccountScope& Scope, const FLootLockerDefaultDelegate& OnCompletedRequest);
+
+    /**
+     Mail a sign-in link through the publisher login, creating the account when the mailbox has none.
+
+     @param Email The account email address
+     @param OnCompletedRequest Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+     */
+    static FString PublisherAccountRequestMagicLink(const FString& Email, const FLootLockerDefaultDelegate& OnCompletedRequest);
+
+    /**
+     Spend the token from a magic link and receive a publisher session.
+
+     The token can sign a session in once.
+
+     @param Token The single-use token from the emailed link
+     @param OnCompletedRequest Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+     */
+    static FString PublisherAccountConfirmMagicLink(const FString& Token, const FLootLockerPublisherAccountSessionResponseDelegate& OnCompletedRequest);
+
+    /**
+     Revoke a publisher session and every game session it minted.
+
+     @param PublisherToken The publisher session token from login
+     @param OnCompletedRequest Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+     */
+    static FString PublisherAccountRevokeSession(const FString& PublisherToken, const FLootLockerDefaultDelegate& OnCompletedRequest);
+
+    /**
+     List the caller's live publisher sessions, each with the game sessions it minted.
+
+     @param PublisherToken The publisher session token from login
+     @param OnCompletedRequest Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+     */
+    static FString PublisherAccountListSessions(const FString& PublisherToken, const FLootLockerPublisherAccountListSessionsResponseDelegate& OnCompletedRequest);
+
+    /**
+     Delete the account that owns the publisher session.
+
+     The token is the credential and the authority: no account id travels, so this can only ever delete the
+     account the caller is signed in to.
+
+     @param PublisherToken The publisher session token from login
+     @param OnCompletedRequest Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+     */
+    static FString PublisherAccountDeleteAccount(const FString& PublisherToken, const FLootLockerDefaultDelegate& OnCompletedRequest);
+
+    /**
+     Complete a remote-login lease with a signed-in publisher session, so the session reaches the game that is
+     waiting for it.
+
+     The body names the lease and the session, never the game: the game is the lease's, resolved server-side.
+     The answer carries no token, because the game's poll collects it.
+
+     @param LeaseCode The lease code the redirect URL carried
+     @param PublisherToken The publisher session token from login
+     @param Nonce Optional: The lease's nonce, as a cross-check
+     @param OnCompletedRequest Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+     */
+    static FString PublisherAccountCompleteLease(const FString& LeaseCode, const FString& PublisherToken, const FString& Nonce, const FLootLockerPublisherAccountCompleteLeaseResponseDelegate& OnCompletedRequest);
+
+    /**
+     Complete a remote-login lease with a signed-in publisher session.
+
+     @param LeaseCode The lease code the redirect URL carried
+     @param PublisherToken The publisher session token from login
+     @param OnCompletedRequest Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+     */
+    static FString PublisherAccountCompleteLease(const FString& LeaseCode, const FString& PublisherToken, const FLootLockerPublisherAccountCompleteLeaseResponseDelegate& OnCompletedRequest);
+
+    /// @}
 
     /**
      Check the current connection and session state for a player.

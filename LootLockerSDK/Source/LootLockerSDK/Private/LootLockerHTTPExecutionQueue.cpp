@@ -816,6 +816,7 @@ bool FLootLockerHTTPExecutionQueue::ShouldRefreshSession(
         ELootLockerPlatform::Discord,
         ELootLockerPlatform::GooglePlayGames,
         ELootLockerPlatform::Remote,
+        ELootLockerPlatform::PublisherAccount,
     };
     if (RefreshTokenPlatforms.Contains(Platform) && !PlayerData.RefreshToken.IsEmpty())
     {
@@ -829,6 +830,10 @@ bool FLootLockerHTTPExecutionQueue::ShouldRefreshSession(
     }
     if (Platform == ELootLockerPlatform::WhiteLabel &&
         !PlayerData.WhiteLabelEmail.IsEmpty() && !PlayerData.WhiteLabelToken.IsEmpty())
+    {
+        return true;
+    }
+    if (Platform == ELootLockerPlatform::PublisherAccount && !PlayerData.PublisherAccountToken.IsEmpty())
     {
         return true;
     }

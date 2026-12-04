@@ -203,6 +203,19 @@ struct FLootLockerLeaseRemoteSessionRequest
      */
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
     TArray<FString> Providers;
+    /**
+     * The login the player is meant to use. It decides which login may complete the lease and which page the
+     * redirect URL points at. not_set leaves the lease naming no login: any login may complete it and the
+     * redirect stays on /connect.
+     */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    ELootLockerPublisherAccountScopeKind Login_kind = ELootLockerPublisherAccountScopeKind::not_set;
+    /**
+     * The franchise the login belongs to. Required with Login_kind = franchise and refused with
+     * Login_kind = publisher. Omitted when zero.
+     */
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
+    int64 Login_scope_id = 0;
 };
 
 /**
@@ -376,6 +389,7 @@ struct FLootLockerRemoteSessionProcess
     FString LeaseCode = "";
     FString LeaseNonce = "";
     ELootLockerRemoteSessionLeaseStatus LastUpdatedStatus = ELootLockerRemoteSessionLeaseStatus::Failed;
+    ELootLockerPublisherAccountScopeKind LoginKind = ELootLockerPublisherAccountScopeKind::not_set;
     FDateTime LeasingProcessTimeoutTime;
     float PollingIntervalSeconds = 1.0f;
     FDateTime LastUpdatedAt;
@@ -417,7 +431,9 @@ protected:
         ELootLockerRemoteSessionLeaseIntent Intent,
         const FString& ForPlayerWithUlid,
         const LLAPI<FLootLockerLeaseRemoteSessionResponse>::FResponseInspectorCallback& OnCompleteCallback,
-        ELootLockerAccountProvider Provider = ELootLockerAccountProvider::Guest);
+        ELootLockerAccountProvider Provider = ELootLockerAccountProvider::Guest,
+        const ELootLockerPublisherAccountScopeKind LoginKind = ELootLockerPublisherAccountScopeKind::not_set,
+        const int64 LoginScopeId = 0);
     static FString StartRemoteSession(const FString& LeaseCode, const FString& LeaseNonce, const LLAPI<FLootLockerStartRemoteSessionResponse>::FResponseInspectorCallback& OnCompleteCallback);
     static void SetTimer(FTimerHandle TimerHandle, const FTimerDelegate& BaseDelegate, float TimeToNextPoll);
     static void ClearTimer(FTimerHandle TimerHandle);

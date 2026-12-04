@@ -34,6 +34,7 @@
 #include "GameAPI/LootLockerPlayerFilesRequestHandler.h"
 #include "GameAPI/LootLockerPlayerRequestHandler.h"
 #include "GameAPI/LootLockerProgressionsRequestHandler.h"
+#include "GameAPI/LootLockerPublisherAccountRequestHandler.h"
 #include "GameAPI/LootLockerPurchasesRequestHandler.h"
 #include "GameAPI/LootLockerRemoteSessionRequestHandler.h"
 #include "GameAPI/LootLockerSurveysRequestHandler.h"
@@ -528,6 +529,20 @@ DECLARE_DYNAMIC_DELEGATE_OneParam(FGameInfoResponseDelegateBP, FLootLockerGameIn
  Blueprint response delegate for CheckConnectionStatus
 */
 DECLARE_DYNAMIC_DELEGATE_OneParam(FLootLockerConnectionStateResponseBP, FLootLockerConnectionStateResponse, Response);
+
+//==================================================
+// Publisher Account Delegates
+//==================================================
+/** Blueprint response delegate for a publisher-account signup */
+DECLARE_DYNAMIC_DELEGATE_OneParam(FLootLockerPublisherAccountSignUpResponseDelegateBP, FLootLockerPublisherAccountSignUpResponse, Response);
+/** Blueprint response delegate for a publisher session */
+DECLARE_DYNAMIC_DELEGATE_OneParam(FLootLockerPublisherAccountSessionResponseDelegateBP, FLootLockerPublisherAccountSessionResponse, Response);
+/** Blueprint response delegate for a publisher-account game session exchange */
+DECLARE_DYNAMIC_DELEGATE_OneParam(FLootLockerPublisherAccountExchangeSessionResponseDelegateBP, FLootLockerPublisherAccountExchangeSessionResponse, Response);
+/** Blueprint response delegate for listing a caller's publisher sessions */
+DECLARE_DYNAMIC_DELEGATE_OneParam(FLootLockerPublisherAccountListSessionsResponseDelegateBP, FLootLockerPublisherAccountListSessionsResponse, Response);
+/** Blueprint response delegate for completing a remote-login lease */
+DECLARE_DYNAMIC_DELEGATE_OneParam(FLootLockerPublisherAccountCompleteLeaseResponseDelegateBP, FLootLockerPublisherAccountCompleteLeaseResponse, Response);
 
 //==================================================
 // Playtest Delegates
@@ -4839,6 +4854,188 @@ public:
     */
     UFUNCTION(BlueprintCallable, Category = "LootLocker Methods | Miscellaneous")
     static UPARAM(DisplayName = "RequestId") FString GetGameInfo(const FGameInfoResponseDelegateBP& OnCompletedRequestBP);
+
+    //==================================================
+    /// @addtogroup PublisherAccount
+    /// @{
+
+    /**
+     Register a publisher account for the publisher that owns the configured game
+
+    @param Email The account email address
+    @param Password The account password. 8 to 72 bytes
+    @param Scope Optional: The login to sign up through. Leave unset for the publisher login
+    @param OnCompletedRequestBP Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+    */
+    UFUNCTION(BlueprintCallable, Category = "LootLocker Methods | Publisher Account")
+    static UPARAM(DisplayName = "RequestId") FString PublisherAccountSignUp(const FString& Email, const FString& Password, const FLootLockerPublisherAccountScope& Scope, const FLootLockerPublisherAccountSignUpResponseDelegateBP& OnCompletedRequestBP);
+
+    /**
+     Register a publisher account through the publisher login
+
+    @param Email The account email address
+    @param Password The account password. 8 to 72 bytes
+    @param OnCompletedRequestBP Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+    */
+    UFUNCTION(BlueprintCallable, Category = "LootLocker Methods | Publisher Account")
+    static UPARAM(DisplayName = "RequestId") FString PublisherAccountSignUpWithPublisherLogin(const FString& Email, const FString& Password, const FLootLockerPublisherAccountSignUpResponseDelegateBP& OnCompletedRequestBP);
+
+    /**
+     Log in to a publisher account and receive a publisher session
+
+    @param Email The account email address
+    @param Password The account password
+    @param Scope Optional: The login to sign in through. Leave unset for the publisher login
+    @param OnCompletedRequestBP Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+    */
+    UFUNCTION(BlueprintCallable, Category = "LootLocker Methods | Publisher Account")
+    static UPARAM(DisplayName = "RequestId") FString PublisherAccountLogin(const FString& Email, const FString& Password, const FLootLockerPublisherAccountScope& Scope, const FLootLockerPublisherAccountSessionResponseDelegateBP& OnCompletedRequestBP);
+
+    /**
+     Log in to a publisher account through the publisher login and receive a publisher session
+
+    @param Email The account email address
+    @param Password The account password
+    @param OnCompletedRequestBP Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+    */
+    UFUNCTION(BlueprintCallable, Category = "LootLocker Methods | Publisher Account")
+    static UPARAM(DisplayName = "RequestId") FString PublisherAccountLoginWithPublisherLogin(const FString& Email, const FString& Password, const FLootLockerPublisherAccountSessionResponseDelegateBP& OnCompletedRequestBP);
+
+    /**
+     Log in to a publisher account and start a game session in the configured game
+
+    @param Email The account email address
+    @param Password The account password
+    @param Scope Optional: The login to sign in through. Leave unset for the publisher login
+    @param OnLoginCompletedRequestBP Delegate for handling the publisher session response
+    @param OnSessionCompletedRequestBP Delegate for handling the game session response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+    */
+    UFUNCTION(BlueprintCallable, Category = "LootLocker Methods | Publisher Account")
+    static UPARAM(DisplayName = "RequestId") FString PublisherAccountLoginAndStartSession(const FString& Email, const FString& Password, const FLootLockerPublisherAccountScope& Scope, const FLootLockerPublisherAccountSessionResponseDelegateBP& OnLoginCompletedRequestBP, const FLootLockerPublisherAccountExchangeSessionResponseDelegateBP& OnSessionCompletedRequestBP);
+
+    /**
+     Exchange a publisher session for a game session in the configured game
+
+    @param PublisherToken The publisher session token from login
+    @param GameVersion Optional: The game version to record on the player session. Must be numeric dot-separated
+    @param OnCompletedRequestBP Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+    */
+    UFUNCTION(BlueprintCallable, Category = "LootLocker Methods | Publisher Account")
+    static UPARAM(DisplayName = "RequestId") FString PublisherAccountExchangeSession(const FString& PublisherToken, const FString& GameVersion, const FLootLockerPublisherAccountExchangeSessionResponseDelegateBP& OnCompletedRequestBP);
+
+    /**
+     Mail a verification link to a publisher account
+
+    @param Email The account email address
+    @param Scope Optional: The login the account belongs to. Leave unset for the publisher login
+    @param OnCompletedRequestBP Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+    */
+    UFUNCTION(BlueprintCallable, Category = "LootLocker Methods | Publisher Account")
+    static UPARAM(DisplayName = "RequestId") FString PublisherAccountRequestVerification(const FString& Email, const FLootLockerPublisherAccountScope& Scope, const FLootLockerDefaultResponseBP& OnCompletedRequestBP);
+
+    /**
+     Spend the token from a verification link
+
+    @param Token The single-use token from the emailed link
+    @param OnCompletedRequestBP Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+    */
+    UFUNCTION(BlueprintCallable, Category = "LootLocker Methods | Publisher Account")
+    static UPARAM(DisplayName = "RequestId") FString PublisherAccountConfirmVerification(const FString& Token, const FLootLockerDefaultResponseBP& OnCompletedRequestBP);
+
+    /**
+     Mail a password reset link to a publisher account
+
+    @param Email The account email address
+    @param Scope Optional: The login the account belongs to. Leave unset for the publisher login
+    @param OnCompletedRequestBP Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+    */
+    UFUNCTION(BlueprintCallable, Category = "LootLocker Methods | Publisher Account")
+    static UPARAM(DisplayName = "RequestId") FString PublisherAccountRequestPasswordReset(const FString& Email, const FLootLockerPublisherAccountScope& Scope, const FLootLockerDefaultResponseBP& OnCompletedRequestBP);
+
+    /**
+     Spend the token from a password reset link and replace the password
+
+    @param Token The single-use token from the emailed link
+    @param Password The new password. 8 to 72 bytes
+    @param OnCompletedRequestBP Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+    */
+    UFUNCTION(BlueprintCallable, Category = "LootLocker Methods | Publisher Account")
+    static UPARAM(DisplayName = "RequestId") FString PublisherAccountConfirmPasswordReset(const FString& Token, const FString& Password, const FLootLockerDefaultResponseBP& OnCompletedRequestBP);
+
+    /**
+     Mail a sign-in link, creating the account when the mailbox has none
+
+    @param Email The account email address
+    @param Scope Optional: The login to sign in through. Leave unset for the publisher login
+    @param OnCompletedRequestBP Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+    */
+    UFUNCTION(BlueprintCallable, Category = "LootLocker Methods | Publisher Account")
+    static UPARAM(DisplayName = "RequestId") FString PublisherAccountRequestMagicLink(const FString& Email, const FLootLockerPublisherAccountScope& Scope, const FLootLockerDefaultResponseBP& OnCompletedRequestBP);
+
+    /**
+     Spend the token from a magic link and receive a publisher session
+
+    @param Token The single-use token from the emailed link
+    @param OnCompletedRequestBP Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+    */
+    UFUNCTION(BlueprintCallable, Category = "LootLocker Methods | Publisher Account")
+    static UPARAM(DisplayName = "RequestId") FString PublisherAccountConfirmMagicLink(const FString& Token, const FLootLockerPublisherAccountSessionResponseDelegateBP& OnCompletedRequestBP);
+
+    /**
+     Revoke a publisher session and every game session it minted
+
+    @param PublisherToken The publisher session token from login
+    @param OnCompletedRequestBP Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+    */
+    UFUNCTION(BlueprintCallable, Category = "LootLocker Methods | Publisher Account")
+    static UPARAM(DisplayName = "RequestId") FString PublisherAccountRevokeSession(const FString& PublisherToken, const FLootLockerDefaultResponseBP& OnCompletedRequestBP);
+
+    /**
+     List the caller's live publisher sessions
+
+    @param PublisherToken The publisher session token from login
+    @param OnCompletedRequestBP Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+    */
+    UFUNCTION(BlueprintCallable, Category = "LootLocker Methods | Publisher Account")
+    static UPARAM(DisplayName = "RequestId") FString PublisherAccountListSessions(const FString& PublisherToken, const FLootLockerPublisherAccountListSessionsResponseDelegateBP& OnCompletedRequestBP);
+
+    /**
+     Delete the account that owns the publisher session
+
+    @param PublisherToken The publisher session token from login
+    @param OnCompletedRequestBP Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+    */
+    UFUNCTION(BlueprintCallable, Category = "LootLocker Methods | Publisher Account")
+    static UPARAM(DisplayName = "RequestId") FString PublisherAccountDeleteAccount(const FString& PublisherToken, const FLootLockerDefaultResponseBP& OnCompletedRequestBP);
+
+    /**
+     Complete a remote-login lease with a signed-in publisher session
+
+    @param LeaseCode The lease code the redirect URL carried
+    @param PublisherToken The publisher session token from login
+    @param Nonce Optional: The lease's nonce, as a cross-check
+    @param OnCompletedRequestBP Delegate for handling the server response
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+    */
+    UFUNCTION(BlueprintCallable, Category = "LootLocker Methods | Publisher Account")
+    static UPARAM(DisplayName = "RequestId") FString PublisherAccountCompleteLease(const FString& LeaseCode, const FString& PublisherToken, const FString& Nonce, const FLootLockerPublisherAccountCompleteLeaseResponseDelegateBP& OnCompletedRequestBP);
+
+    /// @}
 
     /**
      Check the current connection and session state for a player.

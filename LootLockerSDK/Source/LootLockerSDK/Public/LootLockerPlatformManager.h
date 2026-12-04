@@ -26,7 +26,8 @@ enum class ELootLockerPlatform : uint8
 	Server = 15				UMETA(DisplayName = "Server"),
 	GooglePlayGames = 16	UMETA(DisplayName = "Google Play Games"),
 	Discord = 17			UMETA(DisplayName = "Discord"),
-	LastValue = 18			UMETA(DisplayName = "N/A")
+	PublisherAccount = 18	UMETA(DisplayName = "Publisher Account"),
+	LastValue = 19			UMETA(DisplayName = "N/A")
 };
 
 

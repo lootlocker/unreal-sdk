@@ -52,6 +52,8 @@ public:
 	UPROPERTY(VisibleAnywhere, Category = "LootLocker")
 	FString WhiteLabelToken = "";
 	UPROPERTY(VisibleAnywhere, Category = "LootLocker")
+	FString PublisherAccountToken = "";
+	UPROPERTY(VisibleAnywhere, Category = "LootLocker")
 	FLootLockerPlatformRepresentation CurrentPlatform;
 	UPROPERTY(VisibleAnywhere, Category = "LootLocker")
 	FString LastSignIn = "";
@@ -60,7 +62,9 @@ public:
 
 	static ULootLockerPlayerDataSaveGame* Create(const FLootLockerPlayerData& PlayerData)
 	{
-		return Create(PlayerData.Token, PlayerData.RefreshToken, PlayerData.PlayerIdentifier, PlayerData.PlayerUlid, PlayerData.PlayerPublicUid, PlayerData.PlayerName, PlayerData.WhiteLabelEmail, PlayerData.WhiteLabelToken, PlayerData.CurrentPlatform, PlayerData.LastSignIn, PlayerData.PlayerCreatedAt);
+		ULootLockerPlayerDataSaveGame* newObj = Create(PlayerData.Token, PlayerData.RefreshToken, PlayerData.PlayerIdentifier, PlayerData.PlayerUlid, PlayerData.PlayerPublicUid, PlayerData.PlayerName, PlayerData.WhiteLabelEmail, PlayerData.WhiteLabelToken, PlayerData.CurrentPlatform, PlayerData.LastSignIn, PlayerData.PlayerCreatedAt);
+		newObj->PublisherAccountToken = PlayerData.PublisherAccountToken;
+		return newObj;
 	}
 
 	static ULootLockerPlayerDataSaveGame* Create(const FString& token = "", const FString& refreshToken = "", const FString& playerIdentifier = "", const FString& playerUlid = "", const FString& playerPublicUid = "", const FString& playerName = "", const FString& whiteLabelEmail = "", const FString& whiteLabelToken = "", const FLootLockerPlatformRepresentation& currentPlatform = FLootLockerPlatformRepresentation(), const FString& lastSignIn = "", const FString& playerCreatedAt = "")
