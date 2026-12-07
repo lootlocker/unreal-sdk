@@ -1,19 +1,37 @@
 <map id="FLootLockerLeaderboardGroupRewardAssociation" name="FLootLockerLeaderboardGroupRewardAssociation">
-<area shape="rect" id="Node000001" title=" " alt="" coords="771,116,990,161"/>
-<area shape="rect" id="Node000002" href="$structFLootLockerLeaderboardCurrencyReward.html" title=" " alt="" coords="345,8,583,53"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="598,47,673,62,748,81,833,115,828,115,746,86,672,67,598,52"/>
-<area shape="rect" id="Node000003" href="$structFLootLockerCurrencyRewardDetails.html" title=" " alt="" coords="17,8,224,53"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="239,28,347,29,342,32,240,33"/>
-<area shape="rect" id="Node000004" href="$structFLootLockerLeaderboardProgressionResetReward.html" title=" " alt="" coords="336,77,592,122"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="607,110,773,128,768,129,608,116"/>
-<area shape="rect" id="Node000005" href="$structFLootLockerProgressionResetRewardDetails.html" title=" " alt="" coords="14,77,227,122"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="242,97,338,99,333,101,243,102"/>
-<area shape="rect" id="Node000006" href="$structFLootLockerLeaderboardProgressionPointsReward.html" title=" " alt="" coords="336,147,592,191"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="607,164,747,155,773,155,768,156,747,161,608,169"/>
-<area shape="rect" id="Node000007" href="$structFLootLockerProgressionPointRewardDetails.html" title=" " alt="" coords="16,147,225,191"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="240,166,338,168,332,170,241,172"/>
-<area shape="rect" id="Node000008" href="$structFLootLockerLeaderboardAssetReward.html" title=" " alt="" coords="356,216,572,261"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="587,225,666,213,746,194,792,178,833,162,838,160,794,183,748,199,667,218,587,230"/>
-<area shape="rect" id="Node000009" href="$structFLootLockerAssetRewardDetails.html" title=" " alt="" coords="5,224,236,252"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="251,236,358,238,353,239,251,241"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="777,285,996,330"/>
+<area shape="rect" id="Node000002" href="$structFLootLockerLeaderboardCurrencyReward.html" title=" " alt="" coords="351,8,589,53"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="604,31,682,48,720,63,755,83,780,104,803,129,840,185,866,240,881,286,876,284,861,242,835,188,799,133,777,108,751,87,718,68,681,53,605,36"/>
+<area shape="rect" id="Node000003" href="$structFLootLockerCurrencyRewardDetails.html" title=" " alt="" coords="20,8,227,53"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="241,28,352,29,348,32,243,33"/>
+<area shape="rect" id="Node000004" href="$structFLootLockerLeaderboardProgressionResetReward.html" title=" " alt="" coords="342,77,598,122"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="613,109,686,127,721,141,754,157,793,186,827,220,874,286,869,285,823,223,790,190,752,162,719,146,684,133,614,115"/>
+<area shape="rect" id="Node000005" href="$structFLootLockerProgressionResetRewardDetails.html" title=" " alt="" coords="17,77,230,122"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="244,97,344,98,339,101,246,102"/>
+<area shape="rect" id="Node000006" href="$structFLootLockerLeaderboardProgressionPointsReward.html" title=" " alt="" coords="342,147,598,191"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="613,185,684,201,754,224,810,252,858,285,853,285,807,257,752,229,683,206,613,190"/>
+<area shape="rect" id="Node000007" href="$structFLootLockerProgressionPointRewardDetails.html" title=" " alt="" coords="19,147,228,191"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="242,167,343,167,339,171,244,171"/>
+<area shape="rect" id="Node000008" href="$structFLootLockerLeaderboardAssetReward.html" title=" " alt="" coords="362,216,578,261"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="593,250,753,274,794,284,788,285,753,280,594,255"/>
+<area shape="rect" id="Node000009" href="$structFLootLockerAssetRewardDetails.html" title=" " alt="" coords="8,224,239,252"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="253,236,364,237,359,240,255,241"/>
+<area shape="rect" id="Node000010" href="$structFLootLockerLeaderboardPlatformKeyReward.html" title=" " alt="" coords="352,285,588,330"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="603,305,779,307,774,308,604,310"/>
+<area shape="rect" id="Node000011" href="$structFLootLockerLeaderboardPlatformKeyRewardDetails.html" title=" " alt="" coords="5,285,242,330"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="256,305,353,306,349,309,258,310"/>
+<area shape="rect" id="Node000012" href="$structFLootLockerLeaderboardPlayerMetadataReward.html" title=" " alt="" coords="359,355,580,399"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="595,360,753,335,792,330,787,331,753,341,597,365"/>
+<area shape="rect" id="Node000013" href="$structFLootLockerLeaderboardPlayerMetadataRewardDetails.html" title=" " alt="" coords="13,355,234,399"/>
+<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="249,374,361,376,356,378,250,380"/>
+<area shape="rect" id="Node000014" href="$structFLootLockerLeaderboardFileReward.html" title=" " alt="" coords="368,424,572,469"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="587,429,669,412,752,386,807,359,852,332,857,329,810,363,754,391,670,417,588,434"/>
+<area shape="rect" id="Node000015" href="$structFLootLockerLeaderboardDiscordRoleReward.html" title=" " alt="" coords="355,493,584,538"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="599,503,677,485,716,471,752,453,790,425,823,392,870,332,874,329,827,395,793,429,754,458,718,476,679,490,600,508"/>
+<area shape="rect" id="Node000016" href="$structFLootLockerLeaderboardDiscordRoleRewardDetails.html" title=" " alt="" coords="9,493,238,538"/>
+<area shape="poly" id="edge15_Node000015_Node000016" title=" " alt="" coords="254,513,357,515,352,516,254,518"/>
+<area shape="rect" id="Node000017" href="$structFLootLockerLeaderboardItemTemplateReward.html" title=" " alt="" coords="365,563,575,607"/>
+<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="591,581,632,575,674,564,714,549,751,528,777,507,799,482,835,427,861,373,877,332,881,329,865,375,840,430,803,486,780,511,755,532,717,554,675,569,633,580,591,586"/>
+<area shape="rect" id="Node000018" href="$structFLootLockerLeaderboardItemTemplateRewardDetails.html" title=" " alt="" coords="18,563,229,607"/>
+<area shape="poly" id="edge17_Node000017_Node000018" title=" " alt="" coords="244,582,367,585,362,585,244,588"/>
 </map>

@@ -6,7 +6,9 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.15.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>LootLocker Unreal SDK: LootLockerSDK/Source/LootLockerSDK/Public/LootLockerHTTPExecutionQueue.h Source File</title>
+<title>LootLocker Unreal SDK: LootLockerHTTPExecutionQueue.h</title>
+<link rel="canonical" href="https://ref.lootlocker.com/unreal/latest/LootLockerHTTPExecutionQueue_8h_source.html"/>
+<meta name="description" content="LootLockerHTTPExecutionQueue.h — LootLocker Unreal SDK API reference documentation."/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript">var page_layout=1;</script>
 <script type="text/javascript" src="jquery.js"></script>
@@ -59,7 +61,7 @@
       </a>
       <span id="ll-topnav-divider" aria-hidden="true"></span>
       <a href="index.html" id="ll-topnav-product">Unreal SDK</a>
-      <span id="ll-topnav-version">v11.1.0</span>
+      <span id="ll-topnav-version">v11.2.0</span>
       <a href="https://github.com/lootlocker/unreal-sdk" target="_blank"
          rel="noopener noreferrer" id="ll-topnav-github" aria-label="GitHub repository">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
@@ -137,7 +139,7 @@ function llToggleDark() {
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="lootlocker-logo.png"/></td>
   <td id="projectalign">
-   <div id="projectname">LootLocker Unreal SDK<span id="projectnumber">&#160;11.1.0</span>
+   <div id="projectname">LootLocker Unreal SDK<span id="projectnumber">&#160;11.2.0</span>
    </div>
    <div id="projectbrief">Game backend SDK for Unreal Engine</div>
   </td>
@@ -209,7 +211,7 @@ $(function() {
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">LootLockerHTTPExecutionQueue.h</div></div>
+  <div class="headertitle"><h1 class="title">LootLockerHTTPExecutionQueue.h</h1></div>
 </div><!--header-->
 <div class="contents">
 <a href="LootLockerHTTPExecutionQueue_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// Copyright (c) 2021 LootLocker</span></div>
@@ -273,22 +275,22 @@ $(function() {
 <div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
 <div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="comment">// --- Per-tick helpers ---</span></div>
 <div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span></div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    <span class="keywordtype">bool</span> CreateAndSendRequest(<a class="code hl_struct" href="structFLootLockerHTTPExecutionQueueItem.html">FLootLockerHTTPExecutionQueueItem</a>&amp; Item);</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    <span class="keywordtype">bool</span> CreateAndSendRequest(<a class="code hl_struct" href="structFLootLockerHTTPExecutionQueueItem.html">FLootLockerHTTPExecutionQueueItem</a>&amp; <a class="code hl_enumvalue" href="group__Leaderboard.html#gga7b70dcea38b347c64a25a7bb79678811a7d74f3b92b19da5e606d737d339a9679">Item</a>);</div>
 <div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span></div>
 <div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    <a class="code hl_enumeration" href="LootLockerHTTPExecutionQueueItem_8h.html#a367c957239f49291c04402bc5fcf8fc3">ELootLockerHTTPExecutionQueueProcessingResult</a> ProcessOngoingRequest(</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        <a class="code hl_struct" href="structFLootLockerHTTPExecutionQueueItem.html">FLootLockerHTTPExecutionQueueItem</a>&amp; Item);</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        <a class="code hl_struct" href="structFLootLockerHTTPExecutionQueueItem.html">FLootLockerHTTPExecutionQueueItem</a>&amp; <a class="code hl_enumvalue" href="group__Leaderboard.html#gga7b70dcea38b347c64a25a7bb79678811a7d74f3b92b19da5e606d737d339a9679">Item</a>);</div>
 <div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span></div>
 <div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    <span class="keywordtype">void</span> HandleRequestResult(</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        <a class="code hl_struct" href="structFLootLockerHTTPExecutionQueueItem.html">FLootLockerHTTPExecutionQueueItem</a>&amp; Item,</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        <a class="code hl_struct" href="structFLootLockerHTTPExecutionQueueItem.html">FLootLockerHTTPExecutionQueueItem</a>&amp; <a class="code hl_enumvalue" href="group__Leaderboard.html#gga7b70dcea38b347c64a25a7bb79678811a7d74f3b92b19da5e606d737d339a9679">Item</a>,</div>
 <div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        <a class="code hl_enumeration" href="LootLockerHTTPExecutionQueueItem_8h.html#a367c957239f49291c04402bc5fcf8fc3">ELootLockerHTTPExecutionQueueProcessingResult</a> Result);</div>
 <div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span></div>
 <div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <span class="keywordtype">void</span> DispatchSessionRefreshForItem(<span class="keyword">const</span> FString&amp; RequestId);</div>
 <div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span></div>
 <div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    <span class="keywordtype">void</span> OnSessionRefreshCompleted(<span class="keyword">const</span> FString&amp; RequestId, <span class="keywordtype">bool</span> bRefreshSuccess);</div>
 <div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span></div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    <span class="keywordtype">void</span> MarkItemDone(<a class="code hl_struct" href="structFLootLockerHTTPExecutionQueueItem.html">FLootLockerHTTPExecutionQueueItem</a>&amp; Item, <span class="keyword">const</span> <a class="code hl_struct" href="structFLootLockerResponse.html">FLootLockerResponse</a>&amp; Response);</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    <span class="keywordtype">void</span> MarkItemDone(<a class="code hl_struct" href="structFLootLockerHTTPExecutionQueueItem.html">FLootLockerHTTPExecutionQueueItem</a>&amp; <a class="code hl_enumvalue" href="group__Leaderboard.html#gga7b70dcea38b347c64a25a7bb79678811a7d74f3b92b19da5e606d737d339a9679">Item</a>, <span class="keyword">const</span> <a class="code hl_struct" href="structFLootLockerResponse.html">FLootLockerResponse</a>&amp; Response);</div>
 <div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span></div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    <span class="keywordtype">void</span> CompleteItem(<a class="code hl_struct" href="structFLootLockerHTTPExecutionQueueItem.html">FLootLockerHTTPExecutionQueueItem</a>&amp; Item, <span class="keyword">const</span> <a class="code hl_struct" href="structFLootLockerResponse.html">FLootLockerResponse</a>&amp; Response);</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    <span class="keywordtype">void</span> CompleteItem(<a class="code hl_struct" href="structFLootLockerHTTPExecutionQueueItem.html">FLootLockerHTTPExecutionQueueItem</a>&amp; <a class="code hl_enumvalue" href="group__Leaderboard.html#gga7b70dcea38b347c64a25a7bb79678811a7d74f3b92b19da5e606d737d339a9679">Item</a>, <span class="keyword">const</span> <a class="code hl_struct" href="structFLootLockerResponse.html">FLootLockerResponse</a>&amp; Response);</div>
 <div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span></div>
 <div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    <span class="keywordtype">bool</span> ShouldRetryRequest(int32 StatusCode, int32 TimesRetried) <span class="keyword">const</span>;</div>
 <div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span></div>
@@ -323,6 +325,7 @@ $(function() {
 <div class="ttc" id="aclassFLootLockerHTTPExecutionQueue_html_ac435200efd73768e3db4412746a95d71"><div class="ttname"><a href="classFLootLockerHTTPExecutionQueue.html#ac435200efd73768e3db4412746a95d71">FLootLockerHTTPExecutionQueue::IsInitialized</a></div><div class="ttdeci">static bool IsInitialized()</div><div class="ttdoc">Returns true if Initialize() has been called and Shutdown() has not yet been called.</div></div>
 <div class="ttc" id="aclassFLootLockerHTTPExecutionQueue_html_ad3d2c9eb95ea6c4e913c01481a892b3b"><div class="ttname"><a href="classFLootLockerHTTPExecutionQueue.html#ad3d2c9eb95ea6c4e913c01481a892b3b">FLootLockerHTTPExecutionQueue::ScheduleRequest</a></div><div class="ttdeci">void ScheduleRequest(const FLootLockerHTTPRequestData &amp;Request)</div><div class="ttdoc">Enqueues a request for dispatch on the next available tick.</div></div>
 <div class="ttc" id="aclassFLootLockerHTTPExecutionQueue_html_af33c7c0a827472abecd334a8fc8a8eae"><div class="ttname"><a href="classFLootLockerHTTPExecutionQueue.html#af33c7c0a827472abecd334a8fc8a8eae">FLootLockerHTTPExecutionQueue::Get</a></div><div class="ttdeci">static FLootLockerHTTPExecutionQueue &amp; Get()</div><div class="ttdoc">Returns the singleton instance.</div></div>
+<div class="ttc" id="agroup__Leaderboard_html_gga7b70dcea38b347c64a25a7bb79678811a7d74f3b92b19da5e606d737d339a9679"><div class="ttname"><a href="group__Leaderboard.html#gga7b70dcea38b347c64a25a7bb79678811a7d74f3b92b19da5e606d737d339a9679">ELootLockerEntityType::Item</a></div><div class="ttdeci">@ Item</div><div class="ttdef"><b>Definition</b> LootLockerLeaderboardRequestHandler.h:21</div></div>
 <div class="ttc" id="astructFLootLockerHTTPClientConfiguration_html"><div class="ttname"><a href="structFLootLockerHTTPClientConfiguration.html">FLootLockerHTTPClientConfiguration</a></div><div class="ttdoc">Configuration for the LootLocker HTTP execution queue and retry logic.</div><div class="ttdef"><b>Definition</b> LootLockerHTTPClientConfiguration.h:15</div></div>
 <div class="ttc" id="astructFLootLockerHTTPExecutionQueueItem_html"><div class="ttname"><a href="structFLootLockerHTTPExecutionQueueItem.html">FLootLockerHTTPExecutionQueueItem</a></div><div class="ttdoc">Pairs a pending FLootLockerHTTPRequestData with its active IHttpRequest handle.</div><div class="ttdef"><b>Definition</b> LootLockerHTTPExecutionQueueItem.h:55</div></div>
 <div class="ttc" id="astructFLootLockerHTTPRequestData_html"><div class="ttname"><a href="structFLootLockerHTTPRequestData.html">FLootLockerHTTPRequestData</a></div><div class="ttdoc">Captures everything needed to dispatch — and later retry — a single SDK HTTP request.</div><div class="ttdef"><b>Definition</b> LootLockerHTTPRequestData.h:15</div></div>

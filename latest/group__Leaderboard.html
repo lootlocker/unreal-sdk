@@ -7,6 +7,8 @@
 <meta name="generator" content="Doxygen 1.15.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>LootLocker Unreal SDK: Leaderboards</title>
+<link rel="canonical" href="https://ref.lootlocker.com/unreal/latest/group__Leaderboard.html"/>
+<meta name="description" content="Rank players or any custom key by score, with optional resets and rewards."/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript">var page_layout=1;</script>
 <script type="text/javascript" src="jquery.js"></script>
@@ -59,7 +61,7 @@
       </a>
       <span id="ll-topnav-divider" aria-hidden="true"></span>
       <a href="index.html" id="ll-topnav-product">Unreal SDK</a>
-      <span id="ll-topnav-version">v11.1.0</span>
+      <span id="ll-topnav-version">v11.2.0</span>
       <a href="https://github.com/lootlocker/unreal-sdk" target="_blank"
          rel="noopener noreferrer" id="ll-topnav-github" aria-label="GitHub repository">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
@@ -137,7 +139,7 @@ function llToggleDark() {
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="lootlocker-logo.png"/></td>
   <td id="projectalign">
-   <div id="projectname">LootLocker Unreal SDK<span id="projectnumber">&#160;11.1.0</span>
+   <div id="projectname">LootLocker Unreal SDK<span id="projectnumber">&#160;11.2.0</span>
    </div>
    <div id="projectbrief">Game backend SDK for Unreal Engine</div>
   </td>
@@ -209,7 +211,7 @@ $(function() {
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">Leaderboards </div></div>
+  <div class="headertitle"><h1 class="title">Leaderboards </h1></div>
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
@@ -362,6 +364,36 @@ $(function() {
 </div>
 </div>
 <a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
+<a id="ga7b70dcea38b347c64a25a7bb79678811" name="ga7b70dcea38b347c64a25a7bb79678811"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7b70dcea38b347c64a25a7bb79678811">&#9670;&#160;</a></span>ELootLockerEntityType</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga7b70dcea38b347c64a25a7bb79678811">ELootLockerEntityType</a> : uint8</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The kind of entity a player metadata reward applies to. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga7b70dcea38b347c64a25a7bb79678811a88183b946cc5f0e8c96b2e66e1c74a7e" name="gga7b70dcea38b347c64a25a7bb79678811a88183b946cc5f0e8c96b2e66e1c74a7e"></a>Unknown&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="gga7b70dcea38b347c64a25a7bb79678811a636da1d35e805b00eae0fcd8333f9234" name="gga7b70dcea38b347c64a25a7bb79678811a636da1d35e805b00eae0fcd8333f9234"></a>Player&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="gga7b70dcea38b347c64a25a7bb79678811a76a40e4f974fd895a0a2598c1cee28b4" name="gga7b70dcea38b347c64a25a7bb79678811a76a40e4f974fd895a0a2598c1cee28b4"></a>Character&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="gga7b70dcea38b347c64a25a7bb79678811a7d74f3b92b19da5e606d737d339a9679" name="gga7b70dcea38b347c64a25a7bb79678811a7d74f3b92b19da5e606d737d339a9679"></a>Item&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
 <a id="ga7985ca9fbbcf2f9947ecdbb9115ccd9f" name="ga7985ca9fbbcf2f9947ecdbb9115ccd9f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga7985ca9fbbcf2f9947ecdbb9115ccd9f">&#9670;&#160;</a></span>ELootLockerLeaderboardRewardEntityKind</h2>
 
@@ -389,6 +421,11 @@ $(function() {
 <tr><td class="fieldname"><a id="gga7985ca9fbbcf2f9947ecdbb9115ccd9fa57110c4e7cd03218864bf9155573e1dd" name="gga7985ca9fbbcf2f9947ecdbb9115ccd9fa57110c4e7cd03218864bf9155573e1dd"></a>Progression_Points&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="gga7985ca9fbbcf2f9947ecdbb9115ccd9fa6b177f161f23a5b58f59f1784891f575" name="gga7985ca9fbbcf2f9947ecdbb9115ccd9fa6b177f161f23a5b58f59f1784891f575"></a>Progression_Reset&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="gga7985ca9fbbcf2f9947ecdbb9115ccd9fa03937134cedab9078be39a77ee3a48a0" name="gga7985ca9fbbcf2f9947ecdbb9115ccd9fa03937134cedab9078be39a77ee3a48a0"></a>Group&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="gga7985ca9fbbcf2f9947ecdbb9115ccd9fa91fcdd56c92ea2d9d3fb3f60ed4fc422" name="gga7985ca9fbbcf2f9947ecdbb9115ccd9fa91fcdd56c92ea2d9d3fb3f60ed4fc422"></a>Platform_Key&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="gga7985ca9fbbcf2f9947ecdbb9115ccd9faa8b1bd923d18fe0a869b3a1eae79278c" name="gga7985ca9fbbcf2f9947ecdbb9115ccd9faa8b1bd923d18fe0a869b3a1eae79278c"></a>Player_Metadata&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="gga7985ca9fbbcf2f9947ecdbb9115ccd9fa0b27918290ff5323bea1e3b78a9cf04e" name="gga7985ca9fbbcf2f9947ecdbb9115ccd9fa0b27918290ff5323bea1e3b78a9cf04e"></a>File&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="gga7985ca9fbbcf2f9947ecdbb9115ccd9fabab7bf54f1cacdfa04a42a0bacbc47f2" name="gga7985ca9fbbcf2f9947ecdbb9115ccd9fabab7bf54f1cacdfa04a42a0bacbc47f2"></a>Discord_Role&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="gga7985ca9fbbcf2f9947ecdbb9115ccd9fa8a2e8705b321009a81a731229ecb3745" name="gga7985ca9fbbcf2f9947ecdbb9115ccd9fa8a2e8705b321009a81a731229ecb3745"></a>Item_Template&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
 </div>
@@ -1143,6 +1180,12 @@ Typedefs</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
+<tr class="memitem:ga7b70dcea38b347c64a25a7bb79678811" id="r_ga7b70dcea38b347c64a25a7bb79678811"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga7b70dcea38b347c64a25a7bb79678811">ELootLockerEntityType</a> : uint8 { <a class="el" href="#gga7b70dcea38b347c64a25a7bb79678811a88183b946cc5f0e8c96b2e66e1c74a7e">ELootLockerEntityType::Unknown</a> = 0
+, <a class="el" href="#gga7b70dcea38b347c64a25a7bb79678811a636da1d35e805b00eae0fcd8333f9234">ELootLockerEntityType::Player</a> = 1
+, <a class="el" href="#gga7b70dcea38b347c64a25a7bb79678811a76a40e4f974fd895a0a2598c1cee28b4">ELootLockerEntityType::Character</a> = 2
+, <a class="el" href="#gga7b70dcea38b347c64a25a7bb79678811a7d74f3b92b19da5e606d737d339a9679">ELootLockerEntityType::Item</a> = 3
+ }</td></tr>
+<tr class="memdesc:ga7b70dcea38b347c64a25a7bb79678811"><td class="mdescLeft">&#160;</td><td class="mdescRight">The kind of entity a player metadata reward applies to.  <a href="#ga7b70dcea38b347c64a25a7bb79678811">More...</a><br /></td></tr>
 <tr class="memitem:ga7985ca9fbbcf2f9947ecdbb9115ccd9f" id="r_ga7985ca9fbbcf2f9947ecdbb9115ccd9f"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga7985ca9fbbcf2f9947ecdbb9115ccd9f">ELootLockerLeaderboardRewardEntityKind</a> : uint8 { <br />
 &#160;&#160;<a class="el" href="#gga7985ca9fbbcf2f9947ecdbb9115ccd9fa26e9054be7f40079575582b7ad3f7363">ELootLockerLeaderboardRewardEntityKind::Asset</a> = 0
 , <a class="el" href="#gga7985ca9fbbcf2f9947ecdbb9115ccd9fa386c339d37e737a436499d423a77df0c">ELootLockerLeaderboardRewardEntityKind::Currency</a> = 1
@@ -1150,6 +1193,12 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#gga7985ca9fbbcf2f9947ecdbb9115ccd9fa6b177f161f23a5b58f59f1784891f575">ELootLockerLeaderboardRewardEntityKind::Progression_Reset</a> = 3
 , <br />
 &#160;&#160;<a class="el" href="#gga7985ca9fbbcf2f9947ecdbb9115ccd9fa03937134cedab9078be39a77ee3a48a0">ELootLockerLeaderboardRewardEntityKind::Group</a> = 4
+, <a class="el" href="#gga7985ca9fbbcf2f9947ecdbb9115ccd9fa91fcdd56c92ea2d9d3fb3f60ed4fc422">ELootLockerLeaderboardRewardEntityKind::Platform_Key</a> = 5
+, <a class="el" href="#gga7985ca9fbbcf2f9947ecdbb9115ccd9faa8b1bd923d18fe0a869b3a1eae79278c">ELootLockerLeaderboardRewardEntityKind::Player_Metadata</a> = 6
+, <a class="el" href="#gga7985ca9fbbcf2f9947ecdbb9115ccd9fa0b27918290ff5323bea1e3b78a9cf04e">ELootLockerLeaderboardRewardEntityKind::File</a> = 7
+, <br />
+&#160;&#160;<a class="el" href="#gga7985ca9fbbcf2f9947ecdbb9115ccd9fabab7bf54f1cacdfa04a42a0bacbc47f2">ELootLockerLeaderboardRewardEntityKind::Discord_Role</a> = 8
+, <a class="el" href="#gga7985ca9fbbcf2f9947ecdbb9115ccd9fa8a2e8705b321009a81a731229ecb3745">ELootLockerLeaderboardRewardEntityKind::Item_Template</a> = 9
 <br />
  }</td></tr>
 <tr class="memdesc:ga7985ca9fbbcf2f9947ecdbb9115ccd9f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entity kinds that can be given as leaderboard rewards.  <a href="#ga7985ca9fbbcf2f9947ecdbb9115ccd9f">More...</a><br /></td></tr>

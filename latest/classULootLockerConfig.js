@@ -35,5 +35,6 @@ var classULootLockerConfig =
     [ "MultiUserSessionMode", "classULootLockerConfig.html#ae457bcd11400ddd49e2414dc1c8008e3", null ],
     [ "OnConfigurationUpdated", "classULootLockerConfig.html#a09f93db3c149a80eed8a9572196d0d51", null ],
     [ "OutdatedSDKWarning", "classULootLockerConfig.html#a62af31abfcd811136f0139e7b2f30e32", null ],
-    [ "PreConfigFileName", "classULootLockerConfig.html#a022833e0adc3140254ac50ca8d72613a", null ]
+    [ "PreConfigFileName", "classULootLockerConfig.html#a022833e0adc3140254ac50ca8d72613a", null ],
+    [ "PublisherAccountScope", "classULootLockerConfig.html#aefe13ec35f82f1f2cfe0d4391deda102", null ]
 ];

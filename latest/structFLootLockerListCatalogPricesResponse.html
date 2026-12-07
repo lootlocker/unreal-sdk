@@ -7,6 +7,8 @@
 <meta name="generator" content="Doxygen 1.15.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>LootLocker Unreal SDK: FLootLockerListCatalogPricesResponse Struct Reference</title>
+<link rel="canonical" href="https://ref.lootlocker.com/unreal/latest/structFLootLockerListCatalogPricesResponse.html"/>
+<meta name="description" content="Response containing catalog entries with entity-typed lookup maps for asset, progression, currency, and group details, plus key-based pagination."/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript">var page_layout=1;</script>
 <script type="text/javascript" src="jquery.js"></script>
@@ -59,7 +61,7 @@
       </a>
       <span id="ll-topnav-divider" aria-hidden="true"></span>
       <a href="index.html" id="ll-topnav-product">Unreal SDK</a>
-      <span id="ll-topnav-version">v11.1.0</span>
+      <span id="ll-topnav-version">v11.2.0</span>
       <a href="https://github.com/lootlocker/unreal-sdk" target="_blank"
          rel="noopener noreferrer" id="ll-topnav-github" aria-label="GitHub repository">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
@@ -137,7 +139,7 @@ function llToggleDark() {
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="lootlocker-logo.png"/></td>
   <td id="projectalign">
-   <div id="projectname">LootLocker Unreal SDK<span id="projectnumber">&#160;11.1.0</span>
+   <div id="projectname">LootLocker Unreal SDK<span id="projectnumber">&#160;11.2.0</span>
    </div>
    <div id="projectbrief">Game backend SDK for Unreal Engine</div>
   </td>
@@ -209,7 +211,7 @@ $(function() {
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">FLootLockerListCatalogPricesResponse Struct Reference</div></div>
+  <div class="headertitle"><h1 class="title">FLootLockerListCatalogPricesResponse Struct Reference</h1></div>
 </div><!--header-->
 <div class="contents">
 
@@ -274,6 +276,8 @@ Data Fields</h2></td></tr>
 <tr class="memdesc:aa7eaa94dce34713000d5ce6c7df14a46"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lookup map for details about entities of entity type currency.  <br /></td></tr>
 <tr class="memitem:a0d0e3eabf4ae6b2efefda760d3ad8ece" id="r_a0d0e3eabf4ae6b2efefda760d3ad8ece"><td class="memItemLeft" align="right" valign="top">TMap&lt; <a class="el" href="structFLootLockerItemDetailsKey.html">FLootLockerItemDetailsKey</a>, <a class="el" href="structFLootLockerGroupDetails.html">FLootLockerGroupDetails</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0d0e3eabf4ae6b2efefda760d3ad8ece">Group_Details</a></td></tr>
 <tr class="memdesc:a0d0e3eabf4ae6b2efefda760d3ad8ece"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lookup map for details about entities of entity type group.  <br /></td></tr>
+<tr class="memitem:a87c675d817f118f79d2b0108e7ca75d0" id="r_a87c675d817f118f79d2b0108e7ca75d0"><td class="memItemLeft" align="right" valign="top">TMap&lt; <a class="el" href="structFLootLockerItemDetailsKey.html">FLootLockerItemDetailsKey</a>, <a class="el" href="structFLootLockerItemTemplateDetails.html">FLootLockerItemTemplateDetails</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a87c675d817f118f79d2b0108e7ca75d0">Item_Template_Details</a></td></tr>
+<tr class="memdesc:a87c675d817f118f79d2b0108e7ca75d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lookup map for details about entities of entity type item_template.  <br /></td></tr>
 <tr class="memitem:a1f63e6eff95c61140bd40033cb5be0e0" id="r_a1f63e6eff95c61140bd40033cb5be0e0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structFLootLockerKeyBasedPagination.html">FLootLockerKeyBasedPagination</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1f63e6eff95c61140bd40033cb5be0e0">Pagination</a></td></tr>
 <tr class="memdesc:a1f63e6eff95c61140bd40033cb5be0e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pagination data to use for subsequent requests.  <br /></td></tr>
 <tr class="inherit_header pub_attribs_structFLootLockerResponse"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_attribs_structFLootLockerResponse')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Data Fields inherited from <a class="el" href="structFLootLockerResponse.html">FLootLockerResponse</a></td></tr>
@@ -456,6 +460,22 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Lookup map for details about entities of entity type group. </p>
+
+</div>
+</div>
+<a id="a87c675d817f118f79d2b0108e7ca75d0" name="a87c675d817f118f79d2b0108e7ca75d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87c675d817f118f79d2b0108e7ca75d0">&#9670;&#160;</a></span>Item_Template_Details</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TMap&lt;<a class="el" href="structFLootLockerItemDetailsKey.html">FLootLockerItemDetailsKey</a>, <a class="el" href="structFLootLockerItemTemplateDetails.html">FLootLockerItemTemplateDetails</a>&gt; FLootLockerListCatalogPricesResponse::Item_Template_Details</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Lookup map for details about entities of entity type item_template. </p>
 
 </div>
 </div>

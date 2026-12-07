@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['leaseremotesession_0',['LeaseRemoteSession',['../classULootLockerRemoteSessionRequestHandler.html#ada9b3fa77af1bb5cbb13cc61eb207124',1,'ULootLockerRemoteSessionRequestHandler']]],
+  ['leaseremotesession_0',['LeaseRemoteSession',['../classULootLockerRemoteSessionRequestHandler.html#ac530e20089d14830ba28d6acc2b12530',1,'ULootLockerRemoteSessionRequestHandler']]],
   ['linkprovider_1',['LinkProvider',['../classULootLockerIdentityRequestHandler.html#abd3969eff193654f2a7388a5a1f3af0b',1,'ULootLockerIdentityRequestHandler::LinkProvider()'],['../group__Identity.html#ga2f9676ef31e3d6afdac64bfb10ffd494',1,'ULootLockerSDKManager::LinkProvider()']]],
   ['listassets_2',['ListAssets',['../classULootLockerAssetsRequestHandler.html#a4ee3f655d2caf25e9148c23bbf5bc995',1,'ULootLockerAssetsRequestHandler::ListAssets()'],['../group__Assets.html#ga053788a7f28cddcaf23f9b9cb71f93a8',1,'ULootLockerSDKManager::ListAssets(const FLootLockerListSimpleAssetsRequest &amp;Request, const FListSimpleAssetsResponseDelegate &amp;OnCompletedRequest, int PerPage=0, int Page=0, ELootLockerOrderAssetListBy OrderBy=ELootLockerOrderAssetListBy::None, ELootLockerOrderAssetListDirection OrderDirection=ELootLockerOrderAssetListDirection::None, const FString &amp;ForPlayerWithUlid=&quot;&quot;)']]],
   ['listassetswithdefaultparameters_3',['ListAssetsWithDefaultParameters',['../group__Assets.html#ga39fdcfac2802bd31ed85619163066c98',1,'ULootLockerSDKManager']]],

@@ -6,7 +6,9 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.15.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>LootLocker Unreal SDK: LootLockerSDK/Source/LootLockerSDK/Public/GameAPI/LootLockerLeaderboardRequestHandler.h File Reference</title>
+<title>LootLocker Unreal SDK: LootLockerLeaderboardRequestHandler.h File Reference</title>
+<link rel="canonical" href="https://ref.lootlocker.com/unreal/latest/LootLockerLeaderboardRequestHandler_8h.html"/>
+<meta name="description" content="Go to the source code of this file."/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript">var page_layout=1;</script>
 <script type="text/javascript" src="jquery.js"></script>
@@ -59,7 +61,7 @@
       </a>
       <span id="ll-topnav-divider" aria-hidden="true"></span>
       <a href="index.html" id="ll-topnav-product">Unreal SDK</a>
-      <span id="ll-topnav-version">v11.1.0</span>
+      <span id="ll-topnav-version">v11.2.0</span>
       <a href="https://github.com/lootlocker/unreal-sdk" target="_blank"
          rel="noopener noreferrer" id="ll-topnav-github" aria-label="GitHub repository">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
@@ -137,7 +139,7 @@ function llToggleDark() {
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="lootlocker-logo.png"/></td>
   <td id="projectalign">
-   <div id="projectname">LootLocker Unreal SDK<span id="projectnumber">&#160;11.1.0</span>
+   <div id="projectname">LootLocker Unreal SDK<span id="projectnumber">&#160;11.2.0</span>
    </div>
    <div id="projectbrief">Game backend SDK for Unreal Engine</div>
   </td>
@@ -209,27 +211,30 @@ $(function() {
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">LootLockerLeaderboardRequestHandler.h File Reference</div></div>
+  <div class="headertitle"><h1 class="title">LootLockerLeaderboardRequestHandler.h File Reference</h1></div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &quot;CoreMinimal.h&quot;</code><br />
 <code>#include &quot;<a class="el" href="LootLockerResponse_8h_source.html">LootLockerResponse.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="LootLockerPlayerData_8h_source.html">LootLockerPlayerData.h</a>&quot;</code><br />
+<code>#include &quot;LootLockerPlatformManager.h&quot;</code><br />
 <code>#include &quot;LootLockerLeaderboardRequestHandler.generated.h&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for LootLockerLeaderboardRequestHandler.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="LootLockerLeaderboardRequestHandler_8h__incl.png" border="0" usemap="#aLootLockerSDK_2Source_2LootLockerSDK_2Public_2GameAPI_2LootLockerLeaderboardRequestHandler_8h" loading="lazy" alt=""/></div>
 <map name="aLootLockerSDK_2Source_2LootLockerSDK_2Public_2GameAPI_2LootLockerLeaderboardRequestHandler_8h" id="aLootLockerSDK_2Source_2LootLockerSDK_2Public_2GameAPI_2LootLockerLeaderboardRequestHandler_8h">
-<area shape="rect" title=" " alt="" coords="784,5,1025,84"/>
+<area shape="rect" title=" " alt="" coords="850,5,1090,84"/>
 <area shape="rect" title=" " alt="" coords="796,300,912,328"/>
-<area shape="poly" title=" " alt="" coords="891,83,870,150,852,225,852,252,854,287,850,283,847,252,847,224,865,149,887,86"/>
+<area shape="poly" title=" " alt="" coords="936,83,889,149,868,186,852,225,848,256,850,287,846,283,843,255,847,224,863,184,885,146,932,86"/>
 <area shape="rect" href="LootLockerResponse_8h.html" title=" " alt="" coords="571,140,737,168"/>
-<area shape="poly" title=" " alt="" coords="817,84,699,137,697,132,811,85"/>
-<area shape="rect" href="LootLockerPlayerData_8h.html" title=" " alt="" coords="977,140,1152,168"/>
-<area shape="poly" title=" " alt="" coords="963,82,1035,132,1030,131,962,87"/>
-<area shape="rect" title=" " alt="" coords="1176,132,1401,177"/>
-<area shape="poly" title=" " alt="" coords="1025,77,1199,127,1194,128,1025,82"/>
+<area shape="poly" title=" " alt="" coords="858,84,707,138,706,133,853,85"/>
+<area shape="rect" href="LootLockerPlayerData_8h.html" title=" " alt="" coords="1017,140,1192,168"/>
+<area shape="poly" title=" " alt="" coords="1019,82,1079,131,1074,130,1018,87"/>
+<area shape="rect" title=" " alt="" coords="862,225,1078,252"/>
+<area shape="poly" title=" " alt="" coords="972,82,972,211,968,208,968,86"/>
+<area shape="rect" title=" " alt="" coords="1216,132,1441,177"/>
+<area shape="poly" title=" " alt="" coords="1090,79,1244,127,1239,127,1090,85"/>
 <area shape="poly" title=" " alt="" coords="673,166,750,223,830,291,825,290,747,227,672,171"/>
 <area shape="rect" href="LootLockerErrorData_8h.html" title=" " alt="" coords="571,225,736,252"/>
 <area shape="poly" title=" " alt="" coords="656,167,656,211,652,208,652,171"/>
@@ -245,16 +250,15 @@ Include dependency graph for LootLockerLeaderboardRequestHandler.h:</div>
 <area shape="poly" title=" " alt="" coords="384,255,184,299,183,294,382,250"/>
 <area shape="rect" title=" " alt="" coords="235,300,512,328"/>
 <area shape="poly" title=" " alt="" coords="433,252,398,291,395,287,428,254"/>
-<area shape="poly" title=" " alt="" coords="1082,166,1102,184,1119,206,1128,230,1127,242,1121,254,1109,265,1090,275,1041,290,984,301,928,309,927,304,983,296,1040,285,1088,270,1106,261,1117,251,1122,241,1123,231,1115,209,1098,188,1081,171"/>
-<area shape="rect" title=" " alt="" coords="1422,225,1638,252"/>
-<area shape="poly" title=" " alt="" coords="1125,166,1165,174,1432,222,1427,222,1164,179,1125,171"/>
-<area shape="rect" href="LootLockerSessionOptionals_8h.html" title=" " alt="" coords="1182,225,1398,252"/>
-<area shape="poly" title=" " alt="" coords="1101,166,1242,219,1237,219,1100,171"/>
-<area shape="rect" title=" " alt="" coords="862,225,1107,252"/>
-<area shape="poly" title=" " alt="" coords="1054,168,1009,216,1006,211,1049,170"/>
-<area shape="poly" title=" " alt="" coords="1214,253,928,303,927,298,1209,253"/>
-<area shape="rect" title=" " alt="" coords="1147,300,1432,328"/>
-<area shape="poly" title=" " alt="" coords="1292,251,1292,286,1288,283,1288,255"/>
+<area shape="poly" title=" " alt="" coords="1108,167,1110,210,1104,233,1092,254,1065,271,1024,286,928,306,927,300,1023,280,1063,267,1088,250,1099,231,1104,209,1105,171"/>
+<area shape="poly" title=" " alt="" coords="1085,168,1005,219,1003,214,1080,170"/>
+<area shape="rect" href="LootLockerSessionOptionals_8h.html" title=" " alt="" coords="1153,225,1368,252"/>
+<area shape="poly" title=" " alt="" coords="1130,166,1225,218,1220,217,1129,171"/>
+<area shape="rect" title=" " alt="" coords="1392,225,1638,252"/>
+<area shape="poly" title=" " alt="" coords="1166,166,1205,174,1434,221,1428,221,1204,179,1166,171"/>
+<area shape="poly" title=" " alt="" coords="1190,253,928,302,927,297,1185,253"/>
+<area shape="rect" title=" " alt="" coords="1118,300,1403,328"/>
+<area shape="poly" title=" " alt="" coords="1262,251,1262,286,1259,283,1259,255"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
@@ -292,6 +296,15 @@ Data Structures</h2></td></tr>
 <tr class="memitem:FLootLockerLeaderboardRewardArgs" id="r_FLootLockerLeaderboardRewardArgs"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerLeaderboardRewardArgs.html">FLootLockerLeaderboardRewardArgs</a></td></tr>
 <tr class="memitem:FLootLockerLeaderboardDetailPredicates" id="r_FLootLockerLeaderboardDetailPredicates"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerLeaderboardDetailPredicates.html">FLootLockerLeaderboardDetailPredicates</a></td></tr>
 <tr class="memitem:FLootLockerLeaderboardSchedule" id="r_FLootLockerLeaderboardSchedule"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerLeaderboardSchedule.html">FLootLockerLeaderboardSchedule</a></td></tr>
+<tr class="memitem:FLootLockerLeaderboardPlatformKeyRewardDetails" id="r_FLootLockerLeaderboardPlatformKeyRewardDetails"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerLeaderboardPlatformKeyRewardDetails.html">FLootLockerLeaderboardPlatformKeyRewardDetails</a></td></tr>
+<tr class="memitem:FLootLockerLeaderboardPlatformKeyReward" id="r_FLootLockerLeaderboardPlatformKeyReward"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerLeaderboardPlatformKeyReward.html">FLootLockerLeaderboardPlatformKeyReward</a></td></tr>
+<tr class="memitem:FLootLockerLeaderboardPlayerMetadataRewardDetails" id="r_FLootLockerLeaderboardPlayerMetadataRewardDetails"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerLeaderboardPlayerMetadataRewardDetails.html">FLootLockerLeaderboardPlayerMetadataRewardDetails</a></td></tr>
+<tr class="memitem:FLootLockerLeaderboardPlayerMetadataReward" id="r_FLootLockerLeaderboardPlayerMetadataReward"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerLeaderboardPlayerMetadataReward.html">FLootLockerLeaderboardPlayerMetadataReward</a></td></tr>
+<tr class="memitem:FLootLockerLeaderboardFileReward" id="r_FLootLockerLeaderboardFileReward"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerLeaderboardFileReward.html">FLootLockerLeaderboardFileReward</a></td></tr>
+<tr class="memitem:FLootLockerLeaderboardDiscordRoleRewardDetails" id="r_FLootLockerLeaderboardDiscordRoleRewardDetails"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerLeaderboardDiscordRoleRewardDetails.html">FLootLockerLeaderboardDiscordRoleRewardDetails</a></td></tr>
+<tr class="memitem:FLootLockerLeaderboardDiscordRoleReward" id="r_FLootLockerLeaderboardDiscordRoleReward"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerLeaderboardDiscordRoleReward.html">FLootLockerLeaderboardDiscordRoleReward</a></td></tr>
+<tr class="memitem:FLootLockerLeaderboardItemTemplateRewardDetails" id="r_FLootLockerLeaderboardItemTemplateRewardDetails"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerLeaderboardItemTemplateRewardDetails.html">FLootLockerLeaderboardItemTemplateRewardDetails</a></td></tr>
+<tr class="memitem:FLootLockerLeaderboardItemTemplateReward" id="r_FLootLockerLeaderboardItemTemplateReward"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerLeaderboardItemTemplateReward.html">FLootLockerLeaderboardItemTemplateReward</a></td></tr>
 <tr class="memitem:FLootLockerLeaderboardGroupRewardAssociation" id="r_FLootLockerLeaderboardGroupRewardAssociation"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerLeaderboardGroupRewardAssociation.html">FLootLockerLeaderboardGroupRewardAssociation</a></td></tr>
 <tr class="memitem:FLootLockerLeaderboardGroupRewardMetadata" id="r_FLootLockerLeaderboardGroupRewardMetadata"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerLeaderboardGroupRewardMetadata.html">FLootLockerLeaderboardGroupRewardMetadata</a></td></tr>
 <tr class="memitem:FLootLockerLeaderboardGroupReward" id="r_FLootLockerLeaderboardGroupReward"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerLeaderboardGroupReward.html">FLootLockerLeaderboardGroupReward</a></td></tr>
@@ -329,6 +342,12 @@ Typedefs</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
+<tr class="memitem:ga7b70dcea38b347c64a25a7bb79678811" id="r_ga7b70dcea38b347c64a25a7bb79678811"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__Leaderboard.html#ga7b70dcea38b347c64a25a7bb79678811">ELootLockerEntityType</a> : uint8 { <a class="el" href="group__Leaderboard.html#gga7b70dcea38b347c64a25a7bb79678811a88183b946cc5f0e8c96b2e66e1c74a7e">ELootLockerEntityType::Unknown</a> = 0
+, <a class="el" href="group__Leaderboard.html#gga7b70dcea38b347c64a25a7bb79678811a636da1d35e805b00eae0fcd8333f9234">ELootLockerEntityType::Player</a> = 1
+, <a class="el" href="group__Leaderboard.html#gga7b70dcea38b347c64a25a7bb79678811a76a40e4f974fd895a0a2598c1cee28b4">ELootLockerEntityType::Character</a> = 2
+, <a class="el" href="group__Leaderboard.html#gga7b70dcea38b347c64a25a7bb79678811a7d74f3b92b19da5e606d737d339a9679">ELootLockerEntityType::Item</a> = 3
+ }</td></tr>
+<tr class="memdesc:ga7b70dcea38b347c64a25a7bb79678811"><td class="mdescLeft">&#160;</td><td class="mdescRight">The kind of entity a player metadata reward applies to.  <a href="group__Leaderboard.html#ga7b70dcea38b347c64a25a7bb79678811">More...</a><br /></td></tr>
 <tr class="memitem:ga7985ca9fbbcf2f9947ecdbb9115ccd9f" id="r_ga7985ca9fbbcf2f9947ecdbb9115ccd9f"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__Leaderboard.html#ga7985ca9fbbcf2f9947ecdbb9115ccd9f">ELootLockerLeaderboardRewardEntityKind</a> : uint8 { <br />
 &#160;&#160;<a class="el" href="group__Leaderboard.html#gga7985ca9fbbcf2f9947ecdbb9115ccd9fa26e9054be7f40079575582b7ad3f7363">ELootLockerLeaderboardRewardEntityKind::Asset</a> = 0
 , <a class="el" href="group__Leaderboard.html#gga7985ca9fbbcf2f9947ecdbb9115ccd9fa386c339d37e737a436499d423a77df0c">ELootLockerLeaderboardRewardEntityKind::Currency</a> = 1
@@ -336,6 +355,12 @@ Enumerations</h2></td></tr>
 , <a class="el" href="group__Leaderboard.html#gga7985ca9fbbcf2f9947ecdbb9115ccd9fa6b177f161f23a5b58f59f1784891f575">ELootLockerLeaderboardRewardEntityKind::Progression_Reset</a> = 3
 , <br />
 &#160;&#160;<a class="el" href="group__Leaderboard.html#gga7985ca9fbbcf2f9947ecdbb9115ccd9fa03937134cedab9078be39a77ee3a48a0">ELootLockerLeaderboardRewardEntityKind::Group</a> = 4
+, <a class="el" href="group__Leaderboard.html#gga7985ca9fbbcf2f9947ecdbb9115ccd9fa91fcdd56c92ea2d9d3fb3f60ed4fc422">ELootLockerLeaderboardRewardEntityKind::Platform_Key</a> = 5
+, <a class="el" href="group__Leaderboard.html#gga7985ca9fbbcf2f9947ecdbb9115ccd9faa8b1bd923d18fe0a869b3a1eae79278c">ELootLockerLeaderboardRewardEntityKind::Player_Metadata</a> = 6
+, <a class="el" href="group__Leaderboard.html#gga7985ca9fbbcf2f9947ecdbb9115ccd9fa0b27918290ff5323bea1e3b78a9cf04e">ELootLockerLeaderboardRewardEntityKind::File</a> = 7
+, <br />
+&#160;&#160;<a class="el" href="group__Leaderboard.html#gga7985ca9fbbcf2f9947ecdbb9115ccd9fabab7bf54f1cacdfa04a42a0bacbc47f2">ELootLockerLeaderboardRewardEntityKind::Discord_Role</a> = 8
+, <a class="el" href="group__Leaderboard.html#gga7985ca9fbbcf2f9947ecdbb9115ccd9fa8a2e8705b321009a81a731229ecb3745">ELootLockerLeaderboardRewardEntityKind::Item_Template</a> = 9
 <br />
  }</td></tr>
 <tr class="memdesc:ga7985ca9fbbcf2f9947ecdbb9115ccd9f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entity kinds that can be given as leaderboard rewards.  <a href="group__Leaderboard.html#ga7985ca9fbbcf2f9947ecdbb9115ccd9f">More...</a><br /></td></tr>

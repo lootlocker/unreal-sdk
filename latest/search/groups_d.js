@@ -8,5 +8,6 @@ var searchData=
   ['playtests_5',['Playtests',['../group__Playtests.html',1,'']]],
   ['presence_6',['Presence',['../group__Presence.html',1,'']]],
   ['progressions_7',['Progressions',['../group__AssetInstanceProgressions.html',1,'Asset Instance Progressions'],['../group__CharacterProgressions.html',1,'Character Progressions'],['../group__PlayerProgressions.html',1,'Player Progressions'],['../group__Progressions.html',1,'Progressions']]],
-  ['purchasing_8',['Purchasing',['../group__Purchasing.html',1,'']]]
+  ['publisheraccount_8',['PublisherAccount',['../group__PublisherAccount.html',1,'']]],
+  ['purchasing_9',['Purchasing',['../group__Purchasing.html',1,'']]]
 ];

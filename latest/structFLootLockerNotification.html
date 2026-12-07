@@ -7,6 +7,8 @@
 <meta name="generator" content="Doxygen 1.15.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>LootLocker Unreal SDK: FLootLockerNotification Struct Reference</title>
+<link rel="canonical" href="https://ref.lootlocker.com/unreal/latest/structFLootLockerNotification.html"/>
+<meta name="description" content="Represents a full notification record for a player, including its type, priority, source, content, read state, and lifecycle timestamps."/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript">var page_layout=1;</script>
 <script type="text/javascript" src="jquery.js"></script>
@@ -59,7 +61,7 @@
       </a>
       <span id="ll-topnav-divider" aria-hidden="true"></span>
       <a href="index.html" id="ll-topnav-product">Unreal SDK</a>
-      <span id="ll-topnav-version">v11.1.0</span>
+      <span id="ll-topnav-version">v11.2.0</span>
       <a href="https://github.com/lootlocker/unreal-sdk" target="_blank"
          rel="noopener noreferrer" id="ll-topnav-github" aria-label="GitHub repository">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
@@ -137,7 +139,7 @@ function llToggleDark() {
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="lootlocker-logo.png"/></td>
   <td id="projectalign">
-   <div id="projectname">LootLocker Unreal SDK<span id="projectnumber">&#160;11.1.0</span>
+   <div id="projectname">LootLocker Unreal SDK<span id="projectnumber">&#160;11.2.0</span>
    </div>
    <div id="projectbrief">Game backend SDK for Unreal Engine</div>
   </td>
@@ -209,7 +211,7 @@ $(function() {
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">FLootLockerNotification Struct Reference</div></div>
+  <div class="headertitle"><h1 class="title">FLootLockerNotification Struct Reference</h1></div>
 </div><!--header-->
 <div class="contents">
 
@@ -230,8 +232,8 @@ Collaboration diagram for FLootLockerNotification:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Data Fields</h2></td></tr>
-<tr class="memitem:ab1a574f47f385e78a7b1f047f3557b68" id="r_ab1a574f47f385e78a7b1f047f3557b68"><td class="memItemLeft" align="right" valign="top">FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab1a574f47f385e78a7b1f047f3557b68">Created_at</a> = &quot;&quot;</td></tr>
-<tr class="memdesc:ab1a574f47f385e78a7b1f047f3557b68"><td class="mdescLeft">&#160;</td><td class="mdescRight">The time that this notification was created.  <br /></td></tr>
+<tr class="memitem:addd0d0b002ad5517e987d600bc700e12" id="r_addd0d0b002ad5517e987d600bc700e12"><td class="memItemLeft" align="right" valign="top">FDateTime&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#addd0d0b002ad5517e987d600bc700e12">Created_at</a> = FDateTime(0)</td></tr>
+<tr class="memdesc:addd0d0b002ad5517e987d600bc700e12"><td class="mdescLeft">&#160;</td><td class="mdescRight">The time that this notification was created.  <br /></td></tr>
 <tr class="memitem:a64b44f8f76fc367cbbc77fc6ab0854fc" id="r_a64b44f8f76fc367cbbc77fc6ab0854fc"><td class="memItemLeft" align="right" valign="top">FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a64b44f8f76fc367cbbc77fc6ab0854fc">Expiration_date</a> = &quot;&quot;</td></tr>
 <tr class="memdesc:a64b44f8f76fc367cbbc77fc6ab0854fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">At what time that this notification expires, after this time, the notification is no longer returned.  <br /></td></tr>
 <tr class="memitem:ae544b0ae9c7e25d4e4fa8c7b7f1bdca6" id="r_ae544b0ae9c7e25d4e4fa8c7b7f1bdca6"><td class="memItemLeft" align="right" valign="top">FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae544b0ae9c7e25d4e4fa8c7b7f1bdca6">Read_at</a> = &quot;&quot;</td></tr>
@@ -274,14 +276,14 @@ Data Fields</h2></td></tr>
 
 </div>
 </div>
-<a id="ab1a574f47f385e78a7b1f047f3557b68" name="ab1a574f47f385e78a7b1f047f3557b68"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab1a574f47f385e78a7b1f047f3557b68">&#9670;&#160;</a></span>Created_at</h2>
+<a id="addd0d0b002ad5517e987d600bc700e12" name="addd0d0b002ad5517e987d600bc700e12"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#addd0d0b002ad5517e987d600bc700e12">&#9670;&#160;</a></span>Created_at</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">FString FLootLockerNotification::Created_at = &quot;&quot;</td>
+          <td class="memname">FDateTime FLootLockerNotification::Created_at = FDateTime(0)</td>
         </tr>
       </table>
 </div><div class="memdoc">

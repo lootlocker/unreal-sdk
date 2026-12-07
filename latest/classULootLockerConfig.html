@@ -6,7 +6,9 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.15.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>LootLocker Unreal SDK: ULootLockerConfig Class Reference</title>
+<title>LootLocker Unreal SDK: ULootLockerConfig Class Reference Initialization</title>
+<link rel="canonical" href="https://ref.lootlocker.com/unreal/latest/classULootLockerConfig.html"/>
+<meta name="description" content="#include &lt; LootLockerConfig.h &gt;"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript">var page_layout=1;</script>
 <script type="text/javascript" src="jquery.js"></script>
@@ -59,7 +61,7 @@
       </a>
       <span id="ll-topnav-divider" aria-hidden="true"></span>
       <a href="index.html" id="ll-topnav-product">Unreal SDK</a>
-      <span id="ll-topnav-version">v11.1.0</span>
+      <span id="ll-topnav-version">v11.2.0</span>
       <a href="https://github.com/lootlocker/unreal-sdk" target="_blank"
          rel="noopener noreferrer" id="ll-topnav-github" aria-label="GitHub repository">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
@@ -137,7 +139,7 @@ function llToggleDark() {
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="lootlocker-logo.png"/></td>
   <td id="projectalign">
-   <div id="projectname">LootLocker Unreal SDK<span id="projectnumber">&#160;11.1.0</span>
+   <div id="projectname">LootLocker Unreal SDK<span id="projectnumber">&#160;11.2.0</span>
    </div>
    <div id="projectbrief">Game backend SDK for Unreal Engine</div>
   </td>
@@ -209,7 +211,7 @@ $(function() {
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">ULootLockerConfig Class Reference<div class="ingroups"><a class="el" href="group__Init.html">Initialization</a></div></div></div>
+  <div class="headertitle"><h1 class="title">ULootLockerConfig Class Reference<div class="ingroups"><a class="el" href="group__Init.html">Initialization</a></h1></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -229,9 +231,11 @@ Collaboration diagram for ULootLockerConfig:</div>
 <div class="dyncontent">
 <div class="center"><img src="classULootLockerConfig__coll__graph.png" border="0" usemap="#aULootLockerConfig_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="aULootLockerConfig_coll__map" id="aULootLockerConfig_coll__map">
-<area shape="rect" title=" " alt="" coords="5,81,148,109"/>
-<area shape="rect" title=" " alt="" coords="40,5,113,33"/>
-<area shape="poly" title=" " alt="" coords="78,47,79,81,74,80,75,51"/>
+<area shape="rect" title=" " alt="" coords="54,123,196,151"/>
+<area shape="rect" title=" " alt="" coords="5,14,79,42"/>
+<area shape="poly" title=" " alt="" coords="63,52,117,121,112,123,60,56"/>
+<area shape="rect" href="structFLootLockerPublisherAccountScope.html" title="The optional pair that names the login a publisher&#45;account request is made through." alt="" coords="103,5,314,50"/>
+<area shape="poly" title=" " alt="" coords="185,62,137,125,133,121,180,63"/>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
@@ -277,6 +281,8 @@ Data Fields</h2></td></tr>
 <tr class="memitem:a047747a83d7fa148689bfd6dd39e60ea" id="r_a047747a83d7fa148689bfd6dd39e60ea"><td class="memItemLeft" align="right" valign="top">FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a047747a83d7fa148689bfd6dd39e60ea">LootLockerGameKey</a> = &quot;&quot;</td></tr>
 <tr class="memdesc:a047747a83d7fa148689bfd6dd39e60ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">API Key used to talk to LootLocker. The API key can be found in <span class="tt">Settings &gt; API Keys</span> in the Web Console: <a href="https://console.lootlocker.com/settings/api-keys">https://console.lootlocker.com/settings/api-keys</a>.  <br /></td></tr>
 <tr class="memitem:ac918cdc049beaacfa57e89ab00018f7c" id="r_ac918cdc049beaacfa57e89ab00018f7c"><td class="memItemLeft" align="right" valign="top">FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac918cdc049beaacfa57e89ab00018f7c">GameVersion</a> = &quot;&quot;</td></tr>
+<tr class="memitem:aefe13ec35f82f1f2cfe0d4391deda102" id="r_aefe13ec35f82f1f2cfe0d4391deda102"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structFLootLockerPublisherAccountScope.html">FLootLockerPublisherAccountScope</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aefe13ec35f82f1f2cfe0d4391deda102">PublisherAccountScope</a> = <a class="el" href="structFLootLockerPublisherAccountScope.html">FLootLockerPublisherAccountScope</a>()</td></tr>
+<tr class="memdesc:aefe13ec35f82f1f2cfe0d4391deda102"><td class="mdescLeft">&#160;</td><td class="mdescRight">The login publisher-account requests are made through.  <br /></td></tr>
 <tr class="memitem:aaa206b19f318a915a44c881e82f25b09" id="r_aaa206b19f318a915a44c881e82f25b09"><td class="memItemLeft" align="right" valign="top">FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaa206b19f318a915a44c881e82f25b09">InvalidGameVersionWarning</a> = &quot;Game version needs to follow a numeric Semantic Versioning pattern: X.Y.Z.B with the sections denoting MAJOR.MINOR.PATCH.BUILD and the last two being optional. Read more at https://docs.lootlocker.com/the-basics/core-concepts/glossary#game-version&quot;</td></tr>
 <tr class="memitem:abe66700bd29ed963ebcae6d96006cf92" id="r_abe66700bd29ed963ebcae6d96006cf92"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abe66700bd29ed963ebcae6d96006cf92">AllowTokenRefresh</a> = true</td></tr>
 <tr class="memitem:ae7999a895b54756160e9d334f96d08e6" id="r_ae7999a895b54756160e9d334f96d08e6"><td class="memItemLeft" align="right" valign="top">FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae7999a895b54756160e9d334f96d08e6">DomainKey</a> = &quot;&quot;</td></tr>
@@ -1055,6 +1061,23 @@ Static Public Attributes</h2></td></tr>
 
 <p>Filename of the pre-config file that the SDK looks for in the plugin's Config directory. </p>
 <p>Default: "LootLockerPreConfig.bytes" </p>
+
+</div>
+</div>
+<a id="aefe13ec35f82f1f2cfe0d4391deda102" name="aefe13ec35f82f1f2cfe0d4391deda102"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aefe13ec35f82f1f2cfe0d4391deda102">&#9670;&#160;</a></span>PublisherAccountScope</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structFLootLockerPublisherAccountScope.html">FLootLockerPublisherAccountScope</a> ULootLockerConfig::PublisherAccountScope = <a class="el" href="structFLootLockerPublisherAccountScope.html">FLootLockerPublisherAccountScope</a>()</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The login publisher-account requests are made through. </p>
+<p>Leave as the publisher login to name no login: any login may complete a lease and the redirect stays on /connect. </p>
 
 </div>
 </div>

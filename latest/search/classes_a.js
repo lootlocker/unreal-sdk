@@ -39,13 +39,14 @@ var searchData=
   ['ulootlockerplaytestsrequesthandler_36',['ULootLockerPlaytestsRequestHandler',['../classULootLockerPlaytestsRequestHandler.html',1,'']]],
   ['ulootlockerpresencemanager_37',['ULootLockerPresenceManager',['../classULootLockerPresenceManager.html',1,'']]],
   ['ulootlockerprogressionsrequesthandler_38',['ULootLockerProgressionsRequestHandler',['../classULootLockerProgressionsRequestHandler.html',1,'']]],
-  ['ulootlockerpurchasesrequesthandler_39',['ULootLockerPurchasesRequestHandler',['../classULootLockerPurchasesRequestHandler.html',1,'']]],
-  ['ulootlockerremotesessionrequesthandler_40',['ULootLockerRemoteSessionRequestHandler',['../classULootLockerRemoteSessionRequestHandler.html',1,'']]],
-  ['ulootlockersdkmanager_41',['ULootLockerSDKManager',['../classULootLockerSDKManager.html',1,'']]],
-  ['ulootlockerstatedata_42',['ULootLockerStateData',['../classULootLockerStateData.html',1,'']]],
-  ['ulootlockerstatemetadatasavegame_43',['ULootLockerStateMetaDataSaveGame',['../classULootLockerStateMetaDataSaveGame.html',1,'']]],
-  ['ulootlockerstaticnotificationstringblueprintcallables_44',['ULootLockerStaticNotificationStringBlueprintCallables',['../classULootLockerStaticNotificationStringBlueprintCallables.html',1,'']]],
-  ['ulootlockersurveysrequesthandler_45',['ULootLockerSurveysRequestHandler',['../classULootLockerSurveysRequestHandler.html',1,'']]],
-  ['ulootlockertriggersrequesthandler_46',['ULootLockerTriggersRequestHandler',['../classULootLockerTriggersRequestHandler.html',1,'']]],
-  ['ulootlockerusergeneratedcontentrequesthandler_47',['ULootLockerUserGeneratedContentRequestHandler',['../classULootLockerUserGeneratedContentRequestHandler.html',1,'']]]
+  ['ulootlockerpublisheraccountrequesthandler_39',['ULootLockerPublisherAccountRequestHandler',['../classULootLockerPublisherAccountRequestHandler.html',1,'']]],
+  ['ulootlockerpurchasesrequesthandler_40',['ULootLockerPurchasesRequestHandler',['../classULootLockerPurchasesRequestHandler.html',1,'']]],
+  ['ulootlockerremotesessionrequesthandler_41',['ULootLockerRemoteSessionRequestHandler',['../classULootLockerRemoteSessionRequestHandler.html',1,'']]],
+  ['ulootlockersdkmanager_42',['ULootLockerSDKManager',['../classULootLockerSDKManager.html',1,'']]],
+  ['ulootlockerstatedata_43',['ULootLockerStateData',['../classULootLockerStateData.html',1,'']]],
+  ['ulootlockerstatemetadatasavegame_44',['ULootLockerStateMetaDataSaveGame',['../classULootLockerStateMetaDataSaveGame.html',1,'']]],
+  ['ulootlockerstaticnotificationstringblueprintcallables_45',['ULootLockerStaticNotificationStringBlueprintCallables',['../classULootLockerStaticNotificationStringBlueprintCallables.html',1,'']]],
+  ['ulootlockersurveysrequesthandler_46',['ULootLockerSurveysRequestHandler',['../classULootLockerSurveysRequestHandler.html',1,'']]],
+  ['ulootlockertriggersrequesthandler_47',['ULootLockerTriggersRequestHandler',['../classULootLockerTriggersRequestHandler.html',1,'']]],
+  ['ulootlockerusergeneratedcontentrequesthandler_48',['ULootLockerUserGeneratedContentRequestHandler',['../classULootLockerUserGeneratedContentRequestHandler.html',1,'']]]
 ];

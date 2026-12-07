@@ -29,7 +29,8 @@ var group__Notifications =
       [ "ELootLockerNotificationContentRewardKind::currency", "group__Notifications.html#ggab713f8b30131b4b601d114bee196e02aa1af0389838508d7016a9841eb6273962", null ],
       [ "ELootLockerNotificationContentRewardKind::asset", "group__Notifications.html#ggab713f8b30131b4b601d114bee196e02aac04e34d445e31a2159c1bfeb882ba212", null ],
       [ "ELootLockerNotificationContentRewardKind::progression_reset", "group__Notifications.html#ggab713f8b30131b4b601d114bee196e02aa09efb74d9914e0f320c221f00080b4f2", null ],
-      [ "ELootLockerNotificationContentRewardKind::progression_points", "group__Notifications.html#ggab713f8b30131b4b601d114bee196e02aa411b9f1aeb1018a2966c3491601312eb", null ]
+      [ "ELootLockerNotificationContentRewardKind::progression_points", "group__Notifications.html#ggab713f8b30131b4b601d114bee196e02aa411b9f1aeb1018a2966c3491601312eb", null ],
+      [ "ELootLockerNotificationContentRewardKind::item_template", "group__Notifications.html#ggab713f8b30131b4b601d114bee196e02aa919e14fd14d7143e0bac1742bde98b3b", null ]
     ] ],
     [ "ELootLockerNotificationPriority", "group__Notifications.html#gae525a3b5a85f7b2814f2a1582144eaae", [
       [ "ELootLockerNotificationPriority::low", "group__Notifications.html#ggae525a3b5a85f7b2814f2a1582144eaaea53cced8d281a1a0ace3cb6594daaa4f7", null ],

@@ -6,7 +6,9 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.15.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>LootLocker Unreal SDK: LootLockerSDK/Source/LootLockerSDK/Public/GameAPI/LootLockerSurveysRequestHandler.h Source File</title>
+<title>LootLocker Unreal SDK: LootLockerSurveysRequestHandler.h</title>
+<link rel="canonical" href="https://ref.lootlocker.com/unreal/latest/LootLockerSurveysRequestHandler_8h_source.html"/>
+<meta name="description" content="LootLockerSurveysRequestHandler.h — LootLocker Unreal SDK API reference documentation."/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript">var page_layout=1;</script>
 <script type="text/javascript" src="jquery.js"></script>
@@ -59,7 +61,7 @@
       </a>
       <span id="ll-topnav-divider" aria-hidden="true"></span>
       <a href="index.html" id="ll-topnav-product">Unreal SDK</a>
-      <span id="ll-topnav-version">v11.1.0</span>
+      <span id="ll-topnav-version">v11.2.0</span>
       <a href="https://github.com/lootlocker/unreal-sdk" target="_blank"
          rel="noopener noreferrer" id="ll-topnav-github" aria-label="GitHub repository">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
@@ -137,7 +139,7 @@ function llToggleDark() {
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="lootlocker-logo.png"/></td>
   <td id="projectalign">
-   <div id="projectname">LootLocker Unreal SDK<span id="projectnumber">&#160;11.1.0</span>
+   <div id="projectname">LootLocker Unreal SDK<span id="projectnumber">&#160;11.2.0</span>
    </div>
    <div id="projectbrief">Game backend SDK for Unreal Engine</div>
   </td>
@@ -209,7 +211,7 @@ $(function() {
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">LootLockerSurveysRequestHandler.h</div></div>
+  <div class="headertitle"><h1 class="title">LootLockerSurveysRequestHandler.h</h1></div>
 </div><!--header-->
 <div class="contents">
 <a href="LootLockerSurveysRequestHandler_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// Copyright (c) 2021 LootLocker</span></div>
@@ -295,13 +297,13 @@ $(function() {
 <div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = <span class="stringliteral">&quot;LootLocker&quot;</span>)</div>
 <div class="line"><a id="l00161" name="l00161"></a><span class="lineno"><a class="line" href="structFLootLockerSurveyAnswer.html#a867a34e76c293e544e05706efd24addf">  161</a></span>    <a class="code hl_enumeration" href="group__Metadata.html#ga7ae3db614872bb456a6b01bee377ec3e">ELootLockerMetadataTypes</a> <a class="code hl_variable" href="structFLootLockerSurveyAnswer.html#a867a34e76c293e544e05706efd24addf">Type</a> = <a class="code hl_enumeration" href="group__Metadata.html#ga7ae3db614872bb456a6b01bee377ec3e">ELootLockerMetadataTypes</a>::<a class="code hl_enumvalue" href="group__Metadata.html#gga7ae3db614872bb456a6b01bee377ec3ea27118326006d3829667a400ad23d5d98">String</a>;</div>
 <div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span></div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno"><a class="line" href="structFLootLockerSurveyAnswer.html#a9ea5db75ec196eca08b1a816fdb27ac1">  164</a></span>    static LOOTLOCKERSDK_API <a class="code hl_struct" href="structFLootLockerSurveyAnswer.html">FLootLockerSurveyAnswer</a> <a class="code hl_function" href="structFLootLockerSurveyAnswer.html#a9ea5db75ec196eca08b1a816fdb27ac1">FromText</a>(const FString&amp; MetadataKey, const FString&amp; <a class="code hl_variable" href="structFLootLockerSurveyAnswer.html#a46d296ae5f3369927ddb4aafb0748b86">Value</a>);</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno"><a class="line" href="structFLootLockerSurveyAnswer.html#a9ea5db75ec196eca08b1a816fdb27ac1">  164</a></span>    static <a class="code hl_struct" href="structFLootLockerSurveyAnswer.html">FLootLockerSurveyAnswer</a> <a class="code hl_function" href="structFLootLockerSurveyAnswer.html#a9ea5db75ec196eca08b1a816fdb27ac1">FromText</a>(const FString&amp; MetadataKey, const FString&amp; <a class="code hl_variable" href="structFLootLockerSurveyAnswer.html#a46d296ae5f3369927ddb4aafb0748b86">Value</a>);</div>
 <div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span></div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno"><a class="line" href="structFLootLockerSurveyAnswer.html#a58268e26b943d80209d50d70bf7a1b6b">  167</a></span>    static LOOTLOCKERSDK_API <a class="code hl_struct" href="structFLootLockerSurveyAnswer.html">FLootLockerSurveyAnswer</a> <a class="code hl_function" href="structFLootLockerSurveyAnswer.html#a58268e26b943d80209d50d70bf7a1b6b">FromNumber</a>(const FString&amp; MetadataKey, <span class="keywordtype">double</span> <a class="code hl_variable" href="structFLootLockerSurveyAnswer.html#a46d296ae5f3369927ddb4aafb0748b86">Value</a>);</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno"><a class="line" href="structFLootLockerSurveyAnswer.html#a58268e26b943d80209d50d70bf7a1b6b">  167</a></span>    static <a class="code hl_struct" href="structFLootLockerSurveyAnswer.html">FLootLockerSurveyAnswer</a> <a class="code hl_function" href="structFLootLockerSurveyAnswer.html#a58268e26b943d80209d50d70bf7a1b6b">FromNumber</a>(const FString&amp; MetadataKey, <span class="keywordtype">double</span> <a class="code hl_variable" href="structFLootLockerSurveyAnswer.html#a46d296ae5f3369927ddb4aafb0748b86">Value</a>);</div>
 <div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span></div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno"><a class="line" href="structFLootLockerSurveyAnswer.html#a25af30108755fd8de3517d0be5e77a98">  170</a></span>    static LOOTLOCKERSDK_API <a class="code hl_struct" href="structFLootLockerSurveyAnswer.html">FLootLockerSurveyAnswer</a> <a class="code hl_function" href="structFLootLockerSurveyAnswer.html#a25af30108755fd8de3517d0be5e77a98">FromBool</a>(const FString&amp; MetadataKey, <span class="keywordtype">bool</span> <a class="code hl_variable" href="structFLootLockerSurveyAnswer.html#a46d296ae5f3369927ddb4aafb0748b86">Value</a>);</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno"><a class="line" href="structFLootLockerSurveyAnswer.html#a25af30108755fd8de3517d0be5e77a98">  170</a></span>    static <a class="code hl_struct" href="structFLootLockerSurveyAnswer.html">FLootLockerSurveyAnswer</a> <a class="code hl_function" href="structFLootLockerSurveyAnswer.html#a25af30108755fd8de3517d0be5e77a98">FromBool</a>(const FString&amp; MetadataKey, <span class="keywordtype">bool</span> <a class="code hl_variable" href="structFLootLockerSurveyAnswer.html#a46d296ae5f3369927ddb4aafb0748b86">Value</a>);</div>
 <div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span></div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno"><a class="line" href="structFLootLockerSurveyAnswer.html#af526cfc64be603ef1d326109c4e80461">  173</a></span>    static LOOTLOCKERSDK_API <a class="code hl_struct" href="structFLootLockerSurveyAnswer.html">FLootLockerSurveyAnswer</a> <a class="code hl_function" href="structFLootLockerSurveyAnswer.html#af526cfc64be603ef1d326109c4e80461">FromMultiSelect</a>(const FString&amp; MetadataKey, const TArray&lt;FString&gt;&amp; SelectedValues);</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno"><a class="line" href="structFLootLockerSurveyAnswer.html#af526cfc64be603ef1d326109c4e80461">  173</a></span>    static <a class="code hl_struct" href="structFLootLockerSurveyAnswer.html">FLootLockerSurveyAnswer</a> <a class="code hl_function" href="structFLootLockerSurveyAnswer.html#af526cfc64be603ef1d326109c4e80461">FromMultiSelect</a>(const FString&amp; MetadataKey, const TArray&lt;FString&gt;&amp; SelectedValues);</div>
 <div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>};</div>
 </div>
 <div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span></div>

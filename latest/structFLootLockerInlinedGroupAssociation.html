@@ -7,6 +7,8 @@
 <meta name="generator" content="Doxygen 1.15.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>LootLocker Unreal SDK: FLootLockerInlinedGroupAssociation Struct Reference</title>
+<link rel="canonical" href="https://ref.lootlocker.com/unreal/latest/structFLootLockerInlinedGroupAssociation.html"/>
+<meta name="description" content="A group association with the entity detail inlined directly."/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript">var page_layout=1;</script>
 <script type="text/javascript" src="jquery.js"></script>
@@ -59,7 +61,7 @@
       </a>
       <span id="ll-topnav-divider" aria-hidden="true"></span>
       <a href="index.html" id="ll-topnav-product">Unreal SDK</a>
-      <span id="ll-topnav-version">v11.1.0</span>
+      <span id="ll-topnav-version">v11.2.0</span>
       <a href="https://github.com/lootlocker/unreal-sdk" target="_blank"
          rel="noopener noreferrer" id="ll-topnav-github" aria-label="GitHub repository">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
@@ -137,7 +139,7 @@ function llToggleDark() {
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="lootlocker-logo.png"/></td>
   <td id="projectalign">
-   <div id="projectname">LootLocker Unreal SDK<span id="projectnumber">&#160;11.1.0</span>
+   <div id="projectname">LootLocker Unreal SDK<span id="projectnumber">&#160;11.2.0</span>
    </div>
    <div id="projectbrief">Game backend SDK for Unreal Engine</div>
   </td>
@@ -209,7 +211,7 @@ $(function() {
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">FLootLockerInlinedGroupAssociation Struct Reference</div></div>
+  <div class="headertitle"><h1 class="title">FLootLockerInlinedGroupAssociation Struct Reference</h1></div>
 </div><!--header-->
 <div class="contents">
 
@@ -222,15 +224,17 @@ Collaboration diagram for FLootLockerInlinedGroupAssociation:</div>
 <div class="dyncontent">
 <div class="center"><img src="structFLootLockerInlinedGroupAssociation__coll__graph.png" border="0" usemap="#aFLootLockerInlinedGroupAssociation_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="aFLootLockerInlinedGroupAssociation_coll__map" id="aFLootLockerInlinedGroupAssociation_coll__map">
-<area shape="rect" title="A group association with the entity detail inlined directly." alt="" coords="434,94,691,122"/>
-<area shape="rect" href="structFLootLockerAssetDetails.html" title="Holds detail information about an asset catalog entity, including its name, ULID, legacy numeric id,..." alt="" coords="21,9,202,37"/>
-<area shape="poly" title=" " alt="" coords="217,26,312,35,410,52,474,71,530,94,525,94,472,76,409,58,311,41,218,31"/>
-<area shape="rect" href="structFLootLockerCurrencyDetails.html" title="Holds details about a currency catalog entity, including the currency name, short code,..." alt="" coords="10,62,213,90"/>
-<area shape="poly" title=" " alt="" coords="228,82,435,97,431,101,229,87"/>
-<area shape="rect" href="structFLootLockerProgressionPointDetails.html" title="Holds details about a progression&#45;points catalog entity, including the target progression key,..." alt="" coords="7,114,216,159"/>
-<area shape="poly" title=" " alt="" coords="231,137,319,136,409,131,490,122,485,123,410,136,319,141,231,142"/>
-<area shape="rect" href="structFLootLockerProgressionResetDetails.html" title="Holds details about a progression&#45;reset catalog entity, identifying the progression to be reset by ke..." alt="" coords="5,183,218,228"/>
-<area shape="poly" title=" " alt="" coords="233,195,320,185,409,167,475,144,530,123,535,122,477,149,410,172,321,190,234,201"/>
+<area shape="rect" title="A group association with the entity detail inlined directly." alt="" coords="457,125,714,152"/>
+<area shape="rect" href="structFLootLockerAssetDetails.html" title="Holds detail information about an asset catalog entity, including its name, ULID, legacy numeric id,..." alt="" coords="32,11,214,39"/>
+<area shape="poly" title=" " alt="" coords="229,25,329,35,382,44,433,57,471,71,507,88,565,124,560,124,504,93,469,76,432,62,381,49,329,40,230,30"/>
+<area shape="rect" href="structFLootLockerCurrencyDetails.html" title="Holds details about a currency catalog entity, including the currency name, short code,..." alt="" coords="21,65,225,92"/>
+<area shape="poly" title=" " alt="" coords="240,86,433,108,515,124,510,124,432,113,241,91"/>
+<area shape="rect" href="structFLootLockerProgressionPointDetails.html" title="Holds details about a progression&#45;points catalog entity, including the target progression key,..." alt="" coords="19,116,227,161"/>
+<area shape="poly" title=" " alt="" coords="242,136,458,137,454,140,243,141"/>
+<area shape="rect" href="structFLootLockerProgressionResetDetails.html" title="Holds details about a progression&#45;reset catalog entity, identifying the progression to be reset by ke..." alt="" coords="17,186,229,230"/>
+<area shape="poly" title=" " alt="" coords="244,192,432,166,520,152,515,154,433,172,245,197"/>
+<area shape="rect" href="structFLootLockerItemTemplateDetails.html" title="Holds details about an item template catalog entity, including its name, item type,..." alt="" coords="5,254,241,282"/>
+<area shape="poly" title=" " alt="" coords="256,256,344,243,432,220,469,205,505,186,561,154,566,152,508,191,471,209,434,225,345,248,257,261"/>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
@@ -250,6 +254,8 @@ Data Fields</h2></td></tr>
 <tr class="memdesc:a5e27c489f363b4f7996dd6683a64f663"><td class="mdescLeft">&#160;</td><td class="mdescRight">Progression point details inlined, populated when kind is progression_points.  <br /></td></tr>
 <tr class="memitem:a1f9dc509da7d6b1589919dc0e43cc969" id="r_a1f9dc509da7d6b1589919dc0e43cc969"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structFLootLockerProgressionResetDetails.html">FLootLockerProgressionResetDetails</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1f9dc509da7d6b1589919dc0e43cc969">Progression_reset_detail</a></td></tr>
 <tr class="memdesc:a1f9dc509da7d6b1589919dc0e43cc969"><td class="mdescLeft">&#160;</td><td class="mdescRight">Progression reset details inlined, populated when kind is progression_reset.  <br /></td></tr>
+<tr class="memitem:a25cfb29e90c087913f04f0d1027d984c" id="r_a25cfb29e90c087913f04f0d1027d984c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structFLootLockerItemTemplateDetails.html">FLootLockerItemTemplateDetails</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a25cfb29e90c087913f04f0d1027d984c">Item_template_detail</a></td></tr>
+<tr class="memdesc:a25cfb29e90c087913f04f0d1027d984c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Item template details inlined, populated when kind is item_template.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A group association with the entity detail inlined directly. </p>
@@ -315,6 +321,22 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 
 <p>The unique id of the entity. </p>
+
+</div>
+</div>
+<a id="a25cfb29e90c087913f04f0d1027d984c" name="a25cfb29e90c087913f04f0d1027d984c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25cfb29e90c087913f04f0d1027d984c">&#9670;&#160;</a></span>Item_template_detail</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structFLootLockerItemTemplateDetails.html">FLootLockerItemTemplateDetails</a> FLootLockerInlinedGroupAssociation::Item_template_detail</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Item template details inlined, populated when kind is item_template. </p>
 
 </div>
 </div>

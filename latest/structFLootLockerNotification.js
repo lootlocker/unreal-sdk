@@ -1,7 +1,7 @@
 var structFLootLockerNotification =
 [
     [ "Content", "structFLootLockerNotification.html#a4ccc77e2bdbe8e728261bafa08712653", null ],
-    [ "Created_at", "structFLootLockerNotification.html#ab1a574f47f385e78a7b1f047f3557b68", null ],
+    [ "Created_at", "structFLootLockerNotification.html#addd0d0b002ad5517e987d600bc700e12", null ],
     [ "Custom", "structFLootLockerNotification.html#a8dd18b6f97acc3427114ef3e7f14423e", null ],
     [ "Expiration_date", "structFLootLockerNotification.html#a64b44f8f76fc367cbbc77fc6ab0854fc", null ],
     [ "Id", "structFLootLockerNotification.html#ac86674088c0ed3ced629e7f51335977f", null ],

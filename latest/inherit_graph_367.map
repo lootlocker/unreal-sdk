@@ -1,0 +1,93 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,1421,79,1449"/>
+<area shape="rect" id="Node000001" href="$classULLEquipmentRequestHandler.html" title=" " alt="" coords="137,5,356,33"/>
+<area shape="poly" id="edge203_Node000000_Node000001" title=" " alt="" coords="40,1406,40,1128,47,695,57,473,72,277,82,194,94,127,108,76,125,44,142,31,140,36,129,47,113,78,99,128,88,195,78,277,62,473,53,695,45,1128,46,1406"/>
+<area shape="rect" id="Node000002" href="$classULLPlayerFilesRequestHandler.html" title=" " alt="" coords="137,57,357,85"/>
+<area shape="poly" id="edge204_Node000000_Node000002" title=" " alt="" coords="40,1406,41,1137,49,721,59,508,74,319,95,175,109,126,125,96,142,83,140,88,129,99,114,128,100,176,79,320,64,508,54,721,46,1138,46,1406"/>
+<area shape="rect" id="Node000003" href="$classULLReferralRequestHandler.html" title=" " alt="" coords="146,109,348,137"/>
+<area shape="poly" id="edge205_Node000000_Node000003" title=" " alt="" coords="40,1406,41,1146,50,746,60,541,75,360,96,223,109,176,125,147,147,131,144,136,129,150,114,178,101,224,80,361,65,542,55,746,47,1146,46,1406"/>
+<area shape="rect" id="Node000004" href="$classULootLockerAssetInstancesRequestHandler.html" title=" " alt="" coords="147,161,346,206"/>
+<area shape="poly" id="edge206_Node000000_Node000004" title=" " alt="" coords="41,1405,43,1158,54,781,64,589,79,418,98,288,111,244,125,216,148,199,145,203,129,219,116,246,104,290,84,419,69,589,59,781,48,1159,46,1406"/>
+<area shape="rect" id="Node000005" href="$classULootLockerAssetsRequestHandler.html" title=" " alt="" coords="148,230,346,275"/>
+<area shape="poly" id="edge207_Node000000_Node000005" title=" " alt="" coords="41,1406,44,1171,56,816,66,635,81,475,100,353,111,312,125,286,149,267,146,272,129,289,116,314,105,354,86,476,72,635,61,816,49,1171,46,1406"/>
+<area shape="rect" id="Node000006" href="$classULootLockerAuthenticationRequestHandler.html" title=" " alt="" coords="149,300,345,344"/>
+<area shape="poly" id="edge208_Node000000_Node000006" title=" " alt="" coords="41,1406,45,1184,58,851,68,682,83,532,101,418,112,379,125,355,149,336,147,341,129,358,117,381,106,419,88,533,74,682,63,851,51,1184,46,1406"/>
+<area shape="rect" id="Node000007" href="$classULootLockerBalanceRequestHandler.html" title=" " alt="" coords="144,369,350,414"/>
+<area shape="poly" id="edge209_Node000000_Node000007" title=" " alt="" coords="41,1406,46,1197,60,886,71,728,85,589,102,483,113,447,125,424,145,409,142,413,129,427,118,449,108,484,90,590,76,729,65,886,52,1197,46,1406"/>
+<area shape="rect" id="Node000008" href="$classULootLockerBanRequestHandler.html" title=" " alt="" coords="132,437,362,465"/>
+<area shape="poly" id="edge210_Node000000_Node000008" title=" " alt="" coords="41,1406,46,1206,60,910,71,761,85,630,103,530,113,496,125,475,141,463,138,468,129,478,118,498,108,531,90,631,76,762,65,911,52,1206,47,1406"/>
+<area shape="rect" id="Node000009" href="$classULootLockerBroadcastRequestHandler.html" title=" " alt="" coords="137,489,356,534"/>
+<area shape="poly" id="edge211_Node000000_Node000009" title=" " alt="" coords="41,1406,48,1219,63,946,74,809,88,688,105,596,114,564,125,544,140,532,138,536,129,547,119,566,110,597,93,689,80,809,69,946,54,1219,47,1406"/>
+<area shape="rect" id="Node000010" href="$classULootLockerCatalogRequestHandler.html" title=" " alt="" coords="145,558,349,603"/>
+<area shape="poly" id="edge212_Node000000_Node000010" title=" " alt="" coords="42,1406,50,1232,65,981,77,856,90,745,106,661,115,632,125,614,145,598,143,603,129,617,120,634,111,662,95,746,82,856,71,982,55,1232,47,1406"/>
+<area shape="rect" id="Node000011" href="$classULootLockerCharacterRequestHandler.html" title=" " alt="" coords="138,628,356,672"/>
+<area shape="poly" id="edge213_Node000000_Node000011" title=" " alt="" coords="42,1406,51,1245,68,1017,92,802,107,726,116,699,125,683,140,670,138,675,129,686,120,701,112,727,97,803,73,1017,56,1246,47,1406"/>
+<area shape="rect" id="Node000012" href="$classULootLockerConfig.html" title=" " alt="" coords="176,696,318,724"/>
+<area shape="poly" id="edge214_Node000000_Node000012" title=" " alt="" coords="42,1406,51,1255,68,1042,93,843,108,773,116,749,125,733,148,717,177,708,174,713,150,721,129,737,121,751,113,774,98,844,74,1042,57,1255,48,1406"/>
+<area shape="rect" id="Node000013" href="$classULootLockerConnectedAccountsRequestHandler.html" title=" " alt="" coords="132,748,362,792"/>
+<area shape="poly" id="edge215_Node000000_Node000013" title=" " alt="" coords="40,1406,42,1278,53,1098,63,1005,78,921,98,851,110,824,125,803,141,790,139,795,129,806,115,826,103,853,83,922,68,1006,58,1098,48,1278,46,1406"/>
+<area shape="rect" id="Node000014" href="$classULootLockerCurrencyRequestHandler.html" title=" " alt="" coords="141,817,353,862"/>
+<area shape="poly" id="edge216_Node000000_Node000014" title=" " alt="" coords="41,1406,45,1291,57,1131,67,1050,82,976,100,915,112,891,125,872,141,859,139,864,129,876,116,893,105,917,87,977,73,1051,62,1132,50,1291,46,1406"/>
+<area shape="rect" id="Node000015" href="$classULootLockerDropTablesRequestHandler.html" title=" " alt="" coords="134,886,360,931"/>
+<area shape="poly" id="edge217_Node000000_Node000015" title=" " alt="" coords="42,1406,47,1303,61,1165,72,1095,86,1031,103,978,125,941,141,929,139,934,129,945,108,980,91,1032,77,1096,66,1166,53,1304,47,1406"/>
+<area shape="rect" id="Node000016" href="$classULootLockerEntitlementRequestHandler.html" title=" " alt="" coords="132,956,362,1000"/>
+<area shape="poly" id="edge218_Node000000_Node000016" title=" " alt="" coords="43,1406,50,1316,66,1198,90,1086,106,1041,125,1011,141,998,139,1003,129,1014,111,1044,95,1087,71,1199,56,1317,48,1406"/>
+<area shape="rect" id="Node000017" href="$classULootLockerErrorReportRequestHandler.html" title=" " alt="" coords="133,1025,361,1070"/>
+<area shape="poly" id="edge219_Node000000_Node000017" title=" " alt="" coords="44,1406,54,1329,70,1232,94,1141,108,1105,125,1080,142,1068,140,1072,129,1084,113,1107,99,1142,76,1234,59,1330,49,1406"/>
+<area shape="rect" id="Node000018" href="$classULootLockerFeedbackRequestHandler.html" title=" " alt="" coords="139,1094,355,1139"/>
+<area shape="poly" id="edge220_Node000000_Node000018" title=" " alt="" coords="41,1406,44,1352,56,1283,67,1247,82,1212,101,1179,125,1149,143,1137,141,1142,129,1153,105,1182,86,1214,72,1249,62,1284,50,1352,46,1406"/>
+<area shape="rect" id="Node000019" href="$classULootLockerFollowersRequestHandler.html" title=" " alt="" coords="139,1164,355,1208"/>
+<area shape="poly" id="edge221_Node000000_Node000019" title=" " alt="" coords="44,1406,52,1364,66,1314,90,1263,106,1239,125,1219,144,1206,142,1211,128,1222,110,1243,94,1265,71,1315,57,1365,49,1406"/>
+<area shape="rect" id="Node000020" href="$classULootLockerFriendsRequestHandler.html" title=" " alt="" coords="146,1233,348,1278"/>
+<area shape="poly" id="edge222_Node000000_Node000020" title=" " alt="" coords="50,1406,77,1346,98,1315,125,1288,147,1275,145,1280,128,1292,103,1318,82,1348,55,1407"/>
+<area shape="rect" id="Node000021" href="$classULootLockerHeroRequestHandler.html" title=" " alt="" coords="129,1301,365,1329"/>
+<area shape="poly" id="edge223_Node000000_Node000021" title=" " alt="" coords="57,1407,86,1371,105,1353,125,1338,152,1327,149,1332,128,1343,108,1357,90,1374,62,1409"/>
+<area shape="rect" id="Node000022" href="$classULootLockerIdentityRequestHandler.html" title=" " alt="" coords="145,1353,349,1398"/>
+<area shape="poly" id="edge224_Node000000_Node000022" title=" " alt="" coords="91,1418,126,1407,168,1396,165,1400,127,1412,95,1422"/>
+<area shape="rect" id="Node000023" href="$classULootLockerItemRequestHandler.html" title=" " alt="" coords="129,1421,364,1449"/>
+<area shape="poly" id="edge225_Node000000_Node000023" title=" " alt="" coords="93,1433,131,1433,127,1437,96,1437"/>
+<area shape="rect" id="Node000024" href="$classULootLockerLeaderboardArchiveRequestHandler.html" title=" " alt="" coords="131,1473,362,1518"/>
+<area shape="poly" id="edge226_Node000000_Node000024" title=" " alt="" coords="92,1448,127,1458,168,1471,164,1474,126,1463,95,1453"/>
+<area shape="rect" id="Node000025" href="$classULootLockerLeaderboardRequestHandler.html" title=" " alt="" coords="129,1542,364,1587"/>
+<area shape="poly" id="edge227_Node000000_Node000025" title=" " alt="" coords="60,1460,91,1496,128,1528,152,1540,147,1543,125,1532,87,1499,62,1465"/>
+<area shape="rect" id="Node000026" href="$classULootLockerMapsRequestHandler.html" title=" " alt="" coords="127,1611,367,1638"/>
+<area shape="poly" id="edge228_Node000000_Node000026" title=" " alt="" coords="49,1461,62,1495,78,1531,99,1567,128,1597,148,1609,143,1611,125,1601,95,1570,73,1534,57,1497,50,1466"/>
+<area shape="rect" id="Node000027" href="$classULootLockerMessagesRequestHandler.html" title=" " alt="" coords="137,1662,356,1707"/>
+<area shape="poly" id="edge229_Node000000_Node000027" title=" " alt="" coords="46,1462,57,1505,71,1555,94,1605,110,1628,128,1648,145,1661,140,1663,125,1652,106,1631,90,1608,66,1557,52,1507,47,1467"/>
+<area shape="rect" id="Node000028" href="$classULootLockerMetadataRequestHandler.html" title=" " alt="" coords="139,1732,355,1776"/>
+<area shape="poly" id="edge230_Node000000_Node000028" title=" " alt="" coords="43,1462,50,1518,62,1586,72,1622,86,1656,105,1689,129,1717,144,1730,139,1732,125,1721,101,1692,82,1659,67,1623,56,1587,44,1519,43,1467"/>
+<area shape="rect" id="Node000029" href="$classULootLockerMiscellaneousRequestHandler.html" title=" " alt="" coords="150,1801,344,1846"/>
+<area shape="poly" id="edge231_Node000000_Node000029" title=" " alt="" coords="46,1462,59,1540,76,1637,99,1728,113,1763,129,1787,152,1804,147,1806,125,1790,108,1765,94,1729,70,1638,54,1541,47,1467"/>
+<area shape="rect" id="Node000030" href="$classULootLockerNotificationsRequestHandler.html" title=" " alt="" coords="155,1870,338,1915"/>
+<area shape="poly" id="edge232_Node000000_Node000030" title=" " alt="" coords="45,1462,56,1554,71,1671,95,1783,111,1827,129,1856,157,1877,153,1879,125,1860,106,1829,90,1785,66,1672,50,1554,45,1467"/>
+<area shape="rect" id="Node000031" href="$classULootLockerPersistentStorageRequestHandler.html" title=" " alt="" coords="139,1940,355,1984"/>
+<area shape="poly" id="edge233_Node000000_Node000031" title=" " alt="" coords="44,1461,53,1567,66,1705,77,1775,91,1838,108,1890,129,1925,143,1938,138,1940,125,1929,103,1892,86,1840,72,1776,61,1705,47,1567,44,1467"/>
+<area shape="rect" id="Node000032" href="$classULootLockerPlatformKeyRequestHandler.html" title=" " alt="" coords="130,2009,364,2054"/>
+<area shape="poly" id="edge234_Node000000_Node000032" title=" " alt="" coords="44,1461,50,1579,62,1738,73,1819,87,1893,105,1954,116,1977,129,1995,143,2008,138,2009,125,1998,112,1980,100,1956,82,1894,67,1820,57,1739,45,1580,44,1467"/>
+<area shape="rect" id="Node000033" href="$classULootLockerPlayerRequestHandler.html" title=" " alt="" coords="149,2078,344,2123"/>
+<area shape="poly" id="edge235_Node000000_Node000033" title=" " alt="" coords="43,1462,48,1592,58,1772,68,1864,83,1948,103,2017,115,2044,129,2064,151,2082,146,2084,125,2068,110,2046,98,2019,78,1949,63,1865,53,1773,42,1593,43,1467"/>
+<area shape="rect" id="Node000034" href="$classULootLockerPlaytestsRequestHandler.html" title=" " alt="" coords="140,2148,354,2192"/>
+<area shape="poly" id="edge236_Node000000_Node000034" title=" " alt="" coords="43,1462,45,1606,54,1806,64,1909,79,2003,100,2081,114,2111,129,2133,142,2146,137,2148,125,2137,109,2113,95,2083,74,2004,58,1910,48,1806,40,1606,43,1468"/>
+<area shape="rect" id="Node000035" href="$classULootLockerPresenceManager.html" title="Manager for LootLocker presence functionality Coordinates presence connections for multiple players/s..." alt="" coords="138,2216,356,2244"/>
+<area shape="poly" id="edge237_Node000000_Node000035" title=" " alt="" coords="45,1462,55,1629,71,1863,83,1981,96,2084,111,2161,120,2187,129,2203,142,2215,137,2216,125,2206,115,2190,106,2163,91,2084,77,1981,66,1864,50,1629,45,1467"/>
+<area shape="rect" id="Node000036" href="$classULootLockerProgressionsRequestHandler.html" title=" " alt="" coords="128,2268,366,2312"/>
+<area shape="poly" id="edge238_Node000000_Node000036" title=" " alt="" coords="44,1462,55,1638,71,1889,82,2014,95,2125,111,2208,120,2237,129,2254,142,2266,137,2268,125,2257,115,2239,106,2210,90,2125,77,2015,65,1889,50,1638,44,1467"/>
+<area shape="rect" id="Node000037" href="$classULootLockerPublisherAccountRequestHandler.html" title="The publisher&#45;account surface: one account per player per publisher, exchanged per game for a player ..." alt="" coords="140,2337,354,2382"/>
+<area shape="poly" id="edge239_Node000000_Node000037" title=" " alt="" coords="44,1462,54,1651,69,1924,80,2061,93,2182,110,2273,119,2304,129,2323,142,2336,137,2338,125,2326,114,2306,105,2275,88,2183,74,2062,63,1924,48,1651,44,1467"/>
+<area shape="rect" id="Node000038" href="$classULootLockerPurchasesRequestHandler.html" title=" " alt="" coords="137,2406,357,2451"/>
+<area shape="poly" id="edge240_Node000000_Node000038" title=" " alt="" coords="44,1462,52,1664,67,1959,78,2108,91,2239,109,2338,118,2372,129,2392,142,2405,137,2406,125,2395,113,2374,103,2340,86,2239,72,2108,61,1959,47,1664,44,1467"/>
+<area shape="rect" id="Node000039" href="$classULootLockerRemoteSessionRequestHandler.html" title=" " alt="" coords="146,2476,348,2520"/>
+<area shape="poly" id="edge241_Node000000_Node000039" title=" " alt="" coords="44,1462,51,1677,65,1994,75,2154,89,2296,107,2403,118,2440,129,2462,148,2479,143,2480,125,2465,113,2442,102,2405,84,2296,70,2155,59,1994,46,1677,44,1467"/>
+<area shape="rect" id="Node000040" href="$classULootLockerSDKManager.html" title=" " alt="" coords="154,2544,340,2572"/>
+<area shape="poly" id="edge242_Node000000_Node000040" title=" " alt="" coords="44,1462,50,1690,61,2030,72,2202,86,2354,105,2469,116,2508,129,2531,141,2541,156,2550,151,2552,138,2546,125,2534,111,2510,100,2470,81,2354,66,2202,56,2030,44,1690,43,1467"/>
+<area shape="rect" id="Node000041" href="$classULootLockerStateData.html" title=" " alt="" coords="164,2596,330,2624"/>
+<area shape="poly" id="edge243_Node000000_Node000041" title=" " alt="" coords="43,1462,49,1700,60,2055,70,2236,85,2395,104,2517,116,2557,129,2581,145,2595,166,2605,161,2607,142,2599,125,2585,111,2559,99,2518,79,2396,65,2236,54,2056,44,1700,43,1467"/>
+<area shape="rect" id="Node000042" href="$classULootLockerStaticNotificationStringBlueprintCallables.html" title="Blueprint exposure of the set of static string definitions to use for matching in different Notificat..." alt="" coords="140,2648,354,2692"/>
+<area shape="poly" id="edge244_Node000000_Node000042" title=" " alt="" coords="43,1462,49,1708,60,2080,70,2269,84,2437,104,2565,116,2608,129,2634,142,2647,137,2648,125,2637,111,2609,99,2566,79,2438,65,2270,54,2080,43,1708,43,1467"/>
+<area shape="rect" id="Node000043" href="$classULootLockerSurveysRequestHandler.html" title=" " alt="" coords="144,2717,350,2762"/>
+<area shape="poly" id="edge245_Node000000_Node000043" title=" " alt="" coords="43,1462,48,1720,58,2115,68,2316,82,2494,103,2629,115,2675,129,2703,146,2719,141,2720,125,2706,110,2677,97,2631,77,2494,62,2316,52,2115,42,1720,43,1467"/>
+<area shape="rect" id="Node000044" href="$classULootLockerTriggersRequestHandler.html" title=" " alt="" coords="144,2786,350,2831"/>
+<area shape="poly" id="edge246_Node000000_Node000044" title=" " alt="" coords="43,1462,47,1732,56,2149,66,2362,81,2550,101,2694,114,2743,129,2772,146,2789,141,2789,125,2775,109,2745,96,2695,75,2551,60,2362,50,2149,41,1733,43,1467"/>
+<area shape="rect" id="Node000045" href="$classULootLockerUserGeneratedContentRequestHandler.html" title=" " alt="" coords="147,2856,346,2900"/>
+<area shape="poly" id="edge247_Node000000_Node000045" title=" " alt="" coords="43,1462,46,1745,54,2184,63,2409,79,2607,100,2759,114,2810,129,2842,150,2861,144,2860,125,2845,109,2812,95,2760,73,2608,58,2409,48,2184,40,1746,43,1467"/>
+</map>

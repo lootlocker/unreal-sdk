@@ -6,6 +6,7 @@ var structFLootLockerInlinedCatalogEntry =
     [ "AssetDetails", "structFLootLockerInlinedCatalogEntry.html#aa419b7f8733fe78e8bf4852c02c111bf", null ],
     [ "CurrencyDetails", "structFLootLockerInlinedCatalogEntry.html#a75bb138518d85c4e1cf83439f6d6000b", null ],
     [ "GroupDetails", "structFLootLockerInlinedCatalogEntry.html#a4c5430f1d5ad2bc05d94f3b4bddf0057", null ],
+    [ "ItemTemplateDetails", "structFLootLockerInlinedCatalogEntry.html#a422906315308700a44dde470500111da", null ],
     [ "OptionalAssetDetailVariants", "structFLootLockerInlinedCatalogEntry.html#a09ebf63a9875d4ec42dcbec0ac1d516a", null ],
     [ "ProgressionPointDetails", "structFLootLockerInlinedCatalogEntry.html#afaa386f3b3e50f9b3887fef6ad130f7e", null ],
     [ "ProgressionResetDetails", "structFLootLockerInlinedCatalogEntry.html#afedbf07fe43381cd382c84eeb728db04", null ]

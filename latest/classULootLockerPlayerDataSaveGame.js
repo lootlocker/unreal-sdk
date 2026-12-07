@@ -9,6 +9,7 @@ var classULootLockerPlayerDataSaveGame =
     [ "PlayerName", "classULootLockerPlayerDataSaveGame.html#ae8351cf13852105592c919f3ca3a0239", null ],
     [ "PlayerPublicUid", "classULootLockerPlayerDataSaveGame.html#a6489be3d516ebe904d83508639a01c73", null ],
     [ "PlayerUlid", "classULootLockerPlayerDataSaveGame.html#a8d645aa0d4b63614308ce820ac94ffcc", null ],
+    [ "PublisherAccountToken", "classULootLockerPlayerDataSaveGame.html#ac64c7fe1f5f5fc5103a8255d541763b8", null ],
     [ "RefreshToken", "classULootLockerPlayerDataSaveGame.html#ab371d862a405090c053832e6d1340833", null ],
     [ "Token", "classULootLockerPlayerDataSaveGame.html#aec42ca5889c14766c02c3cd4b1deee10", null ],
     [ "WhiteLabelEmail", "classULootLockerPlayerDataSaveGame.html#ade26e539669e78d27a84a87deb9e5416", null ],

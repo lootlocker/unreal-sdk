@@ -11,7 +11,8 @@ var group__Catalog =
       [ "ELootLockerCatalogEntryEntityKind::Currency", "group__Catalog.html#gga577a31dc9665d687667d28b20f1a3742a386c339d37e737a436499d423a77df0c", null ],
       [ "ELootLockerCatalogEntryEntityKind::Progression_Points", "group__Catalog.html#gga577a31dc9665d687667d28b20f1a3742a57110c4e7cd03218864bf9155573e1dd", null ],
       [ "ELootLockerCatalogEntryEntityKind::Progression_Reset", "group__Catalog.html#gga577a31dc9665d687667d28b20f1a3742a6b177f161f23a5b58f59f1784891f575", null ],
-      [ "ELootLockerCatalogEntryEntityKind::Group", "group__Catalog.html#gga577a31dc9665d687667d28b20f1a3742a03937134cedab9078be39a77ee3a48a0", null ]
+      [ "ELootLockerCatalogEntryEntityKind::Group", "group__Catalog.html#gga577a31dc9665d687667d28b20f1a3742a03937134cedab9078be39a77ee3a48a0", null ],
+      [ "ELootLockerCatalogEntryEntityKind::Item_Template", "group__Catalog.html#gga577a31dc9665d687667d28b20f1a3742a8a2e8705b321009a81a731229ecb3745", null ]
     ] ],
     [ "ULootLockerSDKManager::ListCatalogItems", "group__Catalog.html#gae567fa3185c0e8447dc5d416e626da33", null ],
     [ "ULootLockerSDKManager::ListCatalogItems", "group__Catalog.html#ga62b50081fb773a403c3fdb9352d2c9ce", null ],

@@ -6,7 +6,9 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.15.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>LootLocker Unreal SDK: LootLockerSDK/Source/LootLockerSDK/Public/GameAPI/LootLockerPersistentStorageRequestHandler.h Source File</title>
+<title>LootLocker Unreal SDK: LootLockerPersistentStorageRequestHandler.h</title>
+<link rel="canonical" href="https://ref.lootlocker.com/unreal/latest/LootLockerPersistentStorageRequestHandler_8h_source.html"/>
+<meta name="description" content="LootLockerPersistentStorageRequestHandler.h — LootLocker Unreal SDK API reference documentation."/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript">var page_layout=1;</script>
 <script type="text/javascript" src="jquery.js"></script>
@@ -59,7 +61,7 @@
       </a>
       <span id="ll-topnav-divider" aria-hidden="true"></span>
       <a href="index.html" id="ll-topnav-product">Unreal SDK</a>
-      <span id="ll-topnav-version">v11.1.0</span>
+      <span id="ll-topnav-version">v11.2.0</span>
       <a href="https://github.com/lootlocker/unreal-sdk" target="_blank"
          rel="noopener noreferrer" id="ll-topnav-github" aria-label="GitHub repository">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
@@ -137,7 +139,7 @@ function llToggleDark() {
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="lootlocker-logo.png"/></td>
   <td id="projectalign">
-   <div id="projectname">LootLocker Unreal SDK<span id="projectnumber">&#160;11.1.0</span>
+   <div id="projectname">LootLocker Unreal SDK<span id="projectnumber">&#160;11.2.0</span>
    </div>
    <div id="projectbrief">Game backend SDK for Unreal Engine</div>
   </td>
@@ -209,7 +211,7 @@ $(function() {
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">LootLockerPersistentStorageRequestHandler.h</div></div>
+  <div class="headertitle"><h1 class="title">LootLockerPersistentStorageRequestHandler.h</h1></div>
 </div><!--header-->
 <div class="contents">
 <a href="LootLockerPersistentStorageRequestHandler_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// Copyright (c) 2021 LootLocker</span></div>
@@ -289,7 +291,7 @@ $(function() {
 <div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="classULootLockerPersistentStorageRequestHandler.html#ac5231adfe2f4efb913c3737ca64539f8">   73</a></span>    <span class="keyword">static</span> FString <a class="code hl_function" href="classULootLockerPersistentStorageRequestHandler.html#ac5231adfe2f4efb913c3737ca64539f8">AddItemsToPersistentStorage</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structFLootLockerPlayerData.html">FLootLockerPlayerData</a>&amp; PlayerData, <span class="keyword">const</span> <a class="code hl_struct" href="structFLootLockerPersistentStorageItems.html">FLootLockerPersistentStorageItems</a>&amp; Items, <span class="keyword">const</span> <a class="code hl_typedef" href="group__PlayerStorage.html#gaa065f16ef595f865ff7cb3f305c77334">FPersistentStorageItemsResponseDelegate</a>&amp; OnCompletedRequest);</div>
 <div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    </div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="classULootLockerPersistentStorageRequestHandler.html#a9327eaef989be64beedca7ae8eef3a52">   75</a></span>    <span class="keyword">static</span> FString <a class="code hl_function" href="classULootLockerPersistentStorageRequestHandler.html#a9327eaef989be64beedca7ae8eef3a52">AddItemToPersistentStorage</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structFLootLockerPlayerData.html">FLootLockerPlayerData</a>&amp; PlayerData, <span class="keyword">const</span> <a class="code hl_struct" href="structFLootLockerPersistentStorageItem.html">FLootLockerPersistentStorageItem</a>&amp; Item, <span class="keyword">const</span> <a class="code hl_typedef" href="group__PlayerStorage.html#ga6da4ae37e121a8fea8b51aeb266c2630">FPersistentStorageItemResponseDelegate</a>&amp; OnCompletedRequest);</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="classULootLockerPersistentStorageRequestHandler.html#a9327eaef989be64beedca7ae8eef3a52">   75</a></span>    <span class="keyword">static</span> FString <a class="code hl_function" href="classULootLockerPersistentStorageRequestHandler.html#a9327eaef989be64beedca7ae8eef3a52">AddItemToPersistentStorage</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structFLootLockerPlayerData.html">FLootLockerPlayerData</a>&amp; PlayerData, <span class="keyword">const</span> <a class="code hl_struct" href="structFLootLockerPersistentStorageItem.html">FLootLockerPersistentStorageItem</a>&amp; <a class="code hl_enumvalue" href="group__Leaderboard.html#gga7b70dcea38b347c64a25a7bb79678811a7d74f3b92b19da5e606d737d339a9679">Item</a>, <span class="keyword">const</span> <a class="code hl_typedef" href="group__PlayerStorage.html#ga6da4ae37e121a8fea8b51aeb266c2630">FPersistentStorageItemResponseDelegate</a>&amp; OnCompletedRequest);</div>
 <div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
 <div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="classULootLockerPersistentStorageRequestHandler.html#ab0b5c517f9bdc7c911e98ecb06e2532d">   77</a></span>    <span class="keyword">static</span> FString <a class="code hl_function" href="classULootLockerPersistentStorageRequestHandler.html#ab0b5c517f9bdc7c911e98ecb06e2532d">DeleteItemFromPersistentStorage</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structFLootLockerPlayerData.html">FLootLockerPlayerData</a>&amp; PlayerData, <span class="keyword">const</span> FString&amp; Key, <span class="keyword">const</span> <a class="code hl_typedef" href="group__PlayerStorage.html#gaa065f16ef595f865ff7cb3f305c77334">FPersistentStorageItemsResponseDelegate</a>&amp; OnCompletedRequest);</div>
 <div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
@@ -305,6 +307,7 @@ $(function() {
 <div class="ttc" id="aclassULootLockerPersistentStorageRequestHandler_html_ac5231adfe2f4efb913c3737ca64539f8"><div class="ttname"><a href="classULootLockerPersistentStorageRequestHandler.html#ac5231adfe2f4efb913c3737ca64539f8">ULootLockerPersistentStorageRequestHandler::AddItemsToPersistentStorage</a></div><div class="ttdeci">static FString AddItemsToPersistentStorage(const FLootLockerPlayerData &amp;PlayerData, const FLootLockerPersistentStorageItems &amp;Items, const FPersistentStorageItemsResponseDelegate &amp;OnCompletedRequest)</div></div>
 <div class="ttc" id="aclassULootLockerPersistentStorageRequestHandler_html_ad4d4a43ab4fa54016e1f6f59101d2384"><div class="ttname"><a href="classULootLockerPersistentStorageRequestHandler.html#ad4d4a43ab4fa54016e1f6f59101d2384">ULootLockerPersistentStorageRequestHandler::GetEntirePersistentStorage</a></div><div class="ttdeci">static FString GetEntirePersistentStorage(const FLootLockerPlayerData &amp;PlayerData, const FPersistentStorageItemsResponseDelegate &amp;OnCompletedRequest)</div></div>
 <div class="ttc" id="aclassULootLockerPersistentStorageRequestHandler_html_aef46407a375262ca175c82651b5c3387"><div class="ttname"><a href="classULootLockerPersistentStorageRequestHandler.html#aef46407a375262ca175c82651b5c3387">ULootLockerPersistentStorageRequestHandler::GetPlayerPersistentStorage</a></div><div class="ttdeci">static FString GetPlayerPersistentStorage(const FLootLockerPlayerData &amp;PlayerData, const FString &amp;PlayerId, const FPersistentStorageItemsResponseDelegate &amp;OnCompletedRequest)</div></div>
+<div class="ttc" id="agroup__Leaderboard_html_gga7b70dcea38b347c64a25a7bb79678811a7d74f3b92b19da5e606d737d339a9679"><div class="ttname"><a href="group__Leaderboard.html#gga7b70dcea38b347c64a25a7bb79678811a7d74f3b92b19da5e606d737d339a9679">ELootLockerEntityType::Item</a></div><div class="ttdeci">@ Item</div><div class="ttdef"><b>Definition</b> LootLockerLeaderboardRequestHandler.h:21</div></div>
 <div class="ttc" id="agroup__PlayerStorage_html_ga6da4ae37e121a8fea8b51aeb266c2630"><div class="ttname"><a href="group__PlayerStorage.html#ga6da4ae37e121a8fea8b51aeb266c2630">FPersistentStorageItemResponseDelegate</a></div><div class="ttdeci">void(* FPersistentStorageItemResponseDelegate)(FLootLockerPersistentStorageItemResponse)</div><div class="ttdoc">C++ response callback delegate; receives an FLootLockerPersistentStorageItemResponse result.</div><div class="ttdef"><b>Definition</b> LootLockerPersistentStorageRequestHandler.h:55</div></div>
 <div class="ttc" id="agroup__PlayerStorage_html_gaa065f16ef595f865ff7cb3f305c77334"><div class="ttname"><a href="group__PlayerStorage.html#gaa065f16ef595f865ff7cb3f305c77334">FPersistentStorageItemsResponseDelegate</a></div><div class="ttdeci">void(* FPersistentStorageItemsResponseDelegate)(FLootLockerPersistentStorageItemsResponse)</div><div class="ttdoc">C++ response callback delegate; receives an FLootLockerPersistentStorageItemsResponse result.</div><div class="ttdef"><b>Definition</b> LootLockerPersistentStorageRequestHandler.h:53</div></div>
 <div class="ttc" id="astructFLootLockerPersistentStorageItemResponse_html"><div class="ttname"><a href="structFLootLockerPersistentStorageItemResponse.html">FLootLockerPersistentStorageItemResponse</a></div><div class="ttdef"><b>Definition</b> LootLockerPersistentStorageRequestHandler.h:44</div></div>
