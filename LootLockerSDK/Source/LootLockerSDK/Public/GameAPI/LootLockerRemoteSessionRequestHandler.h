@@ -394,8 +394,9 @@ struct FLootLockerRemoteSessionProcess
     float PollingIntervalSeconds = 1.0f;
     FDateTime LastUpdatedAt;
     int Retries = 0;
-    bool ShouldCancel = false;
     FTimerHandle RemoteSessionProcessTimerHandle;
+    // Kept on the process so cancellation can deliver the completion synchronously.
+    FLootLockerStartRemoteSessionResponseDelegate OnComplete;
 
     FLootLockerRemoteSessionProcess(float _PollingIntervalSeconds, float timeOutAfterMinutes);
 };
