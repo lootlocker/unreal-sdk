@@ -40,11 +40,22 @@ FLootLockerRemoteSessionProcess::FLootLockerRemoteSessionProcess(const float _Po
 
 void ULootLockerRemoteSessionRequestHandler::CancelRemoteSessionProcess(const FString& ProcessID)
 {
+	// Cancellation takes effect synchronously: the process is dropped and its completion is
+	// delivered before this returns, so a stale Cancelled can never arrive while a later
+	// session is running.
 	FLootLockerRemoteSessionProcess* _processPtr = RemoteSessionProcesses.Find(ProcessID);
-	if (nullptr != _processPtr)
+	if (nullptr == _processPtr)
 	{
-		_processPtr->ShouldCancel = true;
+		return;
 	}
+
+	const FLootLockerStartRemoteSessionResponseDelegate OnComplete = _processPtr->OnComplete;
+	KillProcess(ProcessID);
+
+	FLootLockerStartRemoteSessionResponse CanceledResponse;
+	CanceledResponse.Lease_Status = ELootLockerRemoteSessionLeaseStatus::Cancelled;
+	CanceledResponse.success = false;
+	OnComplete.ExecuteIfBound(CanceledResponse);
 }
 
 FString ULootLockerRemoteSessionRequestHandler::StartRemoteSession(
@@ -62,16 +73,24 @@ FString ULootLockerRemoteSessionRequestHandler::StartRemoteSession(
 	const FLootLockerPublisherAccountScope Scope = GetDefault<ULootLockerConfig>()->PublisherAccountScope;
 	const ELootLockerPublisherAccountScopeKind LoginKind = Scope.Kind;
 	const int64 LoginScopeId = Scope.Kind == ELootLockerPublisherAccountScopeKind::franchise ? Scope.Scope_id : 0;
-	// Cancel any previously ongoing processes
-	for (auto& RemoteSessionProcess : RemoteSessionProcesses)
+	// A new session supersedes any ongoing one. The old processes are dropped and notified
+	// before the new process is registered, so their completions can never be mistaken for a
+	// result of the session started here.
+	if (RemoteSessionProcesses.Num() > 0)
 	{
-		RemoteSessionProcess.Value.ShouldCancel = true;
+		TArray<FString> SupersededProcessIDs;
+		RemoteSessionProcesses.GetKeys(SupersededProcessIDs);
+		for (const FString& SupersededProcessID : SupersededProcessIDs)
+		{
+			CancelRemoteSessionProcess(SupersededProcessID);
+		}
 	}
 
 	FString ProcessID = FGuid::NewGuid().ToString();
 	const FLootLockerRemoteSessionProcess NewRemoteSessionProcess(PollingIntervalSeconds, TimeOutAfterMinutes);
 	RemoteSessionProcesses.Add(ProcessID, NewRemoteSessionProcess);
 	RemoteSessionProcesses[ProcessID].LoginKind = LoginKind;
+	RemoteSessionProcesses[ProcessID].OnComplete = OnComplete;
 
 	ULootLockerMiscellaneousRequestHandler::GetGameInfo(FGameInfoResponseDelegate::CreateLambda([
 			Intent, 
@@ -190,19 +209,8 @@ FString ULootLockerRemoteSessionRequestHandler::ContinualPollingAction(const FSt
 		FLootLockerStartRemoteSessionResponse TimedOutResponse;
 		TimedOutResponse.Lease_Status = ELootLockerRemoteSessionLeaseStatus::Timed_out;
 		TimedOutResponse.success = false;
+		KillProcess(ProcessID);
 		OnComplete.ExecuteIfBound(TimedOutResponse);
-		KillProcess(ProcessID);
-		return "";
-	}
-
-	// Should we cancel?
-	if (_process.ShouldCancel)
-	{
-		FLootLockerStartRemoteSessionResponse CanceledResponse;
-		CanceledResponse.Lease_Status = ELootLockerRemoteSessionLeaseStatus::Cancelled;
-		CanceledResponse.success = false;
-		OnComplete.ExecuteIfBound(CanceledResponse);
-		KillProcess(ProcessID);
 		return "";
 	}
 
@@ -238,8 +246,8 @@ FString ULootLockerRemoteSessionRequestHandler::ContinualPollingAction(const FSt
 
 				// Non recoverable error, fail process
 				RemoteSessionResponse.Lease_Status = ELootLockerRemoteSessionLeaseStatus::Failed;
-				OnComplete.ExecuteIfBound(RemoteSessionResponse);
 				KillProcess(ProcessID);
+				OnComplete.ExecuteIfBound(RemoteSessionResponse);
 				return;
 			}
 
@@ -251,8 +259,8 @@ FString ULootLockerRemoteSessionRequestHandler::ContinualPollingAction(const FSt
 					FLootLockerPlayerData NewPlayerData = FLootLockerPlayerData::Create(RemoteSessionResponse.session_token, RemoteSessionResponse.Refresh_token, RemoteSessionResponse.player_identifier, RemoteSessionResponse.player_ulid, RemoteSessionResponse.public_uid, RemoteSessionResponse.player_name, "", "", ULootLockerPlatforms::GetPlatformRepresentationForPlatform(ELootLockerPlatform::Remote), FDateTime::Now().ToString(), RemoteSessionResponse.player_created_at);
 					ULootLockerStateData::SavePlayerData(NewPlayerData);					
 				}
-				OnComplete.ExecuteIfBound(RemoteSessionResponse);
 				KillProcess(ProcessID);
+				OnComplete.ExecuteIfBound(RemoteSessionResponse);
 				return;
 			}
 
@@ -395,7 +403,9 @@ void ULootLockerAsyncStartRemoteSession::HandleLeaseProcessUpdate(const FLootLoc
 			FLootLockerResponse Error = LootLockerResponseFactory::Error<FLootLockerResponse>(FString::Printf(TEXT("Unreachable branch was reached for remote session with lease update %d"), LeaseProcessUpdateResponse.Lease_status), LootLockerStaticRequestErrorStatusCodes::LL_ERROR_INVALID_INPUT, "N/A");
         	FLootLockerLogger::LogHttpRequest(Error, "No Headers");
 			OnProcessFailed.Broadcast(LeaseProcessID, LeaseData, false, "", "", FLootLockerRemoteSessionPlayerData(), Error);
-			ULootLockerRemoteSessionRequestHandler::CancelRemoteSessionProcess(LeaseProcessID);
+			// The failure has already been broadcast, so tear the process down without
+			// delivering a second (Cancelled) completion.
+			ULootLockerRemoteSessionRequestHandler::KillProcess(LeaseProcessID);
 			SetReadyToDestroy();
 			break;
 	}
