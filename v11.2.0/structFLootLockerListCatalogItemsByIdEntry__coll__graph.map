@@ -1,0 +1,33 @@
+<map id="FLootLockerListCatalogItemsByIdEntry" name="FLootLockerListCatalogItemsByIdEntry">
+<area shape="rect" id="Node000001" title="A catalog entry with entity details inlined directly." alt="" coords="1198,377,1408,422"/>
+<area shape="rect" id="Node000002" href="$structFLootLockerCatalogEntry.html" title="Represents a single purchasable item in a catalog, including its entity type, prices,..." alt="" coords="773,222,956,250"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="971,222,1021,223,1073,228,1126,239,1176,257,1213,282,1246,314,1272,347,1291,378,1286,376,1268,350,1242,318,1210,286,1173,262,1124,244,1073,233,1021,228,972,228"/>
+<area shape="rect" id="Node000003" href="$structFLootLockerCatalogEntryListings.html" title="Aggregates the platform&#45;specific store listing information configured for a catalog entry across all ..." alt="" coords="408,222,641,250"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="656,233,775,235,770,236,657,238"/>
+<area shape="rect" id="Node000004" href="$structFLootLockerCatalogAppleAppStoreListing.html" title="Holds the Apple App Store product identifier for a catalog entry that can be purchased through that s..." alt="" coords="12,5,224,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="238,37,314,55,350,68,385,85,428,117,466,154,516,221,511,221,462,158,425,121,382,90,348,73,312,60,240,42"/>
+<area shape="rect" id="Node000005" href="$structFLootLockerCatalogGooglePlayStoreListing.html" title="Holds the Google Play Store product identifier for a catalog entry that can be purchased through that..." alt="" coords="20,75,216,119"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="230,111,308,127,385,152,452,185,506,221,501,222,449,190,383,157,306,133,232,116"/>
+<area shape="rect" id="Node000006" href="$structFLootLockerCatalogSteamStoreListing.html" title="Holds the Steam Store listing for a catalog entry, including a description and the available prices." alt="" coords="5,144,231,189"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="245,180,384,202,464,220,459,222,383,208,246,186"/>
+<area shape="rect" id="Node000007" href="$structFLootLockerCatalogStripeStoreListing.html" title="Holds the Stripe payment details for a catalog entry, including the currency and charge amount in the..." alt="" coords="24,213,212,258"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="227,233,409,234,405,237,228,238"/>
+<area shape="rect" id="Node000008" href="$structFLootLockerCatalogEpicGamesStoreListing.html" title="Holds the Epic Games Store audience item identifier associated with a catalog entry listing." alt="" coords="7,283,229,327"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="243,286,383,263,463,249,458,251,384,269,245,291"/>
+<area shape="rect" id="Node000009" href="$structFLootLockerCatalogPlaystationStoreListing.html" title="Holds the PlayStation Store entitlement label associated with a catalog entry listing." alt="" coords="7,352,229,397"/>
+<area shape="poly" id="edge8_Node000003_Node000009" title=" " alt="" coords="243,353,314,336,383,314,449,281,505,249,501,252,452,286,385,319,315,342,246,358"/>
+<area shape="rect" id="Node000010" href="$structFLootLockerCatalogXboxStoreListing.html" title="Holds the Xbox Store product identifier associated with a catalog entry listing." alt="" coords="10,421,226,466"/>
+<area shape="poly" id="edge9_Node000003_Node000010" title=" " alt="" coords="240,429,313,411,349,398,382,381,425,350,462,313,512,252,516,248,466,317,428,354,385,386,351,402,315,416,242,434"/>
+<area shape="rect" id="Node000011" href="$structFLootLockerAssetDetails.html" title="Holds detail information about an asset catalog entity, including its name, ULID, legacy numeric id,..." alt="" coords="774,274,955,302"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="971,285,1071,294,1124,304,1175,319,1230,344,1276,377,1271,376,1227,349,1173,323,1123,309,1071,300,971,290"/>
+<area shape="rect" id="Node000012" href="$structFLootLockerCurrencyDetails.html" title="Holds details about a currency catalog entity, including the currency name, short code,..." alt="" coords="763,326,966,354"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="982,347,1175,370,1201,377,1195,377,1174,376,982,352"/>
+<area shape="rect" id="Node000013" href="$structFLootLockerProgressionPointDetails.html" title="Holds details about a progression&#45;points catalog entity, including the target progression key,..." alt="" coords="760,377,969,422"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="984,397,1201,399,1195,400,985,402"/>
+<area shape="rect" id="Node000014" href="$structFLootLockerProgressionResetDetails.html" title="Holds details about a progression&#45;reset catalog entity, identifying the progression to be reset by ke..." alt="" coords="758,447,971,491"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="986,454,1174,427,1208,423,1213,422,1175,433,987,459"/>
+<area shape="rect" id="Node000015" href="$structFLootLockerInlinedGroupDetailsWithAssociations.html" title="Group detail used by the ListCatalogItemsById endpoint, where association details are inlined directl..." alt="" coords="750,516,979,561"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="994,525,1084,509,1173,482,1228,453,1272,423,1277,422,1231,458,1175,487,1085,515,995,531"/>
+<area shape="rect" id="Node000016" href="$structFLootLockerItemTemplateDetails.html" title="Holds details about an item template catalog entity, including its name, item type,..." alt="" coords="747,584,982,612"/>
+<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="998,599,1042,595,1087,586,1131,573,1173,554,1212,525,1244,489,1270,452,1288,424,1293,421,1275,455,1249,493,1215,529,1176,559,1133,578,1088,592,1043,600,998,604"/>
+</map>
