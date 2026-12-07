@@ -145,7 +145,8 @@ jobs:
           fi
 
           if [ "$ALREADY_CALCULATED" = "false" ]; then
-            BUMP="${{ inputs.bump }}"
+            # BUMP may have been downgraded to "patch" by the fallbacks above, so it
+            # must not be re-read from inputs here or the bump silently becomes a no-op.
             MAJOR=$(echo "$CURRENT" | cut -d. -f1)
             MINOR=$(echo "$CURRENT" | cut -d. -f2)
             PATCH=$(echo "$CURRENT" | cut -d. -f3)
@@ -153,6 +154,10 @@ jobs:
               major) MAJOR=$((MAJOR + 1)); MINOR=0; PATCH=0 ;;
               minor) MINOR=$((MINOR + 1)); PATCH=0 ;;
               patch) PATCH=$((PATCH + 1)) ;;
+              *)
+                echo "::error::Unsupported bump type '${BUMP}'. Use auto, major, minor or patch."
+                exit 1
+                ;;
             esac
             NEW="${MAJOR}.${MINOR}.${PATCH}"
             echo "Bumped ${CURRENT} -> ${NEW} (${BUMP})"
