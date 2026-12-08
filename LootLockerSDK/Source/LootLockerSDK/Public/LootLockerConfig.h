@@ -162,7 +162,7 @@ public:
     FString GameVersion = "";
 	/// The login publisher-account requests are made through. Leave as the publisher login to name
 	/// no login: any login may complete a lease and the redirect stays on /connect.
-	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "LootLocker", Meta = (EditCondition = "!bIsFileConfigLocked"))
+	UPROPERTY(Config, EditAnywhere, BlueprintReadWrite, Category = "LootLocker", Meta = (DisplayName = "Publisher Account Scope", EditCondition = "!bIsFileConfigLocked"))
 	FLootLockerPublisherAccountScope PublisherAccountScope = FLootLockerPublisherAccountScope();
 	UPROPERTY(Config, VisibleAnywhere, BlueprintReadOnly, Category = "LootLocker", Meta = (EditCondition = "!IsValidGameVersion", EditConditionHides), Meta = (MultiLine = true), Meta = (DisplayName = "WARNING:"), Transient)
 	FString InvalidGameVersionWarning = "Game version needs to follow a numeric Semantic Versioning pattern: X.Y.Z.B with the sections denoting MAJOR.MINOR.PATCH.BUILD and the last two being optional. Read more at https://docs.lootlocker.com/the-basics/core-concepts/glossary#game-version";
