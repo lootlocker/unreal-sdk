@@ -6,6 +6,7 @@
 /// @{
 
 #include "CoreMinimal.h"
+#include "LootLockerPublisherAccountScope.h"
 #include "LootLockerFileConfig.generated.h"
 
 /**
@@ -23,6 +24,10 @@
  *   api_key                                       (string, required — empty or missing means "inactive")
  *   domain_key                                    (string)
  *   game_version                                  (string, default "1.0.0.0")
+ *   publisher_account_scope                       (object: { "kind": "publisher"|"franchise", "scope_id": <int> })
+ *                                                 Omit it to name no login, which is the behaviour every game
+ *                                                 had before publisher accounts existed. "scope_id" is only
+ *                                                 read for a franchise login.
  *   allow_token_refresh                           (bool, default true)
  *   log_outside_of_editor                         (bool, default false)
  *   log_level                                     (string: "Error"|"Warning"|"Display"|"Verbose"|"VeryVerbose"|"NoLogging", default "Warning")
@@ -52,6 +57,14 @@ struct LOOTLOCKERSDK_API FLootLockerFileConfig
 
 	UPROPERTY()
 	FString game_version = TEXT("1.0.0.0");
+
+	/**
+	 * The login publisher-account requests are made through. Left as not_set when the file does not name
+	 * one, which is the pre-publisher-account behaviour: any login may complete a lease and the redirect
+	 * stays on /connect.
+	 */
+	UPROPERTY()
+	FLootLockerPublisherAccountScope publisher_account_scope;
 
 	UPROPERTY()
 	bool allow_token_refresh = true;

@@ -366,7 +366,23 @@ FString ULootLockerRemoteSessionRequestHandler::LeaseRemoteSession(
 	}
 	RequestBody.Login_kind = LoginKind;
 	RequestBody.Login_scope_id = LoginScopeId;
-	return LLAPI<FLootLockerLeaseRemoteSessionResponse>::CallAPI(RequestBody, Endpoint, {}, {}, UserData, OnCompleteCallback);
+
+	// The lease body is serialized by hand rather than through LLAPI::CallAPI, because that path writes
+	// every member including defaults: an unset scope would go out as "Login_kind": "not_set", which the
+	// server refuses with a 400. An unset scope has to send neither field, so the body is built as a JSON
+	// object and the two keys are removed when they name nothing.
+	const TSharedRef<FJsonObject> JsonObject = LootLockerUtilities::UStructToJsonObject(RequestBody);
+	if (LoginKind == ELootLockerPublisherAccountScopeKind::not_set)
+	{
+		JsonObject->RemoveField(TEXT("Login_kind"));
+	}
+	if (LoginScopeId == 0)
+	{
+		JsonObject->RemoveField(TEXT("Login_scope_id"));
+	}
+
+	FString ContentString = LootLockerUtilities::FStringFromJsonObject(JsonObject);
+	return LLAPI<FLootLockerLeaseRemoteSessionResponse>::CallAPIUsingRawJSON(ContentString, Endpoint, {}, {}, UserData, OnCompleteCallback);
 }
 
 FString ULootLockerRemoteSessionRequestHandler::StartRemoteSession(const FString& LeaseCode, const FString& LeaseNonce, const LLAPI<FLootLockerStartRemoteSessionResponse>::FResponseInspectorCallback& OnCompleteCallback)

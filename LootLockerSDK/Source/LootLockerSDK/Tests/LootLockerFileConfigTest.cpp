@@ -79,6 +79,8 @@ void FLootLockerFileConfigSpec::Define()
         TestTrue( "enable_presence_auto_disconnect_on_focus_change default", Config.enable_presence_auto_disconnect_on_focus_change);
         TestTrue( "enable_presence_in_editor default",     Config.enable_presence_in_editor);
         TestEqual("multi_user_session_mode default", Config.multi_user_session_mode, FString(TEXT("NotSet")));
+        TestEqual("publisher_account_scope kind default", Config.publisher_account_scope.Kind, ELootLockerPublisherAccountScopeKind::not_set);
+        TestEqual("publisher_account_scope id default", Config.publisher_account_scope.Scope_id, static_cast<int64>(0));
         TestFalse("use_legacy_http_stack default", Config.use_legacy_http_stack);
     });
 
@@ -101,6 +103,7 @@ void FLootLockerFileConfigSpec::Define()
             "enable_presence_auto_disconnect_on_focus_change": false,
             "enable_presence_in_editor": false,
             "multi_user_session_mode": "SingleSession",
+            "publisher_account_scope": { "kind": "franchise", "scope_id": 42 },
             "use_legacy_http_stack": true
         })");
 
@@ -120,6 +123,8 @@ void FLootLockerFileConfigSpec::Define()
         TestFalse("enable_presence_auto_disconnect_on_focus_change", Config.enable_presence_auto_disconnect_on_focus_change);
         TestFalse("enable_presence_in_editor",    Config.enable_presence_in_editor);
         TestEqual("multi_user_session_mode",      Config.multi_user_session_mode, FString(TEXT("SingleSession")));
+        TestEqual("publisher_account_scope kind", Config.publisher_account_scope.Kind, ELootLockerPublisherAccountScopeKind::franchise);
+        TestEqual("publisher_account_scope id",   Config.publisher_account_scope.Scope_id, static_cast<int64>(42));
         TestTrue( "use_legacy_http_stack",        Config.use_legacy_http_stack);
     });
 
