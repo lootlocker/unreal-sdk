@@ -143,7 +143,10 @@ public:
 	ULootLockerMiscellaneousRequestHandler() {};
 
 	static FString GetServerTime(const FLootLockerPlayerData& PlayerData, const FTimeResponseDelegate& OnCompletedRequest);
+	/// Human readable name of the platform the player last signed in with, for display only.
 	static FString GetLastActivePlatform(const FLootLockerPlayerData& PlayerData);
+	/// Canonical platform identifier the player last signed in with (for example "google_play_games").
+	static FString GetLastActivePlatformIdentifier(const FLootLockerPlayerData& PlayerData);
     static FString GetGameInfo(const FGameInfoResponseDelegate& OnCompletedRequest);
     static FString CheckConnectionStatus(const FLootLockerPlayerData& PlayerData, const FLootLockerConnectionStateDelegate& OnCompletedRequest);
 };

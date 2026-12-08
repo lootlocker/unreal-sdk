@@ -1933,6 +1933,10 @@ FString ULootLockerSDKManager::GetLastActivePlatform(const FString& ForPlayerWit
     return ULootLockerMiscellaneousRequestHandler::GetLastActivePlatform(GetSavedStateOrDefaultOrEmptyForPlayer(ForPlayerWithUlid));
 }
 
+FString ULootLockerSDKManager::GetLastActivePlatformIdentifier(const FString& ForPlayerWithUlid /* = "" */){
+    return ULootLockerMiscellaneousRequestHandler::GetLastActivePlatformIdentifier(GetSavedStateOrDefaultOrEmptyForPlayer(ForPlayerWithUlid));
+}
+
 FString ULootLockerSDKManager::GetGameInfo(const FGameInfoResponseDelegate& OnComplete)
 {
     return ULootLockerMiscellaneousRequestHandler::GetGameInfo(OnComplete);

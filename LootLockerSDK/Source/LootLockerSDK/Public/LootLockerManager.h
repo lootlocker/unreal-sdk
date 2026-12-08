@@ -4837,14 +4837,30 @@ public:
     static UPARAM(DisplayName = "RequestId") FString GetServerTime(const FString& ForPlayerWithUlid, const FTimeResponseDelegateBP& OnCompletedRequestBP);
 
     /**
-     Get the last used platform from a prior session
+     Get the human readable name of the platform the player last signed in with, for display only.
+
+     The value comes from a fixed table, so it is identical in the editor and in a packaged build.
+     It is not localised. Use GetLastActivePlatformIdentifier when you need a stable value to store,
+     compare or report.
 
     @param ForPlayerWithUlid Optional: Execute the request for the player with the specified ulid. If not supplied the default player is used
-    @return Last active platform identifier (empty if unknown)
-     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+    @return Display name of the last active platform (empty if unknown)
     */
     UFUNCTION(BlueprintCallable, Category = "LootLocker Methods | Miscellaneous", meta = (AdvancedDisplay = "ForPlayerWithUlid", ForPlayerWithUlid=""))
-    static UPARAM(DisplayName = "RequestId") FString GetLastActivePlatform(const FString& ForPlayerWithUlid);
+    static UPARAM(DisplayName = "Platform") FString GetLastActivePlatform(const FString& ForPlayerWithUlid);
+
+    /**
+     Get the canonical identifier of the platform the player last signed in with.
+
+     This is the value the LootLocker API uses (for example "google_play_games"), and it is stable
+     across editor and packaged builds. Prefer this over GetLastActivePlatform for anything that is
+     stored, compared or reported.
+
+    @param ForPlayerWithUlid Optional: Execute the request for the player with the specified ulid. If not supplied the default player is used
+    @return Platform identifier of the last active platform (empty if unknown)
+    */
+    UFUNCTION(BlueprintCallable, Category = "LootLocker Methods | Miscellaneous", meta = (AdvancedDisplay = "ForPlayerWithUlid", ForPlayerWithUlid=""))
+    static UPARAM(DisplayName = "PlatformIdentifier") FString GetLastActivePlatformIdentifier(const FString& ForPlayerWithUlid);
 
     /**
      Get meta information about the game
