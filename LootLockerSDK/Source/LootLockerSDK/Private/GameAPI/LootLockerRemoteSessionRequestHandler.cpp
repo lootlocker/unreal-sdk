@@ -73,24 +73,35 @@ FString ULootLockerRemoteSessionRequestHandler::StartRemoteSession(
 	const FLootLockerPublisherAccountScope Scope = GetDefault<ULootLockerConfig>()->PublisherAccountScope;
 	const ELootLockerPublisherAccountScopeKind LoginKind = Scope.Kind;
 	const int64 LoginScopeId = Scope.Kind == ELootLockerPublisherAccountScopeKind::franchise ? Scope.Scope_id : 0;
-	// A new session supersedes any ongoing one. The old processes are dropped and notified
-	// before the new process is registered, so their completions can never be mistaken for a
-	// result of the session started here.
-	if (RemoteSessionProcesses.Num() > 0)
-	{
-		TArray<FString> SupersededProcessIDs;
-		RemoteSessionProcesses.GetKeys(SupersededProcessIDs);
-		for (const FString& SupersededProcessID : SupersededProcessIDs)
-		{
-			CancelRemoteSessionProcess(SupersededProcessID);
-		}
-	}
-
+	// A new session supersedes any ongoing one. The new process is registered first so that a
+	// superseded callback which synchronously starts another session cannot leave two processes
+	// running: the nested start supersedes this one in turn.
 	FString ProcessID = FGuid::NewGuid().ToString();
 	const FLootLockerRemoteSessionProcess NewRemoteSessionProcess(PollingIntervalSeconds, TimeOutAfterMinutes);
 	RemoteSessionProcesses.Add(ProcessID, NewRemoteSessionProcess);
 	RemoteSessionProcesses[ProcessID].LoginKind = LoginKind;
 	RemoteSessionProcesses[ProcessID].OnComplete = OnComplete;
+
+	// The old processes are dropped and notified before this one starts polling, so their
+	// completions can never be mistaken for a result of the session started here.
+	if (RemoteSessionProcesses.Num() > 1)
+	{
+		TArray<FString> SupersededProcessIDs;
+		RemoteSessionProcesses.GetKeys(SupersededProcessIDs);
+		for (const FString& SupersededProcessID : SupersededProcessIDs)
+		{
+			if (SupersededProcessID != ProcessID)
+			{
+				CancelRemoteSessionProcess(SupersededProcessID);
+			}
+		}
+	}
+
+	if (!RemoteSessionProcesses.Contains(ProcessID))
+	{
+		// A superseded callback started a session of its own, which superseded this one.
+		return ProcessID;
+	}
 
 	ULootLockerMiscellaneousRequestHandler::GetGameInfo(FGameInfoResponseDelegate::CreateLambda([
 			Intent, 
@@ -140,14 +151,32 @@ FString ULootLockerRemoteSessionRequestHandler::StartRemoteSession(
 					{
 						return;
 					}
-					FLootLockerRemoteSessionProcess& _process = *_processPtr;
-					RemoteSessionLeaseInformation.ExecuteIfBound(LeaseResponse);
+
 					if (!LeaseResponse.success)
 					{
+						// Tear down before the callback: the callback is user code and may start a
+						// new session, which would otherwise complete this process a second time.
 						KillProcess(ProcessID);
+						FLootLockerLeaseRemoteSessionResponse FailedResponse;
+						FailedResponse.success = LeaseResponse.success;
+						FailedResponse.FullTextFromServer = LeaseResponse.FullTextFromServer;
+						FailedResponse.StatusCode = LeaseResponse.StatusCode;
+						FailedResponse.ErrorData = LeaseResponse.ErrorData;
+						FailedResponse.Context = LeaseResponse.Context;
+						FailedResponse.Status = LeaseResponse.Status;
+						RemoteSessionLeaseInformation.ExecuteIfBound(FailedResponse);
 						return;
 					}
 
+					RemoteSessionLeaseInformation.ExecuteIfBound(LeaseResponse);
+
+					// The callback may have cancelled or superseded this process.
+					FLootLockerRemoteSessionProcess* _processAfterCallbackPtr = RemoteSessionProcesses.Find(ProcessID);
+					if (nullptr == _processAfterCallbackPtr)
+					{
+						return;
+					}
+					FLootLockerRemoteSessionProcess& _process = *_processAfterCallbackPtr;
 					_process.LeaseCode = LeaseResponse.Code;
 					_process.LeaseNonce = LeaseResponse.Nonce;
 					_process.LastUpdatedAt = FDateTime::UtcNow();
@@ -272,9 +301,18 @@ FString ULootLockerRemoteSessionRequestHandler::ContinualPollingAction(const FSt
 			UpdateResponse.success = RemoteSessionResponse.success;
 			UpdateResponse.ErrorData = RemoteSessionResponse.ErrorData;
 			RemoteSessionLeaseStatusUpdate.ExecuteIfBound(UpdateResponse);
-			_innerProcess.LastUpdatedAt = FDateTime::UtcNow();
-			_innerProcess.LastUpdatedStatus = UpdateResponse.Lease_status;
-			_scheduleNextPoll(_innerProcess.RemoteSessionProcessTimerHandle, _innerProcess.PollingIntervalSeconds, ProcessID);
+
+			// The callback is user code and may have cancelled or superseded this process, which
+			// would leave _innerProcess dangling. Re-find it before touching it again.
+			FLootLockerRemoteSessionProcess* _processAfterUpdatePtr = RemoteSessionProcesses.Find(ProcessID);
+			if (nullptr == _processAfterUpdatePtr)
+			{
+				return;
+			}
+			FLootLockerRemoteSessionProcess& _processAfterUpdate = *_processAfterUpdatePtr;
+			_processAfterUpdate.LastUpdatedAt = FDateTime::UtcNow();
+			_processAfterUpdate.LastUpdatedStatus = UpdateResponse.Lease_status;
+			_scheduleNextPoll(_processAfterUpdate.RemoteSessionProcessTimerHandle, _processAfterUpdate.PollingIntervalSeconds, ProcessID);
 		}));
 }
 
