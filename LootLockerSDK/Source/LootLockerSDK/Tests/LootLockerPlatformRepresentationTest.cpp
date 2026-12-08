@@ -6,10 +6,15 @@
 
 #if ENGINE_MAJOR_VERSION > 4
 
+// ClientContext is included on purpose. The bug this spec guards against only manifests when
+// UMETA(DisplayName=...) is stripped, which happens at cook time (WITH_METADATA is
+// WITH_EDITORONLY_DATA). Running the spec in a packaged client therefore exercises the real
+// runtime path; running it in the editor does not, because there the metadata is present and the
+// old reflection-based implementation would produce the same strings as the table.
 BEGIN_DEFINE_SPEC(
     FLootLockerPlatformRepresentationSpec,
     "LootLocker.PlatformRepresentation",
-    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::ClientContext | EAutomationTestFlags::EngineFilter)
 END_DEFINE_SPEC(FLootLockerPlatformRepresentationSpec)
 
 void FLootLockerPlatformRepresentationSpec::Define()
@@ -51,6 +56,30 @@ void FLootLockerPlatformRepresentationSpec::Define()
             TestEqual("GooglePlayGames", ULootLockerPlatforms::GetPlatformRepresentationForPlatform(ELootLockerPlatform::GooglePlayGames).PlatformString, FString(TEXT("google_play_games")));
             TestEqual("Remote", ULootLockerPlatforms::GetPlatformRepresentationForPlatform(ELootLockerPlatform::Remote).PlatformString, FString(TEXT("remote")));
         });
+
+#if WITH_EDITOR
+        It("GetFriendlyPlatformString_MatchesTheDeclaredDisplayNameMetadata", [this]()
+        {
+            // The table is hand-maintained, so it can drift from the enum. In the editor the
+            // declared UMETA(DisplayName=...) is readable, which makes it the reference the table
+            // must agree with. This is the drift guard; it is editor-only by definition, because
+            // the metadata it compares against does not exist in a packaged build.
+            const UEnum* Enum = StaticEnum<ELootLockerPlatform>();
+            if (!TestNotNull("ELootLockerPlatform is reflected", Enum))
+            {
+                return;
+            }
+
+            for (int32 Value = 0; Value < static_cast<int32>(ELootLockerPlatform::LastValue); ++Value)
+            {
+                const ELootLockerPlatform Platform = static_cast<ELootLockerPlatform>(Value);
+                const FString Declared = Enum->GetDisplayNameTextByValue(Value).ToString();
+                const FString Friendly = FLootLockerPlatformRepresentation(Platform).GetFriendlyPlatformString();
+
+                TestEqual(FString::Printf(TEXT("friendly string for %s must match its DisplayName metadata"), *Enum->GetNameStringByValue(Value)), Friendly, Declared);
+            }
+        });
+#endif
     });
 }
 
