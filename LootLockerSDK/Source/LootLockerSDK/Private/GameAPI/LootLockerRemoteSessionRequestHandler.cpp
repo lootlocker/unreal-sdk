@@ -71,8 +71,37 @@ FString ULootLockerRemoteSessionRequestHandler::StartRemoteSession(
 	// The login is a configuration time decision, so it is read here rather than
 	// asked for at every call site. An unset scope names no login.
 	const FLootLockerPublisherAccountScope Scope = GetDefault<ULootLockerConfig>()->PublisherAccountScope;
-	const ELootLockerPublisherAccountScopeKind LoginKind = Scope.Kind;
-	const int64 LoginScopeId = Scope.Kind == ELootLockerPublisherAccountScopeKind::franchise ? Scope.Scope_id : 0;
+	return StartRemoteSessionWithLogin(
+		Scope.Kind,
+		Scope.Kind == ELootLockerPublisherAccountScopeKind::franchise ? Scope.Scope_id : 0,
+		Intent,
+		RemoteSessionLeaseInformation,
+		RemoteSessionLeaseStatusUpdate,
+		OnComplete,
+		PollingIntervalSeconds,
+		TimeOutAfterMinutes,
+		ForPlayerWithUlid,
+		Provider);
+}
+
+FString ULootLockerRemoteSessionRequestHandler::StartRemoteSessionWithLogin(
+	ELootLockerPublisherAccountScopeKind LoginKind,
+	int64 LoginScopeId,
+	ELootLockerRemoteSessionLeaseIntent Intent,
+	const FLootLockerLeaseRemoteSessionResponseDelegate& RemoteSessionLeaseInformation,
+	const FLootLockerRemoteSessionStatusPollingResponseDelegate& RemoteSessionLeaseStatusUpdate,
+	const FLootLockerStartRemoteSessionResponseDelegate& OnComplete,
+	float PollingIntervalSeconds,
+	float TimeOutAfterMinutes,
+	const FString& ForPlayerWithUlid,
+	ELootLockerAccountProvider Provider)
+{
+	// A scope id belongs to a franchise login only. Carrying a stale one onto the
+	// publisher login would be refused by the backend.
+	if (LoginKind != ELootLockerPublisherAccountScopeKind::franchise)
+	{
+		LoginScopeId = 0;
+	}
 	// A new session supersedes any ongoing one. The new process is registered first so that a
 	// superseded callback which synchronously starts another session cannot leave two processes
 	// running: the nested start supersedes this one in turn.
@@ -565,17 +594,45 @@ ULootLockerAsyncStartRemoteSession* ULootLockerAsyncStartRemoteSession::AsyncSta
 	return Action;
 }
 
+ULootLockerAsyncStartRemoteSession* ULootLockerAsyncStartRemoteSession::AsyncStartRemoteSessionWithLogin(UObject* WorldContextObject, ELootLockerPublisherAccountScopeKind LoginKind, int64 LoginScopeId, float PollingIntervalSeconds, float TimeOutAfterMinutes, ELootLockerAccountProvider Provider)
+{
+	ULootLockerAsyncStartRemoteSession* Action = NewObject<ULootLockerAsyncStartRemoteSession>();
+	Action->PollingIntervalInSeconds = PollingIntervalSeconds;
+	Action->TimeoutAfterMinutes = TimeOutAfterMinutes;
+	Action->Provider = Provider;
+	Action->bNamesLogin = true;
+	Action->LoginKind = LoginKind;
+	Action->LoginScopeId = LoginScopeId;
+	Action->RegisterWithGameInstance(WorldContextObject);
+	return Action;
+}
+
 void ULootLockerAsyncStartRemoteSession::Activate()
 {
 	Super::Activate();
-	
-	LeaseProcessID = ULootLockerRemoteSessionRequestHandler::StartRemoteSession(
-		Intent,
-		FLootLockerLeaseRemoteSessionResponseDelegate::CreateLambda([this](const FLootLockerLeaseRemoteSessionResponse& R) { HandleLeaseProcessStarted(R); }),
-		FLootLockerRemoteSessionStatusPollingResponseDelegate::CreateLambda([this](const FLootLockerRemoteSessionStatusPollingResponse& R) { HandleLeaseProcessUpdate(R); }),
-		FLootLockerStartRemoteSessionResponseDelegate::CreateLambda([this](const FLootLockerStartRemoteSessionResponse& R) { HandleLeaseProcessCompleted(R); }),
-		PollingIntervalInSeconds,
-		TimeoutAfterMinutes,
-		ForPlayerWithUlid,
-		Provider);
+
+	// A node that names no login takes the config's default, which is what the
+	// plain AsyncStartRemoteSession node does. A node that names one overrides it
+	// for this session only.
+	LeaseProcessID = bNamesLogin
+		? ULootLockerRemoteSessionRequestHandler::StartRemoteSessionWithLogin(
+			LoginKind,
+			LoginScopeId,
+			Intent,
+			FLootLockerLeaseRemoteSessionResponseDelegate::CreateLambda([this](const FLootLockerLeaseRemoteSessionResponse& R) { HandleLeaseProcessStarted(R); }),
+			FLootLockerRemoteSessionStatusPollingResponseDelegate::CreateLambda([this](const FLootLockerRemoteSessionStatusPollingResponse& R) { HandleLeaseProcessUpdate(R); }),
+			FLootLockerStartRemoteSessionResponseDelegate::CreateLambda([this](const FLootLockerStartRemoteSessionResponse& R) { HandleLeaseProcessCompleted(R); }),
+			PollingIntervalInSeconds,
+			TimeoutAfterMinutes,
+			ForPlayerWithUlid,
+			Provider)
+		: ULootLockerRemoteSessionRequestHandler::StartRemoteSession(
+			Intent,
+			FLootLockerLeaseRemoteSessionResponseDelegate::CreateLambda([this](const FLootLockerLeaseRemoteSessionResponse& R) { HandleLeaseProcessStarted(R); }),
+			FLootLockerRemoteSessionStatusPollingResponseDelegate::CreateLambda([this](const FLootLockerRemoteSessionStatusPollingResponse& R) { HandleLeaseProcessUpdate(R); }),
+			FLootLockerStartRemoteSessionResponseDelegate::CreateLambda([this](const FLootLockerStartRemoteSessionResponse& R) { HandleLeaseProcessCompleted(R); }),
+			PollingIntervalInSeconds,
+			TimeoutAfterMinutes,
+			ForPlayerWithUlid,
+			Provider);
 }

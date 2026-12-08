@@ -410,7 +410,37 @@ public:
     ULootLockerRemoteSessionRequestHandler() {};
 
     static void CancelRemoteSessionProcess(const FString& ProcessID);
+    /**
+     * Start a remote session, using the login the config names
+     * (ULootLockerConfig::PublisherAccountScope). An unset scope names no login.
+     */
     static FString StartRemoteSession(
+        ELootLockerRemoteSessionLeaseIntent Intent = ELootLockerRemoteSessionLeaseIntent::login,
+        const FLootLockerLeaseRemoteSessionResponseDelegate& RemoteSessionLeaseInformation = FLootLockerLeaseRemoteSessionResponseDelegate(),
+        const FLootLockerRemoteSessionStatusPollingResponseDelegate& RemoteSessionLeaseStatusUpdate = FLootLockerRemoteSessionStatusPollingResponseDelegate(),
+        const FLootLockerStartRemoteSessionResponseDelegate& OnComplete = FLootLockerStartRemoteSessionResponseDelegate(),
+        float PollingIntervalSeconds = 1.0f,
+        float TimeOutAfterMinutes = 5.0f,
+        const FString& ForPlayerWithUlid = "",
+        ELootLockerAccountProvider Provider = ELootLockerAccountProvider::Guest);
+    /**
+     * Start a remote session, naming the login the player is meant to use.
+     *
+     * This is the runtime override of the login the config names. The config is
+     * the default; call this when the game decides per session, for instance when
+     * the player picks which branded login to sign in through. A game can belong
+     * to more than one franchise scope, so the config default is a convenience
+     * rather than a constraint.
+     *
+     * @param LoginKind The login the player is meant to use. not_set names no
+     *                  login: any login may complete the lease and the
+     *                  redirect_url stays on /connect.
+     * @param LoginScopeId The franchise scope id. Required with
+     *                     LoginKind = franchise, ignored otherwise.
+     */
+    static FString StartRemoteSessionWithLogin(
+        ELootLockerPublisherAccountScopeKind LoginKind,
+        int64 LoginScopeId,
         ELootLockerRemoteSessionLeaseIntent Intent = ELootLockerRemoteSessionLeaseIntent::login,
         const FLootLockerLeaseRemoteSessionResponseDelegate& RemoteSessionLeaseInformation = FLootLockerLeaseRemoteSessionResponseDelegate(),
         const FLootLockerRemoteSessionStatusPollingResponseDelegate& RemoteSessionLeaseStatusUpdate = FLootLockerRemoteSessionStatusPollingResponseDelegate(),
@@ -510,6 +540,28 @@ public:
     UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", Category = "LootLocker Methods | Remote Session", WorldContext = "WorldContextObject", AdvancedDisplay = "PollingIntervalSeconds,TimeOutAfterMinutes,ForPlayerWithUlid,Provider", PollingIntervalSeconds = 1.0f, TimeOutAfterMinutes = 5.0f, ForPlayerWithUlid = ""))
     static LOOTLOCKERSDK_API ULootLockerAsyncStartRemoteSession* AsyncStartRemoteSessionForLinking(UObject* WorldContextObject, FString ForPlayerWithUlid, float PollingIntervalSeconds, float TimeOutAfterMinutes, ELootLockerAccountProvider Provider = ELootLockerAccountProvider::Guest);
 
+    /**
+     * Start a remote session, naming the login the player is meant to use.
+     *
+     * This is the runtime override of the login the config names. The config is
+     * the default; use this node when the game decides per session, for instance
+     * when the player picks which branded login to sign in through. A game can
+     * belong to more than one franchise scope, so the config default is a
+     * convenience rather than a constraint.
+     *
+     * @param WorldContextObject Non input: Automatic context for async node
+     * @param LoginKind The login the player is meant to use. not_set names no
+     *                  login: any login may complete the lease and the
+     *                  redirect_url stays on /connect.
+     * @param LoginScopeId The franchise scope id. Required with
+     *                     LoginKind = franchise, ignored otherwise.
+     * @param PollingIntervalSeconds Optional: How often to poll the status of the remote session process
+     * @param TimeOutAfterMinutes Optional: How long to allow the process to take in its entirety
+     * @param Provider Optional: Preloads the connection flow with which account provider to use for linking, so the user does not have to select it manually. Leave as Guest to let the user choose.
+     */
+    UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", Category = "LootLocker Methods | Remote Session", WorldContext = "WorldContextObject", AdvancedDisplay = "PollingIntervalSeconds,TimeOutAfterMinutes,Provider", PollingIntervalSeconds = 1.0f, TimeOutAfterMinutes = 5.0f))
+    static LOOTLOCKERSDK_API ULootLockerAsyncStartRemoteSession* AsyncStartRemoteSessionWithLogin(UObject* WorldContextObject, ELootLockerPublisherAccountScopeKind LoginKind, int64 LoginScopeId, float PollingIntervalSeconds, float TimeOutAfterMinutes, ELootLockerAccountProvider Provider = ELootLockerAccountProvider::Guest);
+
 
 	/** Triggered once the lease process has successfully been started and the LeaseData property has been populated with the necessary information */
     UPROPERTY(BlueprintAssignable)
@@ -540,6 +592,12 @@ protected:
     FString ForPlayerWithUlid = "";
     ELootLockerRemoteSessionLeaseIntent Intent = ELootLockerRemoteSessionLeaseIntent::login;
     ELootLockerAccountProvider Provider = ELootLockerAccountProvider::Guest;
+    // Whether this session names its own login. The plain AsyncStartRemoteSession
+    // node leaves this false and takes the config's default; the WithLogin node
+    // sets it true, so an explicit NotSet really does name no login.
+    bool bNamesLogin = false;
+    ELootLockerPublisherAccountScopeKind LoginKind = ELootLockerPublisherAccountScopeKind::not_set;
+    int64 LoginScopeId = 0;
     FString LeaseProcessID = "";
     float PollingIntervalInSeconds = 0.0f;
     float TimeoutAfterMinutes = 0.0f;
