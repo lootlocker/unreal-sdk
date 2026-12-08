@@ -30,7 +30,18 @@ jobs:
   compile-check:
     name: Verify SDK compiles
     runs-on: ubuntu-22.04-4-core
-    timeout-minutes: 30
+    # The budget covers the image pull as well as the build, and the pull is not
+    # small: dev-5.5 takes ~9 minutes on a cold runner. The last green run was
+    # 25m42s end to end (8m42s pull, 16m57s build), so the old 30 left under two
+    # minutes of headroom. Every run since 2026-12-04 was cancelled at the wall
+    # clock rather than failing to compile.
+    #
+    # 45 is a measured ceiling, not a guess: the slowest observed run had spent
+    # 29m27s and was still compiling, so 45 covers that with room for a slower
+    # runner. Override it with the COMPILE_CHECK_TIMEOUT_MINUTES repository
+    # variable if a runner or image change moves the number again, so the next
+    # adjustment needs no code change.
+    timeout-minutes: ${{ fromJson(vars.COMPILE_CHECK_TIMEOUT_MINUTES || '45') }}
     env:
       UE_IMAGE: ${{ github.event.inputs.ueImage || vars.AGENT_CHECK_UE_IMAGE || 'dev-5.5' }}
 
