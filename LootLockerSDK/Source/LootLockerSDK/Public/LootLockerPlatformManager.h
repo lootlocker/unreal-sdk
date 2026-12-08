@@ -37,6 +37,9 @@ struct FLootLockerPlatformRepresentation
 	GENERATED_BODY()
     UPROPERTY(BlueprintReadOnly, Category = "LootLocker")
     ELootLockerPlatform Platform;
+	/// The canonical platform identifier used by the LootLocker API (for example "google_play_games").
+	/// This is the stable value to store, compare or report; it is identical in the editor and in a
+	/// packaged build.
 	UPROPERTY(BlueprintReadOnly, Category = "LootLocker")
     FString PlatformString = "";
 	UPROPERTY(BlueprintReadOnly, Category = "LootLocker")
@@ -48,6 +51,10 @@ struct FLootLockerPlatformRepresentation
 		AuthenticationProviderString(AuthenticationProviderString)
 	{
 	}
+	/// Human readable name for the platform, intended for display only. Not localised.
+	/// Resolved from an explicit table rather than from UEnum display metadata, so the value is the
+	/// same in the editor and in a packaged build. Use PlatformString when a stable identifier is
+	/// needed.
 	FString GetFriendlyPlatformString() const;
 };
 
