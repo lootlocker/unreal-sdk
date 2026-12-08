@@ -306,6 +306,14 @@ void ULootLockerConfig::ApplyFileConfigIfPresent()
     {
         Config->GameVersion = FC.game_version;
     }
+    // Only applied when the file names a login. A USTRUCT cannot distinguish an absent field from one
+    // present with its default, so "not_set" is treated as "the file said nothing about the scope" and
+    // the ini value survives. That is the safe direction: an unset scope must never overwrite a
+    // configured one.
+    if (FC.publisher_account_scope.Kind != ELootLockerPublisherAccountScopeKind::not_set)
+    {
+        Config->PublisherAccountScope = FC.publisher_account_scope;
+    }
     Config->IsValidGameVersion = IsSemverString(Config->GameVersion);
     Config->AllowTokenRefresh = FC.allow_token_refresh;
     Config->LogOutsideOfEditor = FC.log_outside_of_editor;
