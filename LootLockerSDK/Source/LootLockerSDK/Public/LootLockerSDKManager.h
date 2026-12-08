@@ -4365,13 +4365,28 @@ public:
     static FString GetServerTime(const FTimeResponseDelegate& OnCompletedRequest, const FString& ForPlayerWithUlid = "");
 
     /**
-     Get the last active platform from a previous session.
+     Get the human readable name of the platform the player last signed in with, for display only.
+
+     The value comes from a fixed table, so it is identical in the editor and in a packaged build.
+     It is not localised. Use GetLastActivePlatformIdentifier when you need a stable value to store,
+     compare or report.
 
      @param ForPlayerWithUlid Optional: Execute for the specified player ULID (default player if empty)
-     @return Last active platform identifier (empty if none recorded)
-     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+     @return Display name of the last active platform (empty if none recorded)
      */
     static FString GetLastActivePlatform(const FString& ForPlayerWithUlid = "");
+
+    /**
+     Get the canonical identifier of the platform the player last signed in with.
+
+     This is the value the LootLocker API uses (for example "google_play_games"), and it is stable
+     across editor and packaged builds. Prefer this over GetLastActivePlatform for anything that is
+     stored, compared or reported.
+
+     @param ForPlayerWithUlid Optional: Execute for the specified player ULID (default player if empty)
+     @return Platform identifier of the last active platform (empty if none recorded)
+     */
+    static FString GetLastActivePlatformIdentifier(const FString& ForPlayerWithUlid = "");
 
     /**
      Get game meta information.

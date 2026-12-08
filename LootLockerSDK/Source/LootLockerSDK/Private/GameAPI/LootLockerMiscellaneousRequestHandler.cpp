@@ -15,6 +15,11 @@ FString ULootLockerMiscellaneousRequestHandler::GetLastActivePlatform(const FLoo
 	return PlayerData.CurrentPlatform.GetFriendlyPlatformString();
 }
 
+FString ULootLockerMiscellaneousRequestHandler::GetLastActivePlatformIdentifier(const FLootLockerPlayerData& PlayerData)
+{
+	return PlayerData.CurrentPlatform.PlatformString;
+}
+
 FString ULootLockerMiscellaneousRequestHandler::GetGameInfo(const FGameInfoResponseDelegate& OnCompletedRequest)
 {
 	const ULootLockerConfig* config = GetDefault<ULootLockerConfig>();

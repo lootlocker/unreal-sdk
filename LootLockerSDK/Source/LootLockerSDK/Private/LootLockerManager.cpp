@@ -2542,6 +2542,10 @@ FString ULootLockerManager::GetLastActivePlatform(const FString& ForPlayerWithUl
     return ULootLockerSDKManager::GetLastActivePlatform(ForPlayerWithUlid);
 }
 
+FString ULootLockerManager::GetLastActivePlatformIdentifier(const FString& ForPlayerWithUlid) {
+    return ULootLockerSDKManager::GetLastActivePlatformIdentifier(ForPlayerWithUlid);
+}
+
 FString ULootLockerManager::GetGameInfo(const FGameInfoResponseDelegateBP& OnCompletedRequestBP) {
     return ULootLockerSDKManager::GetGameInfo(FGameInfoResponseDelegate::CreateLambda([OnCompletedRequestBP](FLootLockerGameInfoResponse Response)
     {
