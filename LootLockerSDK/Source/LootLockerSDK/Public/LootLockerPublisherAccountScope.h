@@ -6,6 +6,9 @@
 
 #include "LootLockerPublisherAccountScope.generated.h"
 
+/// @addtogroup Init
+/// @{
+
 /**
  * The login a publisher-account request is made through, and the login a remote-session lease names.
  *
@@ -52,3 +55,5 @@ struct FLootLockerPublisherAccountScope
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "LootLocker")
     int64 Scope_id = 0;
 };
+
+/// @}
