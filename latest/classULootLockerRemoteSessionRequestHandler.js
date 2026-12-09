@@ -9,5 +9,6 @@ var classULootLockerRemoteSessionRequestHandler =
     [ "RefreshRemoteSession", "classULootLockerRemoteSessionRequestHandler.html#aaf10b0e915e062b75aeeafd3159adc76", null ],
     [ "SetTimer", "classULootLockerRemoteSessionRequestHandler.html#afee5a32380307afcd607113ffdad7b78", null ],
     [ "StartRemoteSession", "classULootLockerRemoteSessionRequestHandler.html#a51b103a7bc1ec0ad4b7a642ec68ee2d7", null ],
-    [ "StartRemoteSession", "classULootLockerRemoteSessionRequestHandler.html#ac5b6865e159fec4387ece5958b401fd9", null ]
+    [ "StartRemoteSession", "classULootLockerRemoteSessionRequestHandler.html#a1579349af362ab6559f576fec3136540", null ],
+    [ "StartRemoteSessionWithLogin", "classULootLockerRemoteSessionRequestHandler.html#aef62eb75d384b5c3e4ff3aa01a6aac35", null ]
 ];

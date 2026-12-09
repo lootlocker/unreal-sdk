@@ -25,7 +25,7 @@ var searchData=
   ['nonpurchasable_22',['NonPurchasable',['../group__Assets.html#gga8ae3c9c1e8732f482e668772d87be798a08b6a0e0d8d50f11df790f6d64d59897',1,'LootLockerAssetsRequestHandler.h']]],
   ['nonrentable_23',['NonRentable',['../group__Assets.html#gga8ae3c9c1e8732f482e668772d87be798ac0809c7caf95b37949396c933e1cd167',1,'LootLockerAssetsRequestHandler.h']]],
   ['not_5fconsumable_24',['Not_consumable',['../group__Items.html#ggad56b3240e1e384190c17a489a62de948a539c2a28785f4e639eb6d22022c39da6',1,'LootLockerItemRequestHandler.h']]],
-  ['not_5fset_25',['not_set',['../LootLockerPublisherAccountRequestHandler_8h.html#abefac04d6e9ac774b10f044e82653190a0de8ddf24fd4424e2a0d29a21de4880e',1,'LootLockerPublisherAccountRequestHandler.h']]],
+  ['not_5fset_25',['not_set',['../group__Init.html#ggabefac04d6e9ac774b10f044e82653190a0de8ddf24fd4424e2a0d29a21de4880e',1,'LootLockerPublisherAccountScope.h']]],
   ['notification_5ftype_26',['Notification_type',['../structFLootLockerNotification.html#accb0dca2209497f6dd4a916fa839c89b',1,'FLootLockerNotification']]],
   ['notificationarrayindex_27',['NotificationArrayIndex',['../structFLootLockerNotificationIdentifyingValueLookupStruct.html#a7552df480600ae3e309aeffaaa59a784',1,'FLootLockerNotificationIdentifyingValueLookupStruct']]],
   ['notifications_28',['Notifications',['../structFLootLockerReadNotificationsRequest.html#ae2f83f3f6b06a85f7e505570c7996ac2',1,'FLootLockerReadNotificationsRequest::Notifications'],['../structFLootLockerListNotificationsResponse.html#a20827a19e9c25c4fba542f6830d33875',1,'FLootLockerListNotificationsResponse::Notifications'],['../group__Notifications.html',1,'Notifications']]],

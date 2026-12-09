@@ -28,7 +28,7 @@ var searchData=
   ['progression_5freset_25',['progression_reset',['../group__Notifications.html#ggab713f8b30131b4b601d114bee196e02aa09efb74d9914e0f320c221f00080b4f2',1,'progression_reset:&#160;LootLockerNotificationsRequestHandler.h'],['../group__Purchasing.html#gga36ab814393452e2efea2915295a0d5bea09efb74d9914e0f320c221f00080b4f2',1,'progression_reset:&#160;LootLockerPurchasesRequestHandler.h']]],
   ['psn_26',['Psn',['../group__Identity.html#gga618aed69239e8218de86d9b74b86c452a903c4ed61f8bcfb072ae0cd2e35615ec',1,'LootLockerIdentityRequestHandler.h']]],
   ['psn_5fid_27',['Psn_id',['../group__Player.html#gga3ddeac62fd1e00996ae918cf2f732625a7bca684fc03dd6a3731b47edbbb8d0eb',1,'LootLockerPlayerRequestHandler.h']]],
-  ['publisher_28',['publisher',['../LootLockerPublisherAccountRequestHandler_8h.html#abefac04d6e9ac774b10f044e82653190a52aded165360352a0f5857571d96d68f',1,'LootLockerPublisherAccountRequestHandler.h']]],
+  ['publisher_28',['publisher',['../group__Init.html#ggabefac04d6e9ac774b10f044e82653190a52aded165360352a0f5857571d96d68f',1,'LootLockerPublisherAccountScope.h']]],
   ['publisher_5faccount_29',['Publisher_account',['../group__Identity.html#gga618aed69239e8218de86d9b74b86c452a74f255bce3797bacb29dc0c18636dbf2',1,'LootLockerIdentityRequestHandler.h']]],
   ['publisher_5fcurrency_30',['Publisher_currency',['../group__Items.html#gga0a21699e235f76f96727af3d9947f0a9ac225ba5a30cfd3b7b9c399df495e874d',1,'LootLockerItemRequestHandler.h']]],
   ['publisher_5fcurrency_5fearned_31',['publisher_currency_earned',['../group__Referrals.html#ggaf3f490f189e81e79b9bc6bef24365fd1ae5218cb8bc30d66d7a1742087642d7d2',1,'LootLockerReferralRequestHandler.h']]],

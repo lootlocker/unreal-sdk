@@ -61,7 +61,7 @@
       </a>
       <span id="ll-topnav-divider" aria-hidden="true"></span>
       <a href="index.html" id="ll-topnav-product">Unreal SDK</a>
-      <span id="ll-topnav-version">v11.2.0</span>
+      <span id="ll-topnav-version">v11.2.1</span>
       <a href="https://github.com/lootlocker/unreal-sdk" target="_blank"
          rel="noopener noreferrer" id="ll-topnav-github" aria-label="GitHub repository">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
@@ -139,7 +139,7 @@ function llToggleDark() {
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="lootlocker-logo.png"/></td>
   <td id="projectalign">
-   <div id="projectname">LootLocker Unreal SDK<span id="projectnumber">&#160;11.2.0</span>
+   <div id="projectname">LootLocker Unreal SDK<span id="projectnumber">&#160;11.2.1</span>
    </div>
    <div id="projectbrief">Game backend SDK for Unreal Engine</div>
   </td>
@@ -250,6 +250,8 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memdesc:a608ef95ba7cf4f1a3eccb278e668fd3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start a remote session If you want to let your local user sign in using another device then you use this method.  <br /></td></tr>
 <tr class="memitem:ad0acf7184aad9f9661c917df0dcf0c14" id="r_ad0acf7184aad9f9661c917df0dcf0c14"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classULootLockerAsyncStartRemoteSession.html">ULootLockerAsyncStartRemoteSession</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad0acf7184aad9f9661c917df0dcf0c14">AsyncStartRemoteSessionForLinking</a> (UObject *WorldContextObject, FString <a class="el" href="#aa2b2af4e17d38d6d7863e44d8cb57ac1">ForPlayerWithUlid</a>, float PollingIntervalSeconds, float TimeOutAfterMinutes, <a class="el" href="group__ConnectedAccounts.html#ga52ca2d9826a43c89fc5913c416e0894d">ELootLockerAccountProvider</a> <a class="el" href="#a68e57d03440cebf9bb3b218cd5fe17b7">Provider</a>=<a class="el" href="group__ConnectedAccounts.html#gga52ca2d9826a43c89fc5913c416e0894daadb831a7fdd83dd1e2a309ce7591dff8">ELootLockerAccountProvider::Guest</a>)</td></tr>
 <tr class="memdesc:ad0acf7184aad9f9661c917df0dcf0c14"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start a remote session with the intent to use the remote session for connecting accounts If you want to let your local user sign in using another device then you use this method.  <br /></td></tr>
+<tr class="memitem:ad4db1e954f41d16e28107c12131d199a" id="r_ad4db1e954f41d16e28107c12131d199a"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classULootLockerAsyncStartRemoteSession.html">ULootLockerAsyncStartRemoteSession</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad4db1e954f41d16e28107c12131d199a">AsyncStartRemoteSessionWithLogin</a> (UObject *WorldContextObject, <a class="el" href="group__Init.html#gabefac04d6e9ac774b10f044e82653190">ELootLockerPublisherAccountScopeKind</a> <a class="el" href="#ac63eb9ae0d930fec62a5cbd70744e2c2">LoginKind</a>, int64 <a class="el" href="#a77cfb54b354d8f8df05b1d408f56cbc5">LoginScopeId</a>, float PollingIntervalSeconds, float TimeOutAfterMinutes, <a class="el" href="group__ConnectedAccounts.html#ga52ca2d9826a43c89fc5913c416e0894d">ELootLockerAccountProvider</a> <a class="el" href="#a68e57d03440cebf9bb3b218cd5fe17b7">Provider</a>=<a class="el" href="group__ConnectedAccounts.html#gga52ca2d9826a43c89fc5913c416e0894daadb831a7fdd83dd1e2a309ce7591dff8">ELootLockerAccountProvider::Guest</a>)</td></tr>
+<tr class="memdesc:ad4db1e954f41d16e28107c12131d199a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start a remote session, naming the login the player is meant to use.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Data Fields</h2></td></tr>
@@ -279,6 +281,9 @@ Protected Attributes</h2></td></tr>
 <tr class="memitem:aa2b2af4e17d38d6d7863e44d8cb57ac1" id="r_aa2b2af4e17d38d6d7863e44d8cb57ac1"><td class="memItemLeft" align="right" valign="top">FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa2b2af4e17d38d6d7863e44d8cb57ac1">ForPlayerWithUlid</a> = &quot;&quot;</td></tr>
 <tr class="memitem:a44203f3439f32e8b5dbc173f5619befd" id="r_a44203f3439f32e8b5dbc173f5619befd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__RemoteSessions.html#gab280f509f0059be581bc6af423932ac5">ELootLockerRemoteSessionLeaseIntent</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a44203f3439f32e8b5dbc173f5619befd">Intent</a> = <a class="el" href="group__RemoteSessions.html#ggab280f509f0059be581bc6af423932ac5ad56b699830e77ba53855679cb1d252da">ELootLockerRemoteSessionLeaseIntent::login</a></td></tr>
 <tr class="memitem:a68e57d03440cebf9bb3b218cd5fe17b7" id="r_a68e57d03440cebf9bb3b218cd5fe17b7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__ConnectedAccounts.html#ga52ca2d9826a43c89fc5913c416e0894d">ELootLockerAccountProvider</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68e57d03440cebf9bb3b218cd5fe17b7">Provider</a> = <a class="el" href="group__ConnectedAccounts.html#gga52ca2d9826a43c89fc5913c416e0894daadb831a7fdd83dd1e2a309ce7591dff8">ELootLockerAccountProvider::Guest</a></td></tr>
+<tr class="memitem:a6cdacf9eaed7e3ab5798d5e373a3a978" id="r_a6cdacf9eaed7e3ab5798d5e373a3a978"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6cdacf9eaed7e3ab5798d5e373a3a978">bNamesLogin</a> = false</td></tr>
+<tr class="memitem:ac63eb9ae0d930fec62a5cbd70744e2c2" id="r_ac63eb9ae0d930fec62a5cbd70744e2c2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__Init.html#gabefac04d6e9ac774b10f044e82653190">ELootLockerPublisherAccountScopeKind</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac63eb9ae0d930fec62a5cbd70744e2c2">LoginKind</a> = <a class="el" href="group__Init.html#ggabefac04d6e9ac774b10f044e82653190a0de8ddf24fd4424e2a0d29a21de4880e">ELootLockerPublisherAccountScopeKind::not_set</a></td></tr>
+<tr class="memitem:a77cfb54b354d8f8df05b1d408f56cbc5" id="r_a77cfb54b354d8f8df05b1d408f56cbc5"><td class="memItemLeft" align="right" valign="top">int64&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77cfb54b354d8f8df05b1d408f56cbc5">LoginScopeId</a> = 0</td></tr>
 <tr class="memitem:a7976ebd4849fd354d9127689b38ced5b" id="r_a7976ebd4849fd354d9127689b38ced5b"><td class="memItemLeft" align="right" valign="top">FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7976ebd4849fd354d9127689b38ced5b">LeaseProcessID</a> = &quot;&quot;</td></tr>
 <tr class="memitem:a9be6e244ae3782c9df95e7a2448a7d7d" id="r_a9be6e244ae3782c9df95e7a2448a7d7d"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9be6e244ae3782c9df95e7a2448a7d7d">PollingIntervalInSeconds</a> = 0.0f</td></tr>
 <tr class="memitem:af5fbd6389c958f9be63730736998206e" id="r_af5fbd6389c958f9be63730736998206e"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af5fbd6389c958f9be63730736998206e">TimeoutAfterMinutes</a> = 0.0f</td></tr>
@@ -431,6 +436,69 @@ Protected Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="ad4db1e954f41d16e28107c12131d199a" name="ad4db1e954f41d16e28107c12131d199a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4db1e954f41d16e28107c12131d199a">&#9670;&#160;</a></span>AsyncStartRemoteSessionWithLogin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classULootLockerAsyncStartRemoteSession.html">ULootLockerAsyncStartRemoteSession</a> * ULootLockerAsyncStartRemoteSession::AsyncStartRemoteSessionWithLogin </td>
+          <td>(</td>
+          <td class="paramtype">UObject *</td>          <td class="paramname"><span class="paramname"><em>WorldContextObject</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__Init.html#gabefac04d6e9ac774b10f044e82653190">ELootLockerPublisherAccountScopeKind</a></td>          <td class="paramname"><span class="paramname"><em>LoginKind</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int64</td>          <td class="paramname"><span class="paramname"><em>LoginScopeId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>PollingIntervalSeconds</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>TimeOutAfterMinutes</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__ConnectedAccounts.html#ga52ca2d9826a43c89fc5913c416e0894d">ELootLockerAccountProvider</a></td>          <td class="paramname"><span class="paramname"><em>Provider</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group__ConnectedAccounts.html#gga52ca2d9826a43c89fc5913c416e0894daadb831a7fdd83dd1e2a309ce7591dff8">ELootLockerAccountProvider::Guest</a></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Start a remote session, naming the login the player is meant to use. </p>
+<p>This is the runtime override of the login the config names. The config is the default; use this node when the game decides per session, for instance when the player picks which branded login to sign in through. A game can belong to more than one franchise scope, so the config default is a convenience rather than a constraint.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">WorldContextObject</td><td>Non input: Automatic context for async node </td></tr>
+    <tr><td class="paramname">LoginKind</td><td>The login the player is meant to use. not_set names no login: any login may complete the lease and the redirect_url stays on /connect. </td></tr>
+    <tr><td class="paramname">LoginScopeId</td><td>The franchise scope id. Required with LoginKind = franchise, ignored otherwise. </td></tr>
+    <tr><td class="paramname">PollingIntervalSeconds</td><td>Optional: How often to poll the status of the remote session process </td></tr>
+    <tr><td class="paramname">TimeOutAfterMinutes</td><td>Optional: How long to allow the process to take in its entirety </td></tr>
+    <tr><td class="paramname">Provider</td><td>Optional: Preloads the connection flow with which account provider to use for linking, so the user does not have to select it manually. Leave as Guest to let the user choose. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a27646bca85bdf0e6974a621fca0a65bf" name="a27646bca85bdf0e6974a621fca0a65bf"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a27646bca85bdf0e6974a621fca0a65bf">&#9670;&#160;</a></span>HandleLeaseProcessCompleted()</h2>
 
@@ -507,6 +575,28 @@ Protected Attributes</h2></td></tr>
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Field Documentation</h2>
+<a id="a6cdacf9eaed7e3ab5798d5e373a3a978" name="a6cdacf9eaed7e3ab5798d5e373a3a978"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6cdacf9eaed7e3ab5798d5e373a3a978">&#9670;&#160;</a></span>bNamesLogin</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ULootLockerAsyncStartRemoteSession::bNamesLogin = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="aa2b2af4e17d38d6d7863e44d8cb57ac1" name="aa2b2af4e17d38d6d7863e44d8cb57ac1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa2b2af4e17d38d6d7863e44d8cb57ac1">&#9670;&#160;</a></span>ForPlayerWithUlid</h2>
 
@@ -584,6 +674,50 @@ Protected Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">FString ULootLockerAsyncStartRemoteSession::LeaseProcessID = &quot;&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac63eb9ae0d930fec62a5cbd70744e2c2" name="ac63eb9ae0d930fec62a5cbd70744e2c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac63eb9ae0d930fec62a5cbd70744e2c2">&#9670;&#160;</a></span>LoginKind</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__Init.html#gabefac04d6e9ac774b10f044e82653190">ELootLockerPublisherAccountScopeKind</a> ULootLockerAsyncStartRemoteSession::LoginKind = <a class="el" href="group__Init.html#ggabefac04d6e9ac774b10f044e82653190a0de8ddf24fd4424e2a0d29a21de4880e">ELootLockerPublisherAccountScopeKind::not_set</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a77cfb54b354d8f8df05b1d408f56cbc5" name="a77cfb54b354d8f8df05b1d408f56cbc5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a77cfb54b354d8f8df05b1d408f56cbc5">&#9670;&#160;</a></span>LoginScopeId</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int64 ULootLockerAsyncStartRemoteSession::LoginScopeId = 0</td>
         </tr>
       </table>
   </td>

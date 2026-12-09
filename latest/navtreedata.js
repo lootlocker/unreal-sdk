@@ -44,22 +44,22 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"classULootLockerConnectedAccountsRequestHandler.html#a50f0d87c8d94d57a4afd27d6bc870c14",
-"classULootLockerProgressionsRequestHandler.html#adcacf2435ed90f6e672789958045a58a",
-"group__AssetInstance.html#gaa9996162497667f865573af71952fa46",
-"group__Feedback.html",
-"group__Metadata.html#gga14b96920b0ce0f3c43c571c63df077bdaf2a6c498fb90ee345d997f888fce3b18",
-"group__PublisherAccount.html#ga45a78b0ab9bbbaa5c71a620a49882cc3",
-"structFLootLockerAssetBone.html#a3158d2f19009d5170807b8ed78d7523e",
-"structFLootLockerCatalogSteamStoreListing.html#a52cab276725af1b180f1a2b609efc972",
-"structFLootLockerEquipmentEquipRequest.html",
-"structFLootLockerGetPlayerInventoryItemResponse.html#abf9a1d44e4dfa4b4f3b57000d62c73fa",
-"structFLootLockerInventory.html#a40ec88e89efafdd08236cfe57de7a990",
-"structFLootLockerLevelThresholds.html#a48fab186baf1583132869d45d3ff3f50",
-"structFLootLockerMultiplePlayerNamesAndPlatformsRequest.html#a7ff1c5f9d7fa54a6f84fb290e4de52b6",
-"structFLootLockerPlayerFileMetadata.html#a5ff0e87add148574262d7adfbba2bdd8",
-"structFLootLockerRedeemGooglePlayStorePurchaseForClassRequest.html",
-"structFLootLockerStartRemoteSessionResponse.html"
+"classULootLockerConnectedAccountsRequestHandler.html",
+"classULootLockerProgressionsRequestHandler.html#aa25cbc582260950fcd8b4bd3f54c7c55",
+"group__AssetInstance.html#ga518a86d3b82d6111c5d30edf8a794485",
+"group__Equipment.html#gaea655a7db9f27b7a6bdad0661b68858d",
+"group__Metadata.html#gaa806513179fb9125a52ab8da09260630",
+"group__Progressions.html#gac76bae289bbc2ed829289cd9aeec8db2",
+"structFLootLockerAsset.html#ac70a2eb7cf41233f428f9474fc89d232",
+"structFLootLockerCatalogGroupAssociation.html#a92ed5af398833c7bc6feabedc783bc10",
+"structFLootLockerEpicSessionResponse.html",
+"structFLootLockerGetMemberRankResponse.html#ad49a1524ea1e5a78d9d314cc94dd3bcf",
+"structFLootLockerInternalBroadcast.html#a63bfd50c6159f75a3d48b1cbcbb94211",
+"structFLootLockerLeaseRemoteSessionRequest.html#a76b92b22a64b0976b5dcce5a27355433",
+"structFLootLockerMetadataSourceAndEntries.html#a0bac1beeb1bc12bcb6cc5e5345095981",
+"structFLootLockerPlayerFile.html#a51d0afcdf0ecf67df4d8bae360bf2512",
+"structFLootLockerReadNotificationsRequest.html",
+"structFLootLockerSingleEntitlementResponse.html#aa16324584710472cbe92d29d8a971060"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

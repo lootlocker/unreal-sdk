@@ -61,7 +61,7 @@
       </a>
       <span id="ll-topnav-divider" aria-hidden="true"></span>
       <a href="index.html" id="ll-topnav-product">Unreal SDK</a>
-      <span id="ll-topnav-version">v11.2.0</span>
+      <span id="ll-topnav-version">v11.2.1</span>
       <a href="https://github.com/lootlocker/unreal-sdk" target="_blank"
          rel="noopener noreferrer" id="ll-topnav-github" aria-label="GitHub repository">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
@@ -139,7 +139,7 @@ function llToggleDark() {
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="lootlocker-logo.png"/></td>
   <td id="projectalign">
-   <div id="projectname">LootLocker Unreal SDK<span id="projectnumber">&#160;11.2.0</span>
+   <div id="projectname">LootLocker Unreal SDK<span id="projectnumber">&#160;11.2.1</span>
    </div>
    <div id="projectbrief">Game backend SDK for Unreal Engine</div>
   </td>
@@ -278,12 +278,53 @@ $(function() {
 
 </div>
 </div>
+<a id="gabefac04d6e9ac774b10f044e82653190" name="gabefac04d6e9ac774b10f044e82653190"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabefac04d6e9ac774b10f044e82653190">&#9670;&#160;</a></span>ELootLockerPublisherAccountScopeKind</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#gabefac04d6e9ac774b10f044e82653190">ELootLockerPublisherAccountScopeKind</a> : uint8</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The login a publisher-account request is made through, and the login a remote-session lease names. </p>
+<p>A publisher account spans every game of a publisher. The player signs up or signs in once, receives a publisher session, and exchanges it for a normal game session in whichever of the publisher's games they are playing. A publisher can also run named franchise logins beneath its own, each covering a subset of its games.</p>
+<p>NotSet names no login. That is the behaviour every game had before publisher accounts existed: a lease that names no login may be completed by any login and its redirect stays on /connect.</p>
+<p>The member names are the wire values, so the enum serializes as-is and an unset value is omitted by the ShouldSerialize helpers rather than sent as a name.</p>
+<p>This lives in its own header rather than in the request handler because the file config also carries it: a config struct must not have to include a request handler to describe a setting. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggabefac04d6e9ac774b10f044e82653190a0de8ddf24fd4424e2a0d29a21de4880e" name="ggabefac04d6e9ac774b10f044e82653190a0de8ddf24fd4424e2a0d29a21de4880e"></a>not_set&#160;</td><td class="fielddoc"><p>Name no login. </p>
+<p>Any login may complete a lease that names none. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggabefac04d6e9ac774b10f044e82653190a52aded165360352a0f5857571d96d68f" name="ggabefac04d6e9ac774b10f044e82653190a52aded165360352a0f5857571d96d68f"></a>publisher&#160;</td><td class="fielddoc"><p>The publisher's own login. </p>
+<p>Takes no scope id. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggabefac04d6e9ac774b10f044e82653190a0ec7bd10ef5d2c99e7121241f8f12d1f" name="ggabefac04d6e9ac774b10f044e82653190a0ec7bd10ef5d2c99e7121241f8f12d1f"></a>franchise&#160;</td><td class="fielddoc"><p>One franchise login of the publisher. </p>
+<p>Requires a scope id. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Data Structures</h2></td></tr>
 <tr class="memitem:ULootLockerConfig" id="r_ULootLockerConfig"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classULootLockerConfig.html">ULootLockerConfig</a></td></tr>
 <tr class="memitem:FLootLockerFileConfig" id="r_FLootLockerFileConfig"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerFileConfig.html">FLootLockerFileConfig</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Data struct for the pre-configured file config, loaded at startup from the "&lt;PackageName&gt;PreConfig[-&lt;identifier&gt;].bytes" file in the plugin's Config directory.  <a href="structFLootLockerFileConfig.html#details">More...</a><br /></td></tr>
+<tr class="memitem:FLootLockerPublisherAccountScope" id="r_FLootLockerPublisherAccountScope"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFLootLockerPublisherAccountScope.html">FLootLockerPublisherAccountScope</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The optional pair that names the login a publisher-account request is made through.  <a href="structFLootLockerPublisherAccountScope.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
@@ -298,6 +339,11 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#ggab6cbfe9c0c8733469624132e5afda1a5a3546c7aab79502bed91131c4ca4df08c">ELootLockerMultiUserSessionMode::ProfileSwitching</a>
  }</td></tr>
 <tr class="memdesc:gab6cbfe9c0c8733469624132e5afda1a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Controls how the SDK handles multiple player sessions when a new authentication succeeds.  <a href="#gab6cbfe9c0c8733469624132e5afda1a5">More...</a><br /></td></tr>
+<tr class="memitem:gabefac04d6e9ac774b10f044e82653190" id="r_gabefac04d6e9ac774b10f044e82653190"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gabefac04d6e9ac774b10f044e82653190">ELootLockerPublisherAccountScopeKind</a> : uint8 { <a class="el" href="#ggabefac04d6e9ac774b10f044e82653190a0de8ddf24fd4424e2a0d29a21de4880e">ELootLockerPublisherAccountScopeKind::not_set</a> = 0
+, <a class="el" href="#ggabefac04d6e9ac774b10f044e82653190a52aded165360352a0f5857571d96d68f">ELootLockerPublisherAccountScopeKind::publisher</a> = 1
+, <a class="el" href="#ggabefac04d6e9ac774b10f044e82653190a0ec7bd10ef5d2c99e7121241f8f12d1f">ELootLockerPublisherAccountScopeKind::franchise</a> = 2
+ }</td></tr>
+<tr class="memdesc:gabefac04d6e9ac774b10f044e82653190"><td class="mdescLeft">&#160;</td><td class="mdescRight">The login a publisher-account request is made through, and the login a remote-session lease names.  <a href="#gabefac04d6e9ac774b10f044e82653190">More...</a><br /></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

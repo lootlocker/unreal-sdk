@@ -20,5 +20,6 @@ var searchData=
   ['appendcatalogitems_17',['AppendCatalogItems',['../structFLootLockerListCatalogPricesResponse.html#a956ab4dc30c06598b25db59b78aa2d80',1,'FLootLockerListCatalogPricesResponse::AppendCatalogItems()'],['../structFLootLockerListCatalogPricesV2Response.html#a066d0e0128489e5be3997c9d99150b73',1,'FLootLockerListCatalogPricesV2Response::AppendCatalogItems()']]],
   ['asyncpollasyncpurchase_18',['AsyncPollAsyncPurchase',['../classULootLockerAsyncPollAsyncPurchase.html#a6aedf420d79acefcbbc84fce0cf3778a',1,'ULootLockerAsyncPollAsyncPurchase']]],
   ['asyncstartremotesession_19',['AsyncStartRemoteSession',['../classULootLockerAsyncStartRemoteSession.html#a608ef95ba7cf4f1a3eccb278e668fd3b',1,'ULootLockerAsyncStartRemoteSession']]],
-  ['asyncstartremotesessionforlinking_20',['AsyncStartRemoteSessionForLinking',['../classULootLockerAsyncStartRemoteSession.html#ad0acf7184aad9f9661c917df0dcf0c14',1,'ULootLockerAsyncStartRemoteSession']]]
+  ['asyncstartremotesessionforlinking_20',['AsyncStartRemoteSessionForLinking',['../classULootLockerAsyncStartRemoteSession.html#ad0acf7184aad9f9661c917df0dcf0c14',1,'ULootLockerAsyncStartRemoteSession']]],
+  ['asyncstartremotesessionwithlogin_21',['AsyncStartRemoteSessionWithLogin',['../classULootLockerAsyncStartRemoteSession.html#ad4db1e954f41d16e28107c12131d199a',1,'ULootLockerAsyncStartRemoteSession']]]
 ];

@@ -61,7 +61,7 @@
       </a>
       <span id="ll-topnav-divider" aria-hidden="true"></span>
       <a href="index.html" id="ll-topnav-product">Unreal SDK</a>
-      <span id="ll-topnav-version">v11.2.0</span>
+      <span id="ll-topnav-version">v11.2.1</span>
       <a href="https://github.com/lootlocker/unreal-sdk" target="_blank"
          rel="noopener noreferrer" id="ll-topnav-github" aria-label="GitHub repository">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
@@ -139,7 +139,7 @@ function llToggleDark() {
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="lootlocker-logo.png"/></td>
   <td id="projectalign">
-   <div id="projectname">LootLocker Unreal SDK<span id="projectnumber">&#160;11.2.0</span>
+   <div id="projectname">LootLocker Unreal SDK<span id="projectnumber">&#160;11.2.1</span>
    </div>
    <div id="projectbrief">Game backend SDK for Unreal Engine</div>
   </td>
@@ -219,12 +219,26 @@ $(function() {
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="LootLockerFileConfig_8h_source.html">LootLockerFileConfig.h</a>&gt;</code></p>
+<div class="dynheader">
+Collaboration diagram for FLootLockerFileConfig:</div>
+<div class="dyncontent">
+<div class="center"><img src="structFLootLockerFileConfig__coll__graph.png" border="0" usemap="#aFLootLockerFileConfig_coll__map" loading="lazy" alt="Collaboration graph"/></div>
+<map name="aFLootLockerFileConfig_coll__map" id="aFLootLockerFileConfig_coll__map">
+<area shape="rect" title="Data struct for the pre&#45;configured file config, loaded at startup from the &quot;&lt;PackageName&gt;PreConfig[&#45;&lt;..." alt="" coords="29,123,193,151"/>
+<area shape="rect" href="structFLootLockerPublisherAccountScope.html" title="The optional pair that names the login a publisher&#45;account request is made through." alt="" coords="5,5,217,50"/>
+<area shape="poly" title=" " alt="" coords="113,64,114,124,108,122,109,67"/>
+</map>
+<center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Data Fields</h2></td></tr>
 <tr class="memitem:a4f69a2f2aa1f58724c1b910666b733fa" id="r_a4f69a2f2aa1f58724c1b910666b733fa"><td class="memItemLeft" align="right" valign="top">FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4f69a2f2aa1f58724c1b910666b733fa">api_key</a></td></tr>
 <tr class="memitem:ad6534efd67f54b66fc318e8ae0fbd6ce" id="r_ad6534efd67f54b66fc318e8ae0fbd6ce"><td class="memItemLeft" align="right" valign="top">FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad6534efd67f54b66fc318e8ae0fbd6ce">domain_key</a></td></tr>
 <tr class="memitem:a6190b0485a436b7e0c5a0fbd2ddc757c" id="r_a6190b0485a436b7e0c5a0fbd2ddc757c"><td class="memItemLeft" align="right" valign="top">FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6190b0485a436b7e0c5a0fbd2ddc757c">game_version</a> = TEXT(&quot;1.0.0.0&quot;)</td></tr>
+<tr class="memitem:a54ebcd835615666bcef4cc640fb4e3a5" id="r_a54ebcd835615666bcef4cc640fb4e3a5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structFLootLockerPublisherAccountScope.html">FLootLockerPublisherAccountScope</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a54ebcd835615666bcef4cc640fb4e3a5">publisher_account_scope</a></td></tr>
+<tr class="memdesc:a54ebcd835615666bcef4cc640fb4e3a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">The login publisher-account requests are made through.  <br /></td></tr>
+<tr class="memitem:abb46194eb2e4562b4826fe16848a9a91" id="r_abb46194eb2e4562b4826fe16848a9a91"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abb46194eb2e4562b4826fe16848a9a91">bPublisherAccountScopeSpecified</a> = false</td></tr>
+<tr class="memdesc:abb46194eb2e4562b4826fe16848a9a91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the file named publisher_account_scope at all.  <br /></td></tr>
 <tr class="memitem:a811de4fdd46212380d0c96e262120288" id="r_a811de4fdd46212380d0c96e262120288"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a811de4fdd46212380d0c96e262120288">allow_token_refresh</a> = true</td></tr>
 <tr class="memitem:a5606a5cd4870b80b6a41841bd9597053" id="r_a5606a5cd4870b80b6a41841bd9597053"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5606a5cd4870b80b6a41841bd9597053">log_outside_of_editor</a> = false</td></tr>
 <tr class="memitem:a8bc147b2c8c0de403e1ac4c883af0c7b" id="r_a8bc147b2c8c0de403e1ac4c883af0c7b"><td class="memItemLeft" align="right" valign="top">FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8bc147b2c8c0de403e1ac4c883af0c7b">log_level</a> = TEXT(&quot;Warning&quot;)</td></tr>
@@ -243,7 +257,7 @@ Data Fields</h2></td></tr>
 <p>When present and containing a non-empty api_key, it overrides DefaultGame.ini settings and locks the editor UI to prevent drift.</p>
 <p>The file supports plain JSON or AES-256-ECB + PKCS7 + Base64 encrypted content. Plain JSON is recommended during development; encrypted files should be used for distribution.</p>
 <p>Build-time flags (enable_google_subsystem_helper, etc.) live in the optional "build_flags" JSON section and are consumed only by Build.cs at compile time — not at runtime.</p>
-<p>Supported JSON fields: api_key (string, required — empty or missing means "inactive") domain_key (string) game_version (string, default "1.0.0.0") allow_token_refresh (bool, default true) log_outside_of_editor (bool, default false) log_level (string: "Error"|"Warning"|"Display"|"Verbose"|"VeryVerbose"|"NoLogging", default "Warning") enable_file_logging (bool, default false) enable_presence (bool, default false) enable_presence_auto_connect (bool, default true) enable_presence_auto_disconnect_on_focus_change (bool, default true) enable_presence_in_editor (bool, default true) multi_user_session_mode (string: "Hotseat"|"SingleSession"|"ProfileSwitching"|"NotSet", default "NotSet" is internal and will be resolved at first launch") use_legacy_http_stack (bool, default false)</p>
+<p>Supported JSON fields: api_key (string, required — empty or missing means "inactive") domain_key (string) game_version (string, default "1.0.0.0") publisher_account_scope (object: { "kind": "publisher"|"franchise", "scope_id": &lt;int&gt; }) Omit it to leave whatever the project settings hold unchanged. An explicit { "kind": "not_set" } clears the scope, which names no login: any login may complete a lease and the redirect stays on /connect. "scope_id" is only read for a franchise login. allow_token_refresh (bool, default true) log_outside_of_editor (bool, default false) log_level (string: "Error"|"Warning"|"Display"|"Verbose"|"VeryVerbose"|"NoLogging", default "Warning") enable_file_logging (bool, default false) enable_presence (bool, default false) enable_presence_auto_connect (bool, default true) enable_presence_auto_disconnect_on_focus_change (bool, default true) enable_presence_in_editor (bool, default true) multi_user_session_mode (string: "Hotseat"|"SingleSession"|"ProfileSwitching"|"NotSet", default "NotSet" is internal and will be resolved at first launch") use_legacy_http_stack (bool, default false)</p>
 <p>Build-time only (parsed by Build.cs, ignored at runtime): build_flags.enable_google_subsystem_helper (bool) build_flags.show_outdated_sdk_message (bool) build_flags.force_legacy_http_stack (bool) </p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Field Documentation</h2>
 <a id="a811de4fdd46212380d0c96e262120288" name="a811de4fdd46212380d0c96e262120288"></a>
@@ -271,6 +285,24 @@ Data Fields</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="abb46194eb2e4562b4826fe16848a9a91" name="abb46194eb2e4562b4826fe16848a9a91"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb46194eb2e4562b4826fe16848a9a91">&#9670;&#160;</a></span>bPublisherAccountScopeSpecified</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool FLootLockerFileConfig::bPublisherAccountScopeSpecified = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Whether the file named publisher_account_scope at all. </p>
+<p>Set while parsing, because a USTRUCT cannot distinguish an absent field from one present with its default. Omission leaves the ini value alone; an explicit not_set clears it.</p>
+<p>Deliberately not a UPROPERTY: it records how the file was written rather than being part of the file's schema, so it must not take part in the JSON conversion. </p>
 
 </div>
 </div>
@@ -416,6 +448,23 @@ Data Fields</h2></td></tr>
 
 <p>Enum name string: "Hotseat"|"SingleSession"|"ProfileSwitching". </p>
 <p>Default "NotSet" means "do not override". </p>
+
+</div>
+</div>
+<a id="a54ebcd835615666bcef4cc640fb4e3a5" name="a54ebcd835615666bcef4cc640fb4e3a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a54ebcd835615666bcef4cc640fb4e3a5">&#9670;&#160;</a></span>publisher_account_scope</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structFLootLockerPublisherAccountScope.html">FLootLockerPublisherAccountScope</a> FLootLockerFileConfig::publisher_account_scope</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The login publisher-account requests are made through. </p>
+<p>Left as not_set when the file does not name one, which is the pre-publisher-account behaviour: any login may complete a lease and the redirect stays on /connect. </p>
 
 </div>
 </div>

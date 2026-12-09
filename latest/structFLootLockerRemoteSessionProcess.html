@@ -61,7 +61,7 @@
       </a>
       <span id="ll-topnav-divider" aria-hidden="true"></span>
       <a href="index.html" id="ll-topnav-product">Unreal SDK</a>
-      <span id="ll-topnav-version">v11.2.0</span>
+      <span id="ll-topnav-version">v11.2.1</span>
       <a href="https://github.com/lootlocker/unreal-sdk" target="_blank"
          rel="noopener noreferrer" id="ll-topnav-github" aria-label="GitHub repository">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
@@ -139,7 +139,7 @@ function llToggleDark() {
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="lootlocker-logo.png"/></td>
   <td id="projectalign">
-   <div id="projectname">LootLocker Unreal SDK<span id="projectnumber">&#160;11.2.0</span>
+   <div id="projectname">LootLocker Unreal SDK<span id="projectnumber">&#160;11.2.1</span>
    </div>
    <div id="projectbrief">Game backend SDK for Unreal Engine</div>
   </td>
@@ -216,6 +216,30 @@ $(function() {
 <div class="contents">
 
 <p><code>#include &lt;<a class="el" href="LootLockerRemoteSessionRequestHandler_8h_source.html">LootLockerRemoteSessionRequestHandler.h</a>&gt;</code></p>
+<div class="dynheader">
+Collaboration diagram for FLootLockerRemoteSessionProcess:</div>
+<div class="dyncontent">
+<div class="center"><img src="structFLootLockerRemoteSessionProcess__coll__graph.png" border="0" usemap="#aFLootLockerRemoteSessionProcess_coll__map" loading="lazy" alt="Collaboration graph"/></div>
+<map name="aFLootLockerRemoteSessionProcess_coll__map" id="aFLootLockerRemoteSessionProcess_coll__map">
+<area shape="rect" title=" " alt="" coords="200,596,401,641"/>
+<area shape="rect" href="structFLootLockerStartRemoteSessionResponse.html" title="Response returned when remote session polling completes, containing the lease status and,..." alt="" coords="185,478,416,523"/>
+<area shape="poly" title=" " alt="" coords="303,537,303,597,298,594,299,541"/>
+<area shape="rect" href="structFLootLockerAuthenticationResponse.html" title=" " alt="" coords="204,384,398,429"/>
+<area shape="poly" title=" " alt="" coords="302,443,303,479,298,477,299,447"/>
+<area shape="rect" href="structFLootLockerAuthResponse.html" title=" " alt="" coords="94,284,286,311"/>
+<area shape="poly" title=" " alt="" coords="215,320,281,383,276,384,214,325"/>
+<area shape="rect" href="structFLootLockerResponse.html" title="Base response struct — every SDK callback receives a struct that derives from this." alt="" coords="109,207,271,234"/>
+<area shape="poly" title=" " alt="" coords="191,247,193,284,187,283,189,252"/>
+<area shape="rect" href="structFLootLockerErrorData.html" title=" " alt="" coords="5,106,167,134"/>
+<area shape="poly" title=" " alt="" coords="110,142,179,205,174,207,111,147"/>
+<area shape="rect" href="structFLootLockerBanInfo.html" title="Details about a player&#39;s active ban." alt="" coords="11,5,161,33"/>
+<area shape="poly" title=" " alt="" coords="86,46,89,106,83,105,86,51"/>
+<area shape="rect" href="structFLootLockerRequestContext.html" title=" " alt="" coords="191,106,394,134"/>
+<area shape="poly" title=" " alt="" coords="267,147,206,208,202,204,270,142"/>
+<area shape="rect" href="structFLootLockerLevelThresholds.html" title=" " alt="" coords="310,284,515,311"/>
+<area shape="poly" title=" " alt="" coords="390,321,325,386,322,382,386,324"/>
+</map>
+<center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -226,13 +250,13 @@ Data Fields</h2></td></tr>
 <tr class="memitem:ac7f4abaf1c83f10f10dce8cf689c3087" id="r_ac7f4abaf1c83f10f10dce8cf689c3087"><td class="memItemLeft" align="right" valign="top">FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac7f4abaf1c83f10f10dce8cf689c3087">LeaseCode</a> = &quot;&quot;</td></tr>
 <tr class="memitem:a2cbb05dffd8c2dd8e926241369dedff6" id="r_a2cbb05dffd8c2dd8e926241369dedff6"><td class="memItemLeft" align="right" valign="top">FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2cbb05dffd8c2dd8e926241369dedff6">LeaseNonce</a> = &quot;&quot;</td></tr>
 <tr class="memitem:adcaf3e86abcce3cb4396798c25504007" id="r_adcaf3e86abcce3cb4396798c25504007"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__RemoteSessions.html#gafbf5579027e972d12305aec3ce9afc38">ELootLockerRemoteSessionLeaseStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adcaf3e86abcce3cb4396798c25504007">LastUpdatedStatus</a> = <a class="el" href="group__RemoteSessions.html#ggafbf5579027e972d12305aec3ce9afc38ad7c8c85bf79bbe1b7188497c32c3b0ca">ELootLockerRemoteSessionLeaseStatus::Failed</a></td></tr>
-<tr class="memitem:a5572d06d3ebac3fb2abd3805870322df" id="r_a5572d06d3ebac3fb2abd3805870322df"><td class="memItemLeft" align="right" valign="top"><a class="el" href="LootLockerPublisherAccountRequestHandler_8h.html#abefac04d6e9ac774b10f044e82653190">ELootLockerPublisherAccountScopeKind</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5572d06d3ebac3fb2abd3805870322df">LoginKind</a> = <a class="el" href="LootLockerPublisherAccountRequestHandler_8h.html#abefac04d6e9ac774b10f044e82653190a0de8ddf24fd4424e2a0d29a21de4880e">ELootLockerPublisherAccountScopeKind::not_set</a></td></tr>
+<tr class="memitem:a5572d06d3ebac3fb2abd3805870322df" id="r_a5572d06d3ebac3fb2abd3805870322df"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__Init.html#gabefac04d6e9ac774b10f044e82653190">ELootLockerPublisherAccountScopeKind</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5572d06d3ebac3fb2abd3805870322df">LoginKind</a> = <a class="el" href="group__Init.html#ggabefac04d6e9ac774b10f044e82653190a0de8ddf24fd4424e2a0d29a21de4880e">ELootLockerPublisherAccountScopeKind::not_set</a></td></tr>
 <tr class="memitem:a957c095cb8cef1f261a2d1b6d1f1708f" id="r_a957c095cb8cef1f261a2d1b6d1f1708f"><td class="memItemLeft" align="right" valign="top">FDateTime&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a957c095cb8cef1f261a2d1b6d1f1708f">LeasingProcessTimeoutTime</a></td></tr>
 <tr class="memitem:a522782f071de0e1f71b9e0d1d918ab99" id="r_a522782f071de0e1f71b9e0d1d918ab99"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a522782f071de0e1f71b9e0d1d918ab99">PollingIntervalSeconds</a> = 1.0f</td></tr>
 <tr class="memitem:a683a6b5c992ab98fc1ca7e64295a3ad4" id="r_a683a6b5c992ab98fc1ca7e64295a3ad4"><td class="memItemLeft" align="right" valign="top">FDateTime&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a683a6b5c992ab98fc1ca7e64295a3ad4">LastUpdatedAt</a></td></tr>
 <tr class="memitem:a22a78929bd449c063b9dff4e5b351e15" id="r_a22a78929bd449c063b9dff4e5b351e15"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a22a78929bd449c063b9dff4e5b351e15">Retries</a> = 0</td></tr>
-<tr class="memitem:a1ae7e38f7e60775390c75b6cf596c2b4" id="r_a1ae7e38f7e60775390c75b6cf596c2b4"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1ae7e38f7e60775390c75b6cf596c2b4">ShouldCancel</a> = false</td></tr>
 <tr class="memitem:a105258cb5190202596529b739405f8d0" id="r_a105258cb5190202596529b739405f8d0"><td class="memItemLeft" align="right" valign="top">FTimerHandle&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a105258cb5190202596529b739405f8d0">RemoteSessionProcessTimerHandle</a></td></tr>
+<tr class="memitem:a04100262f8fb7641fc2be716f49a1d58" id="r_a04100262f8fb7641fc2be716f49a1d58"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__RemoteSessions.html#ga96de587a95360c9590cd82c47d430b60">FLootLockerStartRemoteSessionResponseDelegate</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a04100262f8fb7641fc2be716f49a1d58">OnComplete</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
@@ -338,7 +362,21 @@ Static Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="LootLockerPublisherAccountRequestHandler_8h.html#abefac04d6e9ac774b10f044e82653190">ELootLockerPublisherAccountScopeKind</a> FLootLockerRemoteSessionProcess::LoginKind = <a class="el" href="LootLockerPublisherAccountRequestHandler_8h.html#abefac04d6e9ac774b10f044e82653190a0de8ddf24fd4424e2a0d29a21de4880e">ELootLockerPublisherAccountScopeKind::not_set</a></td>
+          <td class="memname"><a class="el" href="group__Init.html#gabefac04d6e9ac774b10f044e82653190">ELootLockerPublisherAccountScopeKind</a> FLootLockerRemoteSessionProcess::LoginKind = <a class="el" href="group__Init.html#ggabefac04d6e9ac774b10f044e82653190a0de8ddf24fd4424e2a0d29a21de4880e">ELootLockerPublisherAccountScopeKind::not_set</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a04100262f8fb7641fc2be716f49a1d58" name="a04100262f8fb7641fc2be716f49a1d58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04100262f8fb7641fc2be716f49a1d58">&#9670;&#160;</a></span>OnComplete</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__RemoteSessions.html#ga96de587a95360c9590cd82c47d430b60">FLootLockerStartRemoteSessionResponseDelegate</a> FLootLockerRemoteSessionProcess::OnComplete</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -405,20 +443,6 @@ Static Public Attributes</h2></td></tr>
 <span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
   </tr>
 </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a1ae7e38f7e60775390c75b6cf596c2b4" name="a1ae7e38f7e60775390c75b6cf596c2b4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1ae7e38f7e60775390c75b6cf596c2b4">&#9670;&#160;</a></span>ShouldCancel</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool FLootLockerRemoteSessionProcess::ShouldCancel = false</td>
-        </tr>
-      </table>
 </div><div class="memdoc">
 
 </div>

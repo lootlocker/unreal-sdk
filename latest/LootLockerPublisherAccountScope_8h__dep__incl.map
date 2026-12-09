@@ -1,0 +1,15 @@
+<map id="LootLockerSDK/Source/LootLockerSDK/Public/LootLockerPublisherAccountScope.h" name="LootLockerSDK/Source/LootLockerSDK/Public/LootLockerPublisherAccountScope.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="182,5,440,67"/>
+<area shape="rect" id="Node000002" href="$LootLockerPublisherAccountRequestHandler_8h.html" title=" " alt="" coords="201,115,421,194"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="312,80,313,116,309,113,310,85"/>
+<area shape="rect" id="Node000005" href="$LootLockerRemoteSessionRequestHandler_8h.html" title=" " alt="" coords="445,115,705,194"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="394,71,489,114,484,115,393,76"/>
+<area shape="rect" id="Node000006" href="$LootLockerFileConfig_8h.html" title=" " alt="" coords="5,124,177,185"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="239,77,150,125,147,121,242,73"/>
+<area shape="rect" id="Node000003" href="$LootLockerConfig_8h.html" title=" " alt="" coords="122,242,289,303"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="268,204,234,243,231,239,263,206"/>
+<area shape="rect" id="Node000004" href="$LootLockerSDKManager_8h.html" title=" " alt="" coords="321,242,512,303"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="357,203,392,242,386,241,355,208"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="513,202,459,244,456,239,508,204"/>
+<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="132,194,178,241,173,242,130,199"/>
+</map>

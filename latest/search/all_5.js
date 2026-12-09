@@ -35,7 +35,7 @@ var searchData=
   ['elootlockerorderassetlistby_32',['ELootLockerOrderAssetListBy',['../group__Assets.html#ga2b2f1454f93df8f92665e355ce9b179e',1,'LootLockerAssetsRequestHandler.h']]],
   ['elootlockerorderassetlistdirection_33',['ELootLockerOrderAssetListDirection',['../group__Assets.html#ga818e8fd802b77963e278cde865749bde',1,'LootLockerAssetsRequestHandler.h']]],
   ['elootlockerplayerdatalookupidtype_34',['ELootLockerPlayerDataLookupIdType',['../group__Player.html#ga3ddeac62fd1e00996ae918cf2f732625',1,'LootLockerPlayerRequestHandler.h']]],
-  ['elootlockerpublisheraccountscopekind_35',['ELootLockerPublisherAccountScopeKind',['../LootLockerPublisherAccountRequestHandler_8h.html#abefac04d6e9ac774b10f044e82653190',1,'LootLockerPublisherAccountRequestHandler.h']]],
+  ['elootlockerpublisheraccountscopekind_35',['ELootLockerPublisherAccountScopeKind',['../group__Init.html#gabefac04d6e9ac774b10f044e82653190',1,'LootLockerPublisherAccountScope.h']]],
   ['elootlockerreferralqualifier_36',['ELootLockerReferralQualifier',['../group__Referrals.html#gaf3f490f189e81e79b9bc6bef24365fd1',1,'LootLockerReferralRequestHandler.h']]],
   ['elootlockerreferralstatus_37',['ELootLockerReferralStatus',['../group__Referrals.html#ga6699c2a7ca939729ba16e5b2c265088e',1,'LootLockerReferralRequestHandler.h']]],
   ['elootlockerrefundinventoryeventaction_38',['ELootLockerRefundInventoryEventAction',['../group__Purchasing.html#ga0c28d2d074ad7998a1d90dd37980acd4',1,'LootLockerPurchasesRequestHandler.h']]],

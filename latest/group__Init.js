@@ -7,6 +7,11 @@ var group__Init =
       [ "ELootLockerMultiUserSessionMode::SingleSession", "group__Init.html#ggab6cbfe9c0c8733469624132e5afda1a5a7f38d7b441417b213701c616f7641745", null ],
       [ "ELootLockerMultiUserSessionMode::ProfileSwitching", "group__Init.html#ggab6cbfe9c0c8733469624132e5afda1a5a3546c7aab79502bed91131c4ca4df08c", null ]
     ] ],
+    [ "ELootLockerPublisherAccountScopeKind", "group__Init.html#gabefac04d6e9ac774b10f044e82653190", [
+      [ "ELootLockerPublisherAccountScopeKind::not_set", "group__Init.html#ggabefac04d6e9ac774b10f044e82653190a0de8ddf24fd4424e2a0d29a21de4880e", null ],
+      [ "ELootLockerPublisherAccountScopeKind::publisher", "group__Init.html#ggabefac04d6e9ac774b10f044e82653190a52aded165360352a0f5857571d96d68f", null ],
+      [ "ELootLockerPublisherAccountScopeKind::franchise", "group__Init.html#ggabefac04d6e9ac774b10f044e82653190a0ec7bd10ef5d2c99e7121241f8f12d1f", null ]
+    ] ],
     [ "ULootLockerConfig", "classULootLockerConfig.html", [
       [ "DisableFileLogging", "classULootLockerConfig.html#a85fd117e721e4c16882df311db88d6ed", null ],
       [ "EnableFileLogging", "classULootLockerConfig.html#aebe068653a78444e25c0eb591b489012", null ],
@@ -49,6 +54,7 @@ var group__Init =
     [ "FLootLockerFileConfig", "structFLootLockerFileConfig.html", [
       [ "allow_token_refresh", "structFLootLockerFileConfig.html#a811de4fdd46212380d0c96e262120288", null ],
       [ "api_key", "structFLootLockerFileConfig.html#a4f69a2f2aa1f58724c1b910666b733fa", null ],
+      [ "bPublisherAccountScopeSpecified", "structFLootLockerFileConfig.html#abb46194eb2e4562b4826fe16848a9a91", null ],
       [ "domain_key", "structFLootLockerFileConfig.html#ad6534efd67f54b66fc318e8ae0fbd6ce", null ],
       [ "enable_file_logging", "structFLootLockerFileConfig.html#a97f5d478940b6d4ef5a29a5b9193c5fc", null ],
       [ "enable_presence", "structFLootLockerFileConfig.html#a3eb1643b36e88953b00681a37cd3d751", null ],
@@ -59,6 +65,11 @@ var group__Init =
       [ "log_level", "structFLootLockerFileConfig.html#a8bc147b2c8c0de403e1ac4c883af0c7b", null ],
       [ "log_outside_of_editor", "structFLootLockerFileConfig.html#a5606a5cd4870b80b6a41841bd9597053", null ],
       [ "multi_user_session_mode", "structFLootLockerFileConfig.html#a85ca0f7fe6f6651fa15bf31353053d8a", null ],
+      [ "publisher_account_scope", "structFLootLockerFileConfig.html#a54ebcd835615666bcef4cc640fb4e3a5", null ],
       [ "use_legacy_http_stack", "structFLootLockerFileConfig.html#a8d6caed5dc63ac5890ac0195f9d170f6", null ]
+    ] ],
+    [ "FLootLockerPublisherAccountScope", "structFLootLockerPublisherAccountScope.html", [
+      [ "Kind", "structFLootLockerPublisherAccountScope.html#a050e7463bb9c48c5257f640644bcce9f", null ],
+      [ "Scope_id", "structFLootLockerPublisherAccountScope.html#a946a661b5072a98bf0df9f17807d89dc", null ]
     ] ]
 ];

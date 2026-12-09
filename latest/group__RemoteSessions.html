@@ -61,7 +61,7 @@
       </a>
       <span id="ll-topnav-divider" aria-hidden="true"></span>
       <a href="index.html" id="ll-topnav-product">Unreal SDK</a>
-      <span id="ll-topnav-version">v11.2.0</span>
+      <span id="ll-topnav-version">v11.2.1</span>
       <a href="https://github.com/lootlocker/unreal-sdk" target="_blank"
          rel="noopener noreferrer" id="ll-topnav-github" aria-label="GitHub repository">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
@@ -139,7 +139,7 @@ function llToggleDark() {
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="lootlocker-logo.png"/></td>
   <td id="projectalign">
-   <div id="projectname">LootLocker Unreal SDK<span id="projectnumber">&#160;11.2.0</span>
+   <div id="projectname">LootLocker Unreal SDK<span id="projectnumber">&#160;11.2.1</span>
    </div>
    <div id="projectbrief">Game backend SDK for Unreal Engine</div>
   </td>
@@ -280,6 +280,23 @@ $(function() {
 </div><div class="memdoc">
 
 <p>C++ response delegate for receiving the finalized remote session data (whether successful or not). </p>
+
+</div>
+</div>
+<a id="gaa75ef3cfc5034a89ab21b3d5202bd419" name="gaa75ef3cfc5034a89ab21b3d5202bd419"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa75ef3cfc5034a89ab21b3d5202bd419">&#9670;&#160;</a></span>FOnRemoteSessionProcessRegistered</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void(* FOnRemoteSessionProcessRegistered) (const FString &amp;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Called with the process id as soon as the process is registered, before any superseded process is notified. </p>
+<p>Supersede notifications run user callbacks synchronously, and such a callback may start a session of its own, which cancels the process started here. Without this hook the caller would only learn its id from the return value, which is assigned after those callbacks have already run, so a terminal event could be delivered with an empty or stale id. </p>
 
 </div>
 </div>
@@ -598,6 +615,84 @@ A unique id for this request, use this to match callbacks to requests when you h
 
 </div>
 </div>
+<a id="ga4284345ae680167e6c5d7413b7a17b0a" name="ga4284345ae680167e6c5d7413b7a17b0a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4284345ae680167e6c5d7413b7a17b0a">&#9670;&#160;</a></span>StartRemoteSessionWithLogin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">FString ULootLockerSDKManager::StartRemoteSessionWithLogin </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__Init.html#gabefac04d6e9ac774b10f044e82653190">ELootLockerPublisherAccountScopeKind</a></td>          <td class="paramname"><span class="paramname"><em>LoginKind</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int64</td>          <td class="paramname"><span class="paramname"><em>LoginScopeId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#gaf967fe6c44736fdf3d46314c693d05c4">FLootLockerLeaseRemoteSessionResponseDelegate</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>RemoteSessionLeaseInformation</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#gae69adbcf18bc6cba03d6418e0fddcf5a">FLootLockerRemoteSessionStatusPollingResponseDelegate</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>RemoteSessionLeaseStatusUpdate</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#ga96de587a95360c9590cd82c47d430b60">FLootLockerStartRemoteSessionResponseDelegate</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>OnComplete</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>PollingIntervalSeconds</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1.0f</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>TimeOutAfterMinutes</em></span><span class="paramdefsep"> = </span><span class="paramdefval">5.0f</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__ConnectedAccounts.html#ga52ca2d9826a43c89fc5913c416e0894d">ELootLockerAccountProvider</a></td>          <td class="paramname"><span class="paramname"><em>Provider</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group__ConnectedAccounts.html#gga52ca2d9826a43c89fc5913c416e0894daadb831a7fdd83dd1e2a309ce7591dff8">ELootLockerAccountProvider::Guest</a></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Start a remote session lease process, naming the login the player is meant to use. </p>
+<p>This is the runtime override of the login the config names. The config is the default; call this when the game decides per session, for instance when the player picks which branded login to sign in through. A game can belong to more than one franchise scope, so the config default is a convenience rather than a constraint.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">LoginKind</td><td>The login the player is meant to use. not_set names no login: any login may complete the lease and the redirect stays on /connect. </td></tr>
+    <tr><td class="paramname">LoginScopeId</td><td>The franchise scope id. Required with LoginKind = franchise, ignored otherwise. </td></tr>
+    <tr><td class="paramname">RemoteSessionLeaseInformation</td><td>Called once with lease info for secondary device </td></tr>
+    <tr><td class="paramname">RemoteSessionLeaseStatusUpdate</td><td>Called periodically with status updates </td></tr>
+    <tr><td class="paramname">OnComplete</td><td>Called when process completes (success or failure) </td></tr>
+    <tr><td class="paramname">PollingIntervalSeconds</td><td>Optional: Status polling interval seconds </td></tr>
+    <tr><td class="paramname">TimeOutAfterMinutes</td><td>Optional: Max duration minutes before timeout </td></tr>
+    <tr><td class="paramname">Provider</td><td>Optional: Preloads the connection flow with which account provider to use for linking, so the user does not have to select it manually. Leave as Guest to let the user choose. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Remote session process id </dd>
+<dd>
+A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound </dd></dl>
+
+</div>
+</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Data Structures</h2></td></tr>
@@ -613,6 +708,8 @@ Typedefs</h2></td></tr>
 <tr class="memdesc:ga96de587a95360c9590cd82c47d430b60"><td class="mdescLeft">&#160;</td><td class="mdescRight">C++ response delegate for receiving the finalized remote session data (whether successful or not).  <br /></td></tr>
 <tr class="memitem:ga6bfc9efceec00bb874c9d4d454c65889" id="r_ga6bfc9efceec00bb874c9d4d454c65889"><td class="memItemLeft" align="right" valign="top">typedef void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga6bfc9efceec00bb874c9d4d454c65889">FLootLockerRefreshRemoteSessionResponseDelegate</a>) (<a class="el" href="structFLootLockerRefreshRemoteSessionResponse.html">FLootLockerRefreshRemoteSessionResponse</a>)</td></tr>
 <tr class="memdesc:ga6bfc9efceec00bb874c9d4d454c65889"><td class="mdescLeft">&#160;</td><td class="mdescRight">C++ response delegate for receiving the refreshed remote session.  <br /></td></tr>
+<tr class="memitem:gaa75ef3cfc5034a89ab21b3d5202bd419" id="r_gaa75ef3cfc5034a89ab21b3d5202bd419"><td class="memItemLeft" align="right" valign="top">typedef void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaa75ef3cfc5034a89ab21b3d5202bd419">FOnRemoteSessionProcessRegistered</a>) (const FString &amp;)</td></tr>
+<tr class="memdesc:gaa75ef3cfc5034a89ab21b3d5202bd419"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called with the process id as soon as the process is registered, before any superseded process is notified.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
@@ -637,6 +734,8 @@ Enumerations</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="memitem:ga6fb8fc36770a1da8045e797064933dda" id="r_ga6fb8fc36770a1da8045e797064933dda"><td class="memItemLeft" align="right" valign="top">static FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga6fb8fc36770a1da8045e797064933dda">ULootLockerSDKManager::StartRemoteSession</a> (const <a class="el" href="#gaf967fe6c44736fdf3d46314c693d05c4">FLootLockerLeaseRemoteSessionResponseDelegate</a> &amp;RemoteSessionLeaseInformation, const <a class="el" href="#gae69adbcf18bc6cba03d6418e0fddcf5a">FLootLockerRemoteSessionStatusPollingResponseDelegate</a> &amp;RemoteSessionLeaseStatusUpdate, const <a class="el" href="#ga96de587a95360c9590cd82c47d430b60">FLootLockerStartRemoteSessionResponseDelegate</a> &amp;OnComplete, float PollingIntervalSeconds=1.0f, float TimeOutAfterMinutes=5.0f, <a class="el" href="group__ConnectedAccounts.html#ga52ca2d9826a43c89fc5913c416e0894d">ELootLockerAccountProvider</a> Provider=<a class="el" href="group__ConnectedAccounts.html#gga52ca2d9826a43c89fc5913c416e0894daadb831a7fdd83dd1e2a309ce7591dff8">ELootLockerAccountProvider::Guest</a>)</td></tr>
 <tr class="memdesc:ga6fb8fc36770a1da8045e797064933dda"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start a remote session lease process.  <br /></td></tr>
+<tr class="memitem:ga4284345ae680167e6c5d7413b7a17b0a" id="r_ga4284345ae680167e6c5d7413b7a17b0a"><td class="memItemLeft" align="right" valign="top">static FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga4284345ae680167e6c5d7413b7a17b0a">ULootLockerSDKManager::StartRemoteSessionWithLogin</a> (<a class="el" href="group__Init.html#gabefac04d6e9ac774b10f044e82653190">ELootLockerPublisherAccountScopeKind</a> LoginKind, int64 LoginScopeId, const <a class="el" href="#gaf967fe6c44736fdf3d46314c693d05c4">FLootLockerLeaseRemoteSessionResponseDelegate</a> &amp;RemoteSessionLeaseInformation, const <a class="el" href="#gae69adbcf18bc6cba03d6418e0fddcf5a">FLootLockerRemoteSessionStatusPollingResponseDelegate</a> &amp;RemoteSessionLeaseStatusUpdate, const <a class="el" href="#ga96de587a95360c9590cd82c47d430b60">FLootLockerStartRemoteSessionResponseDelegate</a> &amp;OnComplete, float PollingIntervalSeconds=1.0f, float TimeOutAfterMinutes=5.0f, <a class="el" href="group__ConnectedAccounts.html#ga52ca2d9826a43c89fc5913c416e0894d">ELootLockerAccountProvider</a> Provider=<a class="el" href="group__ConnectedAccounts.html#gga52ca2d9826a43c89fc5913c416e0894daadb831a7fdd83dd1e2a309ce7591dff8">ELootLockerAccountProvider::Guest</a>)</td></tr>
+<tr class="memdesc:ga4284345ae680167e6c5d7413b7a17b0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start a remote session lease process, naming the login the player is meant to use.  <br /></td></tr>
 <tr class="memitem:gaffd58086c4a7a0fbc9f071e2c1f504a8" id="r_gaffd58086c4a7a0fbc9f071e2c1f504a8"><td class="memItemLeft" align="right" valign="top">static FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaffd58086c4a7a0fbc9f071e2c1f504a8">ULootLockerSDKManager::StartRemoteSessionForLinking</a> (const FString &amp;ForPlayerWithUlid, const <a class="el" href="#gaf967fe6c44736fdf3d46314c693d05c4">FLootLockerLeaseRemoteSessionResponseDelegate</a> &amp;RemoteSessionLeaseInformation, const <a class="el" href="#gae69adbcf18bc6cba03d6418e0fddcf5a">FLootLockerRemoteSessionStatusPollingResponseDelegate</a> &amp;RemoteSessionLeaseStatusUpdate, const <a class="el" href="#ga96de587a95360c9590cd82c47d430b60">FLootLockerStartRemoteSessionResponseDelegate</a> &amp;OnComplete, float PollingIntervalSeconds=1.0f, float TimeOutAfterMinutes=5.0f, <a class="el" href="group__ConnectedAccounts.html#ga52ca2d9826a43c89fc5913c416e0894d">ELootLockerAccountProvider</a> Provider=<a class="el" href="group__ConnectedAccounts.html#gga52ca2d9826a43c89fc5913c416e0894daadb831a7fdd83dd1e2a309ce7591dff8">ELootLockerAccountProvider::Guest</a>)</td></tr>
 <tr class="memdesc:gaffd58086c4a7a0fbc9f071e2c1f504a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start a remote session lease process for linking into a specific player.  <br /></td></tr>
 <tr class="memitem:gae9152e8bc747cc8c43733eef0568c2fb" id="r_gae9152e8bc747cc8c43733eef0568c2fb"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gae9152e8bc747cc8c43733eef0568c2fb">ULootLockerSDKManager::CancelRemoteSessionProcess</a> (const FString &amp;ProcessID)</td></tr>
