@@ -6,6 +6,7 @@
 #include "CoreMinimal.h"
 #include "LootLockerAuthenticationRequestHandler.h"
 #include "LootLockerResponse.h"
+#include "LootLockerPublisherAccountScope.h"
 #include "TimerManager.h"
 #include "Kismet/BlueprintAsyncActionBase.h"
 #include "LootLockerSDK/Private/Utils/LootLockerUtilities.h"
