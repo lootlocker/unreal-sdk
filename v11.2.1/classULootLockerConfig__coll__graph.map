@@ -1,0 +1,7 @@
+<map id="ULootLockerConfig" name="ULootLockerConfig">
+<area shape="rect" id="Node000001" title=" " alt="" coords="54,123,196,151"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,14,79,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="63,52,117,121,112,123,60,56"/>
+<area shape="rect" id="Node000003" href="$structFLootLockerPublisherAccountScope.html" title="The optional pair that names the login a publisher&#45;account request is made through." alt="" coords="103,5,314,50"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="185,62,137,125,133,121,180,63"/>
+</map>

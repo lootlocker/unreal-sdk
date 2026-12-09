@@ -1,0 +1,743 @@
+<!-- HTML header for doxygen 1.15.0-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>LootLocker Unreal SDK: ULootLockerPublisherAccountRequestHandler Class Reference</title>
+<link rel="canonical" href="https://ref.lootlocker.com/unreal/latest/classULootLockerPublisherAccountRequestHandler.html"/>
+<meta name="description" content="The publisher-account surface: one account per player per publisher, exchanged per game for a player session."/>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">var page_layout=1;</script>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+  $(function() { init_search(); });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="custom-layout-fixes.css" rel="stylesheet" type="text/css"/>
+<link href="lootlocker-theme.css" rel="stylesheet" type="text/css"/>
+<!-- Apply saved color scheme before first paint to prevent flash -->
+<script type="text/javascript">
+(function () {
+  try {
+    var saved = localStorage.getItem('ll-colorscheme');
+    var html = document.documentElement;
+    if (saved === 'dark') {
+      html.classList.remove('light-mode');
+      html.classList.add('dark-mode');
+    } else if (saved === 'light') {
+      html.classList.remove('dark-mode');
+      html.classList.add('light-mode');
+    }
+    // No saved pref: OS preference handled by CSS media query
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<!-- ================================================================
+     LootLocker top navigation bar
+     ================================================================ -->
+<nav id="ll-topnav" role="navigation" aria-label="LootLocker navigation">
+  <div id="ll-topnav-inner">
+    <!-- Left: logo + product name + section tabs -->
+    <div id="ll-topnav-left">
+      <a href="index.html" id="ll-topnav-logo-link"
+         aria-label="LootLocker Unreal SDK — home">
+        <img src="lootlocker-logo.png" alt="LootLocker" id="ll-topnav-logo-img"/>
+      </a>
+      <span id="ll-topnav-divider" aria-hidden="true"></span>
+      <a href="index.html" id="ll-topnav-product">Unreal SDK</a>
+      <span id="ll-topnav-version">v11.2.1</span>
+      <a href="https://github.com/lootlocker/unreal-sdk" target="_blank"
+         rel="noopener noreferrer" id="ll-topnav-github" aria-label="GitHub repository">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+             fill="currentColor" aria-hidden="true">
+          <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+        </svg>
+      </a>
+      <div id="ll-topnav-links">
+        <a href="https://ref.lootlocker.com/game" target="_blank"
+           rel="noopener noreferrer" class="ll-topnav-tab">Game API &#8599;</a>
+        <a href="https://console.lootlocker.com" target="_blank"
+           rel="noopener noreferrer" class="ll-topnav-tab">Console &#8599;</a>
+        <a href="https://docs.lootlocker.com/" target="_blank"
+           rel="noopener noreferrer" class="ll-topnav-tab">Docs &#8599;</a>
+      </div>
+    </div>
+    <!-- Right: sign-up CTA + dark mode toggle -->
+    <div id="ll-topnav-right">
+      <a href="https://lootlocker.com/sign-up" target="_blank"
+         rel="noopener noreferrer" class="ll-topnav-signup">Sign Up</a>
+      <button id="ll-dark-toggle" type="button"
+              aria-label="Toggle dark mode" title="Toggle dark/light mode"
+              onclick="llToggleDark()">
+        <!-- Sun icon — shown in dark mode -->
+        <svg id="ll-icon-sun" xmlns="http://www.w3.org/2000/svg"
+             width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <!-- Moon icon — shown in light mode -->
+        <svg id="ll-icon-moon" xmlns="http://www.w3.org/2000/svg"
+             width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+<script type="text/javascript">
+function llToggleDark() {
+  var html = document.documentElement;
+  var isDark = html.classList.contains('dark-mode') ||
+               (!html.classList.contains('light-mode') &&
+                window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  if (isDark) {
+    html.classList.remove('dark-mode');
+    html.classList.add('light-mode');
+    try { localStorage.setItem('ll-colorscheme', 'light'); } catch (e) {}
+  } else {
+    html.classList.remove('light-mode');
+    html.classList.add('dark-mode');
+    try { localStorage.setItem('ll-colorscheme', 'dark'); } catch (e) {}
+  }
+}
+</script>
+<script type="text/javascript" src="version-picker.js" defer="defer"></script>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="lootlocker-logo.png"/></td>
+  <td id="projectalign">
+   <div id="projectname">LootLocker Unreal SDK<span id="projectnumber">&#160;11.2.1</span>
+   </div>
+   <div id="projectbrief">Game backend SDK for Unreal Engine</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('classULootLockerPublisherAccountRequestHandler.html','',''); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',false,false,'search.php','Search',true);
+});
+</script>
+<div id="main-nav"></div>
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><h1 class="title">ULootLockerPublisherAccountRequestHandler Class Reference</h1></div>
+</div><!--header-->
+<div class="contents">
+
+<p>The publisher-account surface: one account per player per publisher, exchanged per game for a player session.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="LootLockerPublisherAccountRequestHandler_8h_source.html">LootLockerPublisherAccountRequestHandler.h</a>&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for ULootLockerPublisherAccountRequestHandler:</div>
+<div class="dyncontent">
+<div class="center"><img src="classULootLockerPublisherAccountRequestHandler__inherit__graph.png" border="0" usemap="#aULootLockerPublisherAccountRequestHandler_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
+<map name="aULootLockerPublisherAccountRequestHandler_inherit__map" id="aULootLockerPublisherAccountRequestHandler_inherit__map">
+<area shape="rect" title="The publisher&#45;account surface: one account per player per publisher, exchanged per game for a player ..." alt="" coords="5,81,219,126"/>
+<area shape="rect" title=" " alt="" coords="75,5,149,33"/>
+<area shape="poly" title=" " alt="" coords="114,47,114,81,110,79,110,51"/>
+</map>
+<center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
+<div class="dynheader">
+Collaboration diagram for ULootLockerPublisherAccountRequestHandler:</div>
+<div class="dyncontent">
+<div class="center"><img src="classULootLockerPublisherAccountRequestHandler__coll__graph.png" border="0" usemap="#aULootLockerPublisherAccountRequestHandler_coll__map" loading="lazy" alt="Collaboration graph"/></div>
+<map name="aULootLockerPublisherAccountRequestHandler_coll__map" id="aULootLockerPublisherAccountRequestHandler_coll__map">
+<area shape="rect" title="The publisher&#45;account surface: one account per player per publisher, exchanged per game for a player ..." alt="" coords="5,81,219,126"/>
+<area shape="rect" title=" " alt="" coords="75,5,149,33"/>
+<area shape="poly" title=" " alt="" coords="114,47,114,81,110,79,110,51"/>
+</map>
+<center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:ac2631ec95157880867ad8447ac943819" id="r_ac2631ec95157880867ad8447ac943819"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac2631ec95157880867ad8447ac943819">ResolveGameId</a> (const TFunction&lt; void(int64 GameId, bool bSuccess)&gt; &amp;OnResolved)</td></tr>
+<tr class="memdesc:ac2631ec95157880867ad8447ac943819"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolve the legacy game id of the configured game, or answer an empty string when it cannot be resolved.  <br /></td></tr>
+<tr class="memitem:a6be92d5b76bb8631fcb5703527bc83dc" id="r_a6be92d5b76bb8631fcb5703527bc83dc"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6be92d5b76bb8631fcb5703527bc83dc">IsDevelopmentMode</a> ()</td></tr>
+<tr class="memdesc:a6be92d5b76bb8631fcb5703527bc83dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the configured API key names the development game.  <br /></td></tr>
+<tr class="memitem:a21598b792c7feac16af5e2e3c3d689e7" id="r_a21598b792c7feac16af5e2e3c3d689e7"><td class="memItemLeft" align="right" valign="top">static FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a21598b792c7feac16af5e2e3c3d689e7">PublisherAccountSignUp</a> (const <a class="el" href="structFLootLockerPublisherAccountSignUpRequest.html">FLootLockerPublisherAccountSignUpRequest</a> &amp;Request, const <a class="el" href="LootLockerPublisherAccountRequestHandler_8h.html#ae012edcf89d6993473383477eed017ae">FLootLockerPublisherAccountSignUpResponseDelegate</a> &amp;OnCompletedRequest)</td></tr>
+<tr class="memitem:aa2737a6b81cc96dd6d01deaa0722f25d" id="r_aa2737a6b81cc96dd6d01deaa0722f25d"><td class="memItemLeft" align="right" valign="top">static FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa2737a6b81cc96dd6d01deaa0722f25d">PublisherAccountLogin</a> (const <a class="el" href="structFLootLockerPublisherAccountLoginRequest.html">FLootLockerPublisherAccountLoginRequest</a> &amp;Request, const <a class="el" href="LootLockerPublisherAccountRequestHandler_8h.html#a09023db7ea55f4920678e85087ed451f">FLootLockerPublisherAccountSessionResponseDelegate</a> &amp;OnCompletedRequest)</td></tr>
+<tr class="memitem:ab87bbf508d94ab9951510f117a38e9a6" id="r_ab87bbf508d94ab9951510f117a38e9a6"><td class="memItemLeft" align="right" valign="top">static FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab87bbf508d94ab9951510f117a38e9a6">PublisherAccountRequestVerification</a> (const <a class="el" href="structFLootLockerPublisherAccountRequestVerificationRequest.html">FLootLockerPublisherAccountRequestVerificationRequest</a> &amp;Request, const <a class="el" href="LootLockerResponse_8h.html#a5d3509fd52be6960e390df86b764fcdb">FLootLockerDefaultDelegate</a> &amp;OnCompletedRequest)</td></tr>
+<tr class="memitem:ada56bfbe7a129b23a9c4da6febcdc4a2" id="r_ada56bfbe7a129b23a9c4da6febcdc4a2"><td class="memItemLeft" align="right" valign="top">static FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ada56bfbe7a129b23a9c4da6febcdc4a2">PublisherAccountConfirmVerification</a> (const FString &amp;Token, const <a class="el" href="LootLockerResponse_8h.html#a5d3509fd52be6960e390df86b764fcdb">FLootLockerDefaultDelegate</a> &amp;OnCompletedRequest)</td></tr>
+<tr class="memitem:a9713163e23fc01115ff4e49069dd487f" id="r_a9713163e23fc01115ff4e49069dd487f"><td class="memItemLeft" align="right" valign="top">static FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9713163e23fc01115ff4e49069dd487f">PublisherAccountRequestPasswordReset</a> (const <a class="el" href="structFLootLockerPublisherAccountRequestPasswordResetRequest.html">FLootLockerPublisherAccountRequestPasswordResetRequest</a> &amp;Request, const <a class="el" href="LootLockerResponse_8h.html#a5d3509fd52be6960e390df86b764fcdb">FLootLockerDefaultDelegate</a> &amp;OnCompletedRequest)</td></tr>
+<tr class="memitem:a6b10e33000f8f5c9fa4ea40fcb23fbeb" id="r_a6b10e33000f8f5c9fa4ea40fcb23fbeb"><td class="memItemLeft" align="right" valign="top">static FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6b10e33000f8f5c9fa4ea40fcb23fbeb">PublisherAccountConfirmPasswordReset</a> (const FString &amp;Token, const FString &amp;Password, const <a class="el" href="LootLockerResponse_8h.html#a5d3509fd52be6960e390df86b764fcdb">FLootLockerDefaultDelegate</a> &amp;OnCompletedRequest)</td></tr>
+<tr class="memitem:a72cc60506972c148b4719a57cf402765" id="r_a72cc60506972c148b4719a57cf402765"><td class="memItemLeft" align="right" valign="top">static FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a72cc60506972c148b4719a57cf402765">PublisherAccountRequestMagicLink</a> (const <a class="el" href="structFLootLockerPublisherAccountRequestMagicLinkRequest.html">FLootLockerPublisherAccountRequestMagicLinkRequest</a> &amp;Request, const <a class="el" href="LootLockerResponse_8h.html#a5d3509fd52be6960e390df86b764fcdb">FLootLockerDefaultDelegate</a> &amp;OnCompletedRequest)</td></tr>
+<tr class="memitem:a5047971b89d683af54763f46e95845e9" id="r_a5047971b89d683af54763f46e95845e9"><td class="memItemLeft" align="right" valign="top">static FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5047971b89d683af54763f46e95845e9">PublisherAccountConfirmMagicLink</a> (const FString &amp;Token, const <a class="el" href="LootLockerPublisherAccountRequestHandler_8h.html#a09023db7ea55f4920678e85087ed451f">FLootLockerPublisherAccountSessionResponseDelegate</a> &amp;OnCompletedRequest)</td></tr>
+<tr class="memitem:a2590f837e3690d1323878976799b0937" id="r_a2590f837e3690d1323878976799b0937"><td class="memItemLeft" align="right" valign="top">static FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2590f837e3690d1323878976799b0937">PublisherAccountExchangeSession</a> (const FString &amp;PublisherToken, const FString &amp;GameVersion, const <a class="el" href="LootLockerPublisherAccountRequestHandler_8h.html#a708aa3a1819014b41e20698e670d3a50">FLootLockerPublisherAccountExchangeSessionResponseDelegate</a> &amp;OnCompletedRequest)</td></tr>
+<tr class="memitem:abddafe07454a0e296b62f7e57051785a" id="r_abddafe07454a0e296b62f7e57051785a"><td class="memItemLeft" align="right" valign="top">static FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abddafe07454a0e296b62f7e57051785a">PublisherAccountRevokeSession</a> (const FString &amp;PublisherToken, const <a class="el" href="LootLockerResponse_8h.html#a5d3509fd52be6960e390df86b764fcdb">FLootLockerDefaultDelegate</a> &amp;OnCompletedRequest)</td></tr>
+<tr class="memitem:ad5b5dd58c1023c97c824a0f602c71785" id="r_ad5b5dd58c1023c97c824a0f602c71785"><td class="memItemLeft" align="right" valign="top">static FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad5b5dd58c1023c97c824a0f602c71785">PublisherAccountListSessions</a> (const FString &amp;PublisherToken, const <a class="el" href="LootLockerPublisherAccountRequestHandler_8h.html#ac16209e67eaadde7033976445d740a56">FLootLockerPublisherAccountListSessionsResponseDelegate</a> &amp;OnCompletedRequest)</td></tr>
+<tr class="memitem:ae7256dd4dcc47e6b478e99f211e62e8d" id="r_ae7256dd4dcc47e6b478e99f211e62e8d"><td class="memItemLeft" align="right" valign="top">static FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae7256dd4dcc47e6b478e99f211e62e8d">PublisherAccountDeleteAccount</a> (const FString &amp;PublisherToken, const <a class="el" href="LootLockerResponse_8h.html#a5d3509fd52be6960e390df86b764fcdb">FLootLockerDefaultDelegate</a> &amp;OnCompletedRequest)</td></tr>
+<tr class="memitem:aa4506e3b92c637fd0eb297156925ba85" id="r_aa4506e3b92c637fd0eb297156925ba85"><td class="memItemLeft" align="right" valign="top">static FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa4506e3b92c637fd0eb297156925ba85">PublisherAccountCompleteLease</a> (const FString &amp;LeaseCode, const FString &amp;PublisherToken, const FString &amp;Nonce, const <a class="el" href="LootLockerPublisherAccountRequestHandler_8h.html#a746463b45e4daab8834ab88d80c05717">FLootLockerPublisherAccountCompleteLeaseResponseDelegate</a> &amp;OnCompletedRequest)</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>The publisher-account surface: one account per player per publisher, exchanged per game for a player session. </p>
+<p>The routes sit at the domain root rather than under /game, and several optional fields must be omitted rather than sent as their zero value, so the bodies are serialized by hand. </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a6be92d5b76bb8631fcb5703527bc83dc" name="a6be92d5b76bb8631fcb5703527bc83dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6be92d5b76bb8631fcb5703527bc83dc">&#9670;&#160;</a></span>IsDevelopmentMode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ULootLockerPublisherAccountRequestHandler::IsDevelopmentMode </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether the configured API key names the development game. </p>
+
+</div>
+</div>
+<a id="aa4506e3b92c637fd0eb297156925ba85" name="aa4506e3b92c637fd0eb297156925ba85"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4506e3b92c637fd0eb297156925ba85">&#9670;&#160;</a></span>PublisherAccountCompleteLease()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">FString ULootLockerPublisherAccountRequestHandler::PublisherAccountCompleteLease </td>
+          <td>(</td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em>LeaseCode</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em>PublisherToken</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em>Nonce</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="LootLockerPublisherAccountRequestHandler_8h.html#a746463b45e4daab8834ab88d80c05717">FLootLockerPublisherAccountCompleteLeaseResponseDelegate</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>OnCompletedRequest</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5047971b89d683af54763f46e95845e9" name="a5047971b89d683af54763f46e95845e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5047971b89d683af54763f46e95845e9">&#9670;&#160;</a></span>PublisherAccountConfirmMagicLink()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">FString ULootLockerPublisherAccountRequestHandler::PublisherAccountConfirmMagicLink </td>
+          <td>(</td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em>Token</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="LootLockerPublisherAccountRequestHandler_8h.html#a09023db7ea55f4920678e85087ed451f">FLootLockerPublisherAccountSessionResponseDelegate</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>OnCompletedRequest</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6b10e33000f8f5c9fa4ea40fcb23fbeb" name="a6b10e33000f8f5c9fa4ea40fcb23fbeb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b10e33000f8f5c9fa4ea40fcb23fbeb">&#9670;&#160;</a></span>PublisherAccountConfirmPasswordReset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">FString ULootLockerPublisherAccountRequestHandler::PublisherAccountConfirmPasswordReset </td>
+          <td>(</td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em>Token</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em>Password</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="LootLockerResponse_8h.html#a5d3509fd52be6960e390df86b764fcdb">FLootLockerDefaultDelegate</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>OnCompletedRequest</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ada56bfbe7a129b23a9c4da6febcdc4a2" name="ada56bfbe7a129b23a9c4da6febcdc4a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada56bfbe7a129b23a9c4da6febcdc4a2">&#9670;&#160;</a></span>PublisherAccountConfirmVerification()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">FString ULootLockerPublisherAccountRequestHandler::PublisherAccountConfirmVerification </td>
+          <td>(</td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em>Token</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="LootLockerResponse_8h.html#a5d3509fd52be6960e390df86b764fcdb">FLootLockerDefaultDelegate</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>OnCompletedRequest</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae7256dd4dcc47e6b478e99f211e62e8d" name="ae7256dd4dcc47e6b478e99f211e62e8d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7256dd4dcc47e6b478e99f211e62e8d">&#9670;&#160;</a></span>PublisherAccountDeleteAccount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">FString ULootLockerPublisherAccountRequestHandler::PublisherAccountDeleteAccount </td>
+          <td>(</td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em>PublisherToken</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="LootLockerResponse_8h.html#a5d3509fd52be6960e390df86b764fcdb">FLootLockerDefaultDelegate</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>OnCompletedRequest</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2590f837e3690d1323878976799b0937" name="a2590f837e3690d1323878976799b0937"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2590f837e3690d1323878976799b0937">&#9670;&#160;</a></span>PublisherAccountExchangeSession()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">FString ULootLockerPublisherAccountRequestHandler::PublisherAccountExchangeSession </td>
+          <td>(</td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em>PublisherToken</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em>GameVersion</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="LootLockerPublisherAccountRequestHandler_8h.html#a708aa3a1819014b41e20698e670d3a50">FLootLockerPublisherAccountExchangeSessionResponseDelegate</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>OnCompletedRequest</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad5b5dd58c1023c97c824a0f602c71785" name="ad5b5dd58c1023c97c824a0f602c71785"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5b5dd58c1023c97c824a0f602c71785">&#9670;&#160;</a></span>PublisherAccountListSessions()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">FString ULootLockerPublisherAccountRequestHandler::PublisherAccountListSessions </td>
+          <td>(</td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em>PublisherToken</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="LootLockerPublisherAccountRequestHandler_8h.html#ac16209e67eaadde7033976445d740a56">FLootLockerPublisherAccountListSessionsResponseDelegate</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>OnCompletedRequest</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa2737a6b81cc96dd6d01deaa0722f25d" name="aa2737a6b81cc96dd6d01deaa0722f25d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2737a6b81cc96dd6d01deaa0722f25d">&#9670;&#160;</a></span>PublisherAccountLogin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">FString ULootLockerPublisherAccountRequestHandler::PublisherAccountLogin </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structFLootLockerPublisherAccountLoginRequest.html">FLootLockerPublisherAccountLoginRequest</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>Request</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="LootLockerPublisherAccountRequestHandler_8h.html#a09023db7ea55f4920678e85087ed451f">FLootLockerPublisherAccountSessionResponseDelegate</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>OnCompletedRequest</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a72cc60506972c148b4719a57cf402765" name="a72cc60506972c148b4719a57cf402765"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72cc60506972c148b4719a57cf402765">&#9670;&#160;</a></span>PublisherAccountRequestMagicLink()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">FString ULootLockerPublisherAccountRequestHandler::PublisherAccountRequestMagicLink </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structFLootLockerPublisherAccountRequestMagicLinkRequest.html">FLootLockerPublisherAccountRequestMagicLinkRequest</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>Request</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="LootLockerResponse_8h.html#a5d3509fd52be6960e390df86b764fcdb">FLootLockerDefaultDelegate</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>OnCompletedRequest</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9713163e23fc01115ff4e49069dd487f" name="a9713163e23fc01115ff4e49069dd487f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9713163e23fc01115ff4e49069dd487f">&#9670;&#160;</a></span>PublisherAccountRequestPasswordReset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">FString ULootLockerPublisherAccountRequestHandler::PublisherAccountRequestPasswordReset </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structFLootLockerPublisherAccountRequestPasswordResetRequest.html">FLootLockerPublisherAccountRequestPasswordResetRequest</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>Request</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="LootLockerResponse_8h.html#a5d3509fd52be6960e390df86b764fcdb">FLootLockerDefaultDelegate</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>OnCompletedRequest</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab87bbf508d94ab9951510f117a38e9a6" name="ab87bbf508d94ab9951510f117a38e9a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab87bbf508d94ab9951510f117a38e9a6">&#9670;&#160;</a></span>PublisherAccountRequestVerification()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">FString ULootLockerPublisherAccountRequestHandler::PublisherAccountRequestVerification </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structFLootLockerPublisherAccountRequestVerificationRequest.html">FLootLockerPublisherAccountRequestVerificationRequest</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>Request</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="LootLockerResponse_8h.html#a5d3509fd52be6960e390df86b764fcdb">FLootLockerDefaultDelegate</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>OnCompletedRequest</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="abddafe07454a0e296b62f7e57051785a" name="abddafe07454a0e296b62f7e57051785a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abddafe07454a0e296b62f7e57051785a">&#9670;&#160;</a></span>PublisherAccountRevokeSession()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">FString ULootLockerPublisherAccountRequestHandler::PublisherAccountRevokeSession </td>
+          <td>(</td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em>PublisherToken</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="LootLockerResponse_8h.html#a5d3509fd52be6960e390df86b764fcdb">FLootLockerDefaultDelegate</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>OnCompletedRequest</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a21598b792c7feac16af5e2e3c3d689e7" name="a21598b792c7feac16af5e2e3c3d689e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21598b792c7feac16af5e2e3c3d689e7">&#9670;&#160;</a></span>PublisherAccountSignUp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">FString ULootLockerPublisherAccountRequestHandler::PublisherAccountSignUp </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structFLootLockerPublisherAccountSignUpRequest.html">FLootLockerPublisherAccountSignUpRequest</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>Request</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="LootLockerPublisherAccountRequestHandler_8h.html#ae012edcf89d6993473383477eed017ae">FLootLockerPublisherAccountSignUpResponseDelegate</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>OnCompletedRequest</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac2631ec95157880867ad8447ac943819" name="ac2631ec95157880867ad8447ac943819"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2631ec95157880867ad8447ac943819">&#9670;&#160;</a></span>ResolveGameId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ULootLockerPublisherAccountRequestHandler::ResolveGameId </td>
+          <td>(</td>
+          <td class="paramtype">const TFunction&lt; void(int64 GameId, bool bSuccess)&gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>OnResolved</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Resolve the legacy game id of the configured game, or answer an empty string when it cannot be resolved. </p>
+<p>The publisher-account doors that read an account name their game by legacy id, and the SDK has never exposed that concept. It is resolved from the configured API key through GetGameInfo and cached, so no publisher-account method has to ask the caller for it. </p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- HTML footer for doxygen 1.15.0-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="classULootLockerPublisherAccountRequestHandler.html">ULootLockerPublisherAccountRequestHandler</a></li>
+    <li class="footer">
+      Generated by <a href="https://www.doxygen.org/index.html">Doxygen</a> 1.15.0
+      &nbsp;&mdash;&nbsp;
+      <a href="https://lootlocker.com" target="_blank" rel="noopener noreferrer">LootLocker</a>
+    </li>
+  </ul>
+</div>
+<script src="nav-customization.js" type="text/javascript"></script>
+</body>
+</html>

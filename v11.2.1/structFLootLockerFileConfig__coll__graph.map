@@ -1,0 +1,5 @@
+<map id="FLootLockerFileConfig" name="FLootLockerFileConfig">
+<area shape="rect" id="Node000001" title="Data struct for the pre&#45;configured file config, loaded at startup from the &quot;&lt;PackageName&gt;PreConfig[&#45;&lt;..." alt="" coords="29,123,193,151"/>
+<area shape="rect" id="Node000002" href="$structFLootLockerPublisherAccountScope.html" title="The optional pair that names the login a publisher&#45;account request is made through." alt="" coords="5,5,217,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,64,114,124,108,122,109,67"/>
+</map>
