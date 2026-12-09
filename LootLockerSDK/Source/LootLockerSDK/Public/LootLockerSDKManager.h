@@ -761,6 +761,35 @@ public:
         ELootLockerAccountProvider Provider = ELootLockerAccountProvider::Guest);
 
     /**
+     Start a remote session lease process, naming the login the player is meant to use.
+
+     This is the runtime override of the login the config names. The config is the default; call
+     this when the game decides per session, for instance when the player picks which branded login
+     to sign in through. A game can belong to more than one franchise scope, so the config default
+     is a convenience rather than a constraint.
+
+     @param LoginKind The login the player is meant to use. not_set names no login: any login may complete the lease and the redirect stays on /connect.
+     @param LoginScopeId The franchise scope id. Required with LoginKind = franchise, ignored otherwise.
+     @param RemoteSessionLeaseInformation Called once with lease info for secondary device
+     @param RemoteSessionLeaseStatusUpdate Called periodically with status updates
+     @param OnComplete Called when process completes (success or failure)
+     @param PollingIntervalSeconds Optional: Status polling interval seconds
+     @param TimeOutAfterMinutes Optional: Max duration minutes before timeout
+     @param Provider Optional: Preloads the connection flow with which account provider to use for linking, so the user does not have to select it manually. Leave as Guest to let the user choose.
+     @return Remote session process id
+     @return A unique id for this request, use this to match callbacks to requests when you have multiple simultaneous requests outbound
+     */
+    static FString StartRemoteSessionWithLogin(
+        ELootLockerPublisherAccountScopeKind LoginKind,
+        int64 LoginScopeId,
+        const FLootLockerLeaseRemoteSessionResponseDelegate& RemoteSessionLeaseInformation,
+        const FLootLockerRemoteSessionStatusPollingResponseDelegate& RemoteSessionLeaseStatusUpdate,
+        const FLootLockerStartRemoteSessionResponseDelegate& OnComplete,
+        float PollingIntervalSeconds = 1.0f,
+        float TimeOutAfterMinutes = 5.0f,
+        ELootLockerAccountProvider Provider = ELootLockerAccountProvider::Guest);
+
+    /**
      Start a remote session lease process for linking into a specific player.
 
      @param ForPlayerWithUlid Player ULID to link into

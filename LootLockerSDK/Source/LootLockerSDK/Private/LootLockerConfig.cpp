@@ -249,6 +249,12 @@ TOptional<FLootLockerFileConfig> ULootLockerConfig::ParseFileConfigContent(const
         return {};
     }
 
+    // A USTRUCT cannot distinguish an absent field from one present with its default, so presence
+    // is recorded here while the raw JSON is still available. Without it, a file that omits the
+    // scope is indistinguishable from one that names not_set, and the two have different meanings:
+    // omission leaves the ini value alone, not_set clears it.
+    Config.bPublisherAccountScopeSpecified = JsonObject->HasField(TEXT("publisher_account_scope"));
+
     // api_key is the gating field — empty or missing means "inactive"
     if (Config.api_key.IsEmpty())
     {
@@ -306,11 +312,11 @@ void ULootLockerConfig::ApplyFileConfigIfPresent()
     {
         Config->GameVersion = FC.game_version;
     }
-    // Only applied when the file names a login. A USTRUCT cannot distinguish an absent field from one
-    // present with its default, so "not_set" is treated as "the file said nothing about the scope" and
-    // the ini value survives. That is the safe direction: an unset scope must never overwrite a
-    // configured one.
-    if (FC.publisher_account_scope.Kind != ELootLockerPublisherAccountScopeKind::not_set)
+    // Applied whenever the file names the scope, including an explicit not_set: a file that says
+    // not_set is asking to clear the scope, while a file that omits the field entirely must leave
+    // whatever the ini holds alone. Presence is recorded at parse time because a USTRUCT cannot
+    // distinguish an absent field from one present with its default.
+    if (FC.bPublisherAccountScopeSpecified)
     {
         Config->PublisherAccountScope = FC.publisher_account_scope;
     }

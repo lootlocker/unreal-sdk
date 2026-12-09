@@ -125,7 +125,36 @@ void FLootLockerFileConfigSpec::Define()
         TestEqual("multi_user_session_mode",      Config.multi_user_session_mode, FString(TEXT("SingleSession")));
         TestEqual("publisher_account_scope kind", Config.publisher_account_scope.Kind, ELootLockerPublisherAccountScopeKind::franchise);
         TestEqual("publisher_account_scope id",   Config.publisher_account_scope.Scope_id, static_cast<int64>(42));
+        TestTrue( "publisher_account_scope specified", Config.bPublisherAccountScopeSpecified);
         TestTrue( "use_legacy_http_stack",        Config.use_legacy_http_stack);
+    });
+
+    // -------------------------------------------------------------------------
+    // publisher_account_scope presence
+    //
+    // A USTRUCT cannot distinguish an absent field from one present with its default, so presence
+    // is recorded at parse time. The two cases have different meanings: omission leaves the ini
+    // value alone, an explicit not_set clears it.
+    // -------------------------------------------------------------------------
+
+    It("Records that an omitted publisher_account_scope was not specified", [this]()
+    {
+        const FString Json = TEXT(R"({"api_key":"key"})");
+        auto Result = ULootLockerConfig::ParseFileConfigContent(Json);
+        if (!TestTrue("TOptional should be set", Result.IsSet())) return;
+
+        TestFalse("publisher_account_scope specified", Result.GetValue().bPublisherAccountScopeSpecified);
+    });
+
+    It("Records that an explicit not_set publisher_account_scope was specified", [this]()
+    {
+        const FString Json = TEXT(R"({"api_key":"key","publisher_account_scope":{"kind":"not_set"}})");
+        auto Result = ULootLockerConfig::ParseFileConfigContent(Json);
+        if (!TestTrue("TOptional should be set", Result.IsSet())) return;
+
+        const FLootLockerFileConfig& Config = Result.GetValue();
+        TestTrue("publisher_account_scope specified", Config.bPublisherAccountScopeSpecified);
+        TestEqual("publisher_account_scope kind", Config.publisher_account_scope.Kind, ELootLockerPublisherAccountScopeKind::not_set);
     });
 
     // -------------------------------------------------------------------------

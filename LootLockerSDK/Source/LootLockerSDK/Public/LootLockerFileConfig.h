@@ -66,6 +66,17 @@ struct LOOTLOCKERSDK_API FLootLockerFileConfig
 	UPROPERTY()
 	FLootLockerPublisherAccountScope publisher_account_scope;
 
+	/**
+	 * Whether the file named publisher_account_scope at all.
+	 *
+	 * Set while parsing, because a USTRUCT cannot distinguish an absent field from one present with its
+	 * default. Omission leaves the ini value alone; an explicit not_set clears it.
+	 *
+	 * Deliberately not a UPROPERTY: it records how the file was written rather than being part of the
+	 * file's schema, so it must not take part in the JSON conversion.
+	 */
+	bool bPublisherAccountScopeSpecified = false;
+
 	UPROPERTY()
 	bool allow_token_refresh = true;
 

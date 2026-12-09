@@ -401,7 +401,19 @@ struct FLootLockerRemoteSessionProcess
     FLootLockerRemoteSessionProcess(float _PollingIntervalSeconds, float timeOutAfterMinutes);
 };
 
+/**
+ * Called with the process id as soon as the process is registered, before any superseded process
+ * is notified.
+ *
+ * Supersede notifications run user callbacks synchronously, and such a callback may start a
+ * session of its own, which cancels the process started here. Without this hook the caller would
+ * only learn its id from the return value, which is assigned after those callbacks have already
+ * run, so a terminal event could be delivered with an empty or stale id.
+ */
+DECLARE_DELEGATE_OneParam(FOnRemoteSessionProcessRegistered, const FString& /*ProcessID*/);
+
 /// @}
+
 UCLASS()
 class LOOTLOCKERSDK_API ULootLockerRemoteSessionRequestHandler : public UObject
 {
@@ -422,7 +434,8 @@ public:
         float PollingIntervalSeconds = 1.0f,
         float TimeOutAfterMinutes = 5.0f,
         const FString& ForPlayerWithUlid = "",
-        ELootLockerAccountProvider Provider = ELootLockerAccountProvider::Guest);
+        ELootLockerAccountProvider Provider = ELootLockerAccountProvider::Guest,
+        const FOnRemoteSessionProcessRegistered& OnProcessRegistered = FOnRemoteSessionProcessRegistered());
     /**
      * Start a remote session, naming the login the player is meant to use.
      *
@@ -448,7 +461,8 @@ public:
         float PollingIntervalSeconds = 1.0f,
         float TimeOutAfterMinutes = 5.0f,
         const FString& ForPlayerWithUlid = "",
-        ELootLockerAccountProvider Provider = ELootLockerAccountProvider::Guest);
+        ELootLockerAccountProvider Provider = ELootLockerAccountProvider::Guest,
+        const FOnRemoteSessionProcessRegistered& OnProcessRegistered = FOnRemoteSessionProcessRegistered());
     static FString RefreshRemoteSession(const FString& RefreshToken, const FLootLockerRefreshRemoteSessionResponseDelegate& OnComplete);
     static FString ContinualPollingAction(const FString& ProcessID,
         const FLootLockerRemoteSessionStatusPollingResponseDelegate& RemoteSessionLeaseStatusUpdate = FLootLockerRemoteSessionStatusPollingResponseDelegate(),
