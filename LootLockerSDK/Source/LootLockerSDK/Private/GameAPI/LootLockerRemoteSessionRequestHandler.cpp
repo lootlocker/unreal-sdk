@@ -66,7 +66,8 @@ FString ULootLockerRemoteSessionRequestHandler::StartRemoteSession(
 	float PollingIntervalSeconds,
 	float TimeOutAfterMinutes,
 	const FString& ForPlayerWithUlid,
-	ELootLockerAccountProvider Provider)
+	ELootLockerAccountProvider Provider,
+	const FOnRemoteSessionProcessRegistered& OnProcessRegistered)
 {
 	// The login is a configuration time decision, so it is read here rather than
 	// asked for at every call site. An unset scope names no login.
@@ -81,7 +82,8 @@ FString ULootLockerRemoteSessionRequestHandler::StartRemoteSession(
 		PollingIntervalSeconds,
 		TimeOutAfterMinutes,
 		ForPlayerWithUlid,
-		Provider);
+		Provider,
+		OnProcessRegistered);
 }
 
 FString ULootLockerRemoteSessionRequestHandler::StartRemoteSessionWithLogin(
@@ -94,7 +96,8 @@ FString ULootLockerRemoteSessionRequestHandler::StartRemoteSessionWithLogin(
 	float PollingIntervalSeconds,
 	float TimeOutAfterMinutes,
 	const FString& ForPlayerWithUlid,
-	ELootLockerAccountProvider Provider)
+	ELootLockerAccountProvider Provider,
+	const FOnRemoteSessionProcessRegistered& OnProcessRegistered)
 {
 	// A scope id belongs to a franchise login only. Carrying a stale one onto the
 	// publisher login would be refused by the backend.
@@ -110,6 +113,11 @@ FString ULootLockerRemoteSessionRequestHandler::StartRemoteSessionWithLogin(
 	RemoteSessionProcesses.Add(ProcessID, NewRemoteSessionProcess);
 	RemoteSessionProcesses[ProcessID].LoginKind = LoginKind;
 	RemoteSessionProcesses[ProcessID].OnComplete = OnComplete;
+
+	// Hand the id back before any superseded process is notified. Those notifications run user
+	// callbacks synchronously, and a callback that starts a session of its own cancels this
+	// process, so the caller has to know its id before that can happen.
+	OnProcessRegistered.ExecuteIfBound(ProcessID);
 
 	// The old processes are dropped and notified before this one starts polling, so their
 	// completions can never be mistaken for a result of the session started here.
@@ -565,7 +573,10 @@ void ULootLockerAsyncStartRemoteSession::HandleLeaseProcessCompleted(const FLoot
 		FLootLockerResponse Error = LootLockerResponseFactory::Error<FLootLockerResponse>(FString::Printf(TEXT("Unreachable branch was reached for remote session with lease completed %d"), LeaseProcessCompletedResponse.Lease_Status), LootLockerStaticRequestErrorStatusCodes::LL_ERROR_INVALID_INPUT, "N/A");
 		FLootLockerLogger::LogHttpRequest(Error, "No Headers");
 		OnProcessFailed.Broadcast(LeaseProcessID, LeaseData, false, "", "", FLootLockerRemoteSessionPlayerData(), Error);
-		ULootLockerRemoteSessionRequestHandler::CancelRemoteSessionProcess(LeaseProcessID);
+		// The failure has already been broadcast, so tear the process down without delivering a
+		// second (Cancelled) completion. Cancellation is synchronous, so calling it here would
+		// invoke this same handler again with Cancelled.
+		ULootLockerRemoteSessionRequestHandler::KillProcess(LeaseProcessID);
 		break;
 	}
 
@@ -614,6 +625,15 @@ void ULootLockerAsyncStartRemoteSession::Activate()
 	// A node that names no login takes the config's default, which is what the
 	// plain AsyncStartRemoteSession node does. A node that names one overrides it
 	// for this session only.
+	//
+	// The id is captured through OnProcessRegistered rather than from the return value: a
+	// superseded process is notified synchronously inside the start call, and its callback may
+	// start a session that cancels this one, so a terminal event could otherwise be broadcast
+	// before LeaseProcessID had been assigned.
+	const FOnRemoteSessionProcessRegistered OnProcessRegistered =
+		FOnRemoteSessionProcessRegistered::CreateLambda(
+			[this](const FString& ProcessID) { LeaseProcessID = ProcessID; });
+
 	LeaseProcessID = bNamesLogin
 		? ULootLockerRemoteSessionRequestHandler::StartRemoteSessionWithLogin(
 			LoginKind,
@@ -625,7 +645,8 @@ void ULootLockerAsyncStartRemoteSession::Activate()
 			PollingIntervalInSeconds,
 			TimeoutAfterMinutes,
 			ForPlayerWithUlid,
-			Provider)
+			Provider,
+			OnProcessRegistered)
 		: ULootLockerRemoteSessionRequestHandler::StartRemoteSession(
 			Intent,
 			FLootLockerLeaseRemoteSessionResponseDelegate::CreateLambda([this](const FLootLockerLeaseRemoteSessionResponse& R) { HandleLeaseProcessStarted(R); }),
@@ -634,5 +655,6 @@ void ULootLockerAsyncStartRemoteSession::Activate()
 			PollingIntervalInSeconds,
 			TimeoutAfterMinutes,
 			ForPlayerWithUlid,
-			Provider);
+			Provider,
+			OnProcessRegistered);
 }

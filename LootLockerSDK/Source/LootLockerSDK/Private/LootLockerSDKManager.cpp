@@ -381,6 +381,29 @@ FString ULootLockerSDKManager::StartRemoteSession(
         Provider);
 }
 
+FString ULootLockerSDKManager::StartRemoteSessionWithLogin(
+    ELootLockerPublisherAccountScopeKind LoginKind,
+    int64 LoginScopeId,
+    const FLootLockerLeaseRemoteSessionResponseDelegate& RemoteSessionLeaseInformation,
+    const FLootLockerRemoteSessionStatusPollingResponseDelegate& RemoteSessionLeaseStatusUpdate,
+    const FLootLockerStartRemoteSessionResponseDelegate& OnComplete,
+    float PollingIntervalSeconds,
+    float TimeOutAfterMinutes,
+    ELootLockerAccountProvider Provider)
+{
+    return ULootLockerRemoteSessionRequestHandler::StartRemoteSessionWithLogin(
+        LoginKind,
+        LoginScopeId,
+        ELootLockerRemoteSessionLeaseIntent::login,
+        RemoteSessionLeaseInformation,
+        RemoteSessionLeaseStatusUpdate,
+        OnComplete,
+        PollingIntervalSeconds,
+        TimeOutAfterMinutes,
+        "",
+        Provider);
+}
+
 FString ULootLockerSDKManager::StartRemoteSessionForLinking(
     const FString& ForPlayerWithUlid,
     const FLootLockerLeaseRemoteSessionResponseDelegate& RemoteSessionLeaseInformation,

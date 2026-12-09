@@ -15,6 +15,10 @@ namespace
     // therefore serialized by the SDK's own converter and the unset fields removed afterwards.
 
     // The scope pair is additive: an unset scope sends neither field, which is the publisher login.
+    // The id is only meaningful for a franchise login, and the backend refuses a scope on any other
+    // login, so it is dropped unless the kind is franchise. Gating on the kind as well as the value
+    // means a stale id left over from a previous franchise choice can never be sent alongside a
+    // publisher login.
     template<typename RequestType>
     FString ScopedRequestToJsonString(const RequestType& Request)
     {
@@ -25,7 +29,7 @@ namespace
             JsonObject->RemoveField(TEXT("scope_kind"));
         }
 
-        if (Request.Scope_id == 0)
+        if (Request.Scope_id == 0 || Request.Scope_kind != ELootLockerPublisherAccountScopeKind::franchise)
         {
             JsonObject->RemoveField(TEXT("scope_id"));
         }
