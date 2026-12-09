@@ -25,9 +25,10 @@
  *   domain_key                                    (string)
  *   game_version                                  (string, default "1.0.0.0")
  *   publisher_account_scope                       (object: { "kind": "publisher"|"franchise", "scope_id": <int> })
- *                                                 Omit it to name no login, which is the behaviour every game
- *                                                 had before publisher accounts existed. "scope_id" is only
- *                                                 read for a franchise login.
+ *                                                 Omit it to leave whatever the project settings hold unchanged.
+ *                                                 An explicit { "kind": "not_set" } clears the scope, which names no
+ *                                                 login: any login may complete a lease and the redirect stays on
+ *                                                 /connect. "scope_id" is only read for a franchise login.
  *   allow_token_refresh                           (bool, default true)
  *   log_outside_of_editor                         (bool, default false)
  *   log_level                                     (string: "Error"|"Warning"|"Display"|"Verbose"|"VeryVerbose"|"NoLogging", default "Warning")

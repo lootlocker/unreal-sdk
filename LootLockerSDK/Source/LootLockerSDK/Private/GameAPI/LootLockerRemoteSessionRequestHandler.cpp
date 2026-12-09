@@ -496,10 +496,11 @@ void ULootLockerAsyncStartRemoteSession::HandleLeaseProcessUpdate(const FLootLoc
 		default:
 			FLootLockerResponse Error = LootLockerResponseFactory::Error<FLootLockerResponse>(FString::Printf(TEXT("Unreachable branch was reached for remote session with lease update %d"), LeaseProcessUpdateResponse.Lease_status), LootLockerStaticRequestErrorStatusCodes::LL_ERROR_INVALID_INPUT, "N/A");
         	FLootLockerLogger::LogHttpRequest(Error, "No Headers");
-			OnProcessFailed.Broadcast(LeaseProcessID, LeaseData, false, "", "", FLootLockerRemoteSessionPlayerData(), Error);
-			// The failure has already been broadcast, so tear the process down without
-			// delivering a second (Cancelled) completion.
+			// Tear the process down before broadcasting: the broadcast is user code and may start a
+			// new session or cancel this one, and either would deliver a second terminal event for
+			// a process that has already failed.
 			ULootLockerRemoteSessionRequestHandler::KillProcess(LeaseProcessID);
+			OnProcessFailed.Broadcast(LeaseProcessID, LeaseData, false, "", "", FLootLockerRemoteSessionPlayerData(), Error);
 			SetReadyToDestroy();
 			break;
 	}
@@ -572,11 +573,11 @@ void ULootLockerAsyncStartRemoteSession::HandleLeaseProcessCompleted(const FLoot
 	default:
 		FLootLockerResponse Error = LootLockerResponseFactory::Error<FLootLockerResponse>(FString::Printf(TEXT("Unreachable branch was reached for remote session with lease completed %d"), LeaseProcessCompletedResponse.Lease_Status), LootLockerStaticRequestErrorStatusCodes::LL_ERROR_INVALID_INPUT, "N/A");
 		FLootLockerLogger::LogHttpRequest(Error, "No Headers");
-		OnProcessFailed.Broadcast(LeaseProcessID, LeaseData, false, "", "", FLootLockerRemoteSessionPlayerData(), Error);
-		// The failure has already been broadcast, so tear the process down without delivering a
-		// second (Cancelled) completion. Cancellation is synchronous, so calling it here would
-		// invoke this same handler again with Cancelled.
+		// Tear the process down before broadcasting: the broadcast is user code and may start a new
+		// session or cancel this one, and either would deliver a second terminal event for a process
+		// that has already failed.
 		ULootLockerRemoteSessionRequestHandler::KillProcess(LeaseProcessID);
+		OnProcessFailed.Broadcast(LeaseProcessID, LeaseData, false, "", "", FLootLockerRemoteSessionPlayerData(), Error);
 		break;
 	}
 
