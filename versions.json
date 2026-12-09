@@ -4,6 +4,10 @@
     "path": "latest/"
   },
   {
+    "version": "v11.2.1",
+    "path": "v11.2.1/"
+  },
+  {
     "version": "v11.2.0",
     "path": "v11.2.0/"
   },
