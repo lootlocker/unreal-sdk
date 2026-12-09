@@ -109,8 +109,9 @@ bool ULootLockerPublisherAccountRequestHandler::IsDevelopmentMode()
 
 FString ULootLockerPublisherAccountRequestHandler::PublisherAccountSignUp(const FLootLockerPublisherAccountSignUpRequest& Request, const FLootLockerPublisherAccountSignUpResponseDelegate& OnCompletedRequest)
 {
-    return LLAPI<FLootLockerPublisherAccountSignUpResponse>::CallAPI(
-        Request,
+    FString ContentString = ScopedRequestToJsonString(Request);
+    return LLAPI<FLootLockerPublisherAccountSignUpResponse>::CallAPIUsingRawJSON(
+        ContentString,
         ULootLockerGameEndpoints::PublisherAccountSignUpEndpoint,
         {},
         EmptyQueryParams,
@@ -120,8 +121,9 @@ FString ULootLockerPublisherAccountRequestHandler::PublisherAccountSignUp(const 
 
 FString ULootLockerPublisherAccountRequestHandler::PublisherAccountLogin(const FLootLockerPublisherAccountLoginRequest& Request, const FLootLockerPublisherAccountSessionResponseDelegate& OnCompletedRequest)
 {
-    return LLAPI<FLootLockerPublisherAccountSessionResponse>::CallAPI(
-        Request,
+    FString ContentString = ScopedRequestToJsonString(Request);
+    return LLAPI<FLootLockerPublisherAccountSessionResponse>::CallAPIUsingRawJSON(
+        ContentString,
         ULootLockerGameEndpoints::PublisherAccountLoginEndpoint,
         {},
         EmptyQueryParams,
@@ -131,8 +133,9 @@ FString ULootLockerPublisherAccountRequestHandler::PublisherAccountLogin(const F
 
 FString ULootLockerPublisherAccountRequestHandler::PublisherAccountRequestVerification(const FLootLockerPublisherAccountRequestVerificationRequest& Request, const FLootLockerDefaultDelegate& OnCompletedRequest)
 {
-    return LLAPI<FLootLockerResponse>::CallAPI(
-        Request,
+    FString ContentString = ScopedRequestToJsonString(Request);
+    return LLAPI<FLootLockerResponse>::CallAPIUsingRawJSON(
+        ContentString,
         ULootLockerGameEndpoints::PublisherAccountRequestVerificationEndpoint,
         {},
         EmptyQueryParams,
@@ -155,8 +158,9 @@ FString ULootLockerPublisherAccountRequestHandler::PublisherAccountConfirmVerifi
 
 FString ULootLockerPublisherAccountRequestHandler::PublisherAccountRequestPasswordReset(const FLootLockerPublisherAccountRequestPasswordResetRequest& Request, const FLootLockerDefaultDelegate& OnCompletedRequest)
 {
-    return LLAPI<FLootLockerResponse>::CallAPI(
-        Request,
+    FString ContentString = ScopedRequestToJsonString(Request);
+    return LLAPI<FLootLockerResponse>::CallAPIUsingRawJSON(
+        ContentString,
         ULootLockerGameEndpoints::PublisherAccountRequestPasswordResetEndpoint,
         {},
         EmptyQueryParams,
@@ -180,8 +184,9 @@ FString ULootLockerPublisherAccountRequestHandler::PublisherAccountConfirmPasswo
 
 FString ULootLockerPublisherAccountRequestHandler::PublisherAccountRequestMagicLink(const FLootLockerPublisherAccountRequestMagicLinkRequest& Request, const FLootLockerDefaultDelegate& OnCompletedRequest)
 {
-    return LLAPI<FLootLockerResponse>::CallAPI(
-        Request,
+    FString ContentString = ScopedRequestToJsonString(Request);
+    return LLAPI<FLootLockerResponse>::CallAPIUsingRawJSON(
+        ContentString,
         ULootLockerGameEndpoints::PublisherAccountRequestMagicLinkEndpoint,
         {},
         EmptyQueryParams,
